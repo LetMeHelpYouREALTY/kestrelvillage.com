@@ -62,26 +62,13 @@ const breadcrumbSchema = {
 };
 
 export default function TestimonialsPage() {
-  const reviewSchema = {
-    '@context': 'https://schema.org' as const,
-    '@type': 'LocalBusiness' as const,
-    name: 'Dr. Jan Duffy - Kestrel Village Specialist',
-    url: SITE_URL,
-    review: testimonials.map((t) => ({
-      '@type': 'Review' as const,
-      author: { '@type': 'Person' as const, name: t.author },
-      reviewBody: t.quote,
-      datePublished: `${t.year}-01-01`,
-    })),
-  };
+  // No Review JSON-LD: first-party testimonials about the business are self-serving and
+  // not eligible for review snippets (Search Console flagged it, 2026-11-25).
+  // The visible testimonials below stay as they are.
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }}
-      />
       <div className="min-h-screen bg-stone-950 text-stone-100">
         <nav className="sticky top-0 z-40 border-b border-stone-800/50 bg-stone-950/90 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
