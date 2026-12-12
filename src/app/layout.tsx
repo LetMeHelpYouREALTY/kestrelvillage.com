@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import Script from "next/script";
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import "./globals.css";
 
 const GA_TRACKING_ID = "G-XQ8YL4EWTR";
@@ -153,6 +154,7 @@ export default function RootLayout({
         className={`${dmSans.variable} ${playfair.variable} font-sans antialiased`}
       >
         {children}
+        <SpeedInsights />
         {/* Calendly loaded on-demand via CalendlyLink component - NOT globally */}
         {/* RealScout script loaded lazily when listings section is in view (see RealScoutListingsSection) */}
         {/* Analytics deferred to lazyOnload - loads after page is fully interactive */}
