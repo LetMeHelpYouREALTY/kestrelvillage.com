@@ -212,19 +212,19 @@ export default function FinancingPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
               <div className="text-3xl font-light text-green-400" style={{ fontFamily: "'Playfair Display', serif" }}>$20,000</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Max DPA Available</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Max DPA Available</div>
             </div>
             <div>
               <div className="text-3xl font-light text-green-400" style={{ fontFamily: "'Playfair Display', serif" }}>5.125%</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Lowest Rate*</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Lowest Rate*</div>
             </div>
             <div>
               <div className="text-3xl font-light text-green-400" style={{ fontFamily: "'Playfair Display', serif" }}>$832K</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Max Purchase Price</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Max Purchase Price</div>
             </div>
             <div>
               <div className="text-3xl font-light text-green-400" style={{ fontFamily: "'Playfair Display', serif" }}>640</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Min Credit Score</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Min Credit Score</div>
             </div>
           </div>
           <p className="text-xs text-stone-600 text-center mt-6">*Rates as of January 27, 2026. Subject to change.</p>
@@ -285,7 +285,7 @@ export default function FinancingPage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-xs text-stone-500 uppercase">2nd Mortgage</p>
+                      <p className="text-xs text-stone-400 uppercase">2nd Mortgage</p>
                       <p className="text-stone-300 text-sm">{program.secondMortgage}</p>
                     </div>
                   </div>
@@ -296,7 +296,7 @@ export default function FinancingPage() {
                   <div className="grid md:grid-cols-2 gap-8">
                     {/* Rates */}
                     <div>
-                      <h4 className="text-sm uppercase tracking-wider text-stone-500 mb-4">Current Rates</h4>
+                      <p className="text-sm uppercase tracking-wider text-stone-400 mb-4 font-semibold">Current Rates</p>
                       <div className="space-y-2">
                         {program.rates.map((rate, i) => (
                           <div key={i} className="flex items-center justify-between p-3 bg-stone-900/50 rounded-sm">
@@ -318,7 +318,7 @@ export default function FinancingPage() {
 
                     {/* Eligibility */}
                     <div>
-                      <h4 className="text-sm uppercase tracking-wider text-stone-500 mb-4">Eligibility</h4>
+                      <p className="text-sm uppercase tracking-wider text-stone-400 mb-4 font-semibold">Eligibility</p>
                       <ul className="space-y-2">
                         {program.eligibility.map((req, i) => (
                           <li key={i} className="flex items-start gap-2 text-stone-400 text-sm">

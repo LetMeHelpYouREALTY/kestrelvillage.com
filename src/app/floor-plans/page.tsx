@@ -206,19 +206,19 @@ export default function FloorPlansPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
               <div className="text-2xl font-light text-amber-400" style={{ fontFamily: "'Playfair Display', serif" }}>14+</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Floor Plans</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Floor Plans</div>
             </div>
             <div>
               <div className="text-2xl font-light text-blue-400" style={{ fontFamily: "'Playfair Display', serif" }}>1,441</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Min Sq Ft</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Min Sq Ft</div>
             </div>
             <div>
               <div className="text-2xl font-light text-purple-400" style={{ fontFamily: "'Playfair Display', serif" }}>3,335</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Max Sq Ft</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Max Sq Ft</div>
             </div>
             <div>
               <div className="text-2xl font-light text-green-400" style={{ fontFamily: "'Playfair Display', serif" }}>2-5</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Bedrooms</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Bedrooms</div>
             </div>
           </div>
         </div>
@@ -256,7 +256,7 @@ export default function FloorPlansPage() {
                 {community.plans.map((plan, i) => (
                   <div key={i} className="bg-stone-900/50 border border-stone-800 rounded-sm p-5 hover:border-amber-500/30 transition-all">
                     <div className="flex items-start justify-between mb-3">
-                      <h4 className="text-lg font-medium text-stone-100">{plan.name}</h4>
+                      <h3 className="text-lg font-medium text-stone-100">{plan.name}</h3>
                       <span className="text-amber-400 font-semibold text-sm">{plan.price}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-sm">
@@ -273,7 +273,7 @@ export default function FloorPlansPage() {
                         <span>🏗️</span> {plan.stories} story
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-500">
+                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-400">
                       {plan.garage}-car garage
                     </div>
                   </div>
@@ -313,7 +313,7 @@ export default function FloorPlansPage() {
                   }`}>
                     <div className="flex items-start justify-between mb-3">
                       <div>
-                        <h4 className="text-lg font-medium text-stone-100">{plan.name}</h4>
+                        <h3 className="text-lg font-medium text-stone-100">{plan.name}</h3>
                         {plan.nextgen && (
                           <span className="text-xs bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded-full">
                             NextGen® Suite
@@ -336,7 +336,7 @@ export default function FloorPlansPage() {
                         <span>🏗️</span> {plan.stories} story
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-500">
+                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-400">
                       {plan.garage}-car garage • Everything&apos;s Included®
                     </div>
                   </div>
@@ -383,7 +383,7 @@ export default function FloorPlansPage() {
                 {community.plans.map((plan, i) => (
                   <div key={i} className="bg-stone-900/50 border border-stone-800 rounded-sm p-5 hover:border-blue-500/30 transition-all">
                     <div className="flex items-start justify-between mb-3">
-                      <h4 className="text-lg font-medium text-stone-100">{plan.name}</h4>
+                      <h3 className="text-lg font-medium text-stone-100">{plan.name}</h3>
                       <span className="text-blue-400 font-semibold text-sm">{plan.price}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-sm">
@@ -400,7 +400,7 @@ export default function FloorPlansPage() {
                         <span>🏗️</span> {plan.stories} story
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-500">
+                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-400">
                       {plan.garage}-car garage • Rooftop Deck • Life Tested®
                     </div>
                   </div>
@@ -437,7 +437,7 @@ export default function FloorPlansPage() {
                 {community.plans.map((plan, i) => (
                   <div key={i} className="bg-stone-950 border border-stone-800 rounded-sm p-5 hover:border-orange-500/30 transition-all">
                     <div className="flex items-start justify-between mb-3">
-                      <h4 className="text-lg font-medium text-stone-100">{plan.name}</h4>
+                      <h3 className="text-lg font-medium text-stone-100">{plan.name}</h3>
                       <span className="text-orange-400 font-semibold text-sm">{plan.price}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-sm">
@@ -454,7 +454,7 @@ export default function FloorPlansPage() {
                         <span>🏗️</span> {plan.stories} story
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-500">
+                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-400">
                       {plan.garage}-car garage • 9-ft ceilings • Gated
                     </div>
                   </div>
@@ -491,7 +491,7 @@ export default function FloorPlansPage() {
                 {community.plans.map((plan, i) => (
                   <div key={i} className="bg-stone-900/50 border border-stone-800 rounded-sm p-5 hover:border-cyan-500/30 transition-all">
                     <div className="flex items-start justify-between mb-3">
-                      <h4 className="text-lg font-medium text-stone-100">{plan.name}</h4>
+                      <h3 className="text-lg font-medium text-stone-100">{plan.name}</h3>
                       <span className="text-cyan-400 font-semibold text-sm">{plan.price}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-sm">
@@ -508,7 +508,7 @@ export default function FloorPlansPage() {
                         <span>🏗️</span> {plan.stories} story
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-500">
+                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-400">
                       {plan.garage}-car garage • WaterSense® • Loft Available
                     </div>
                   </div>

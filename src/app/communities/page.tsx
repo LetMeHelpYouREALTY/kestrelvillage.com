@@ -173,7 +173,7 @@ export default function CommunitiesPage() {
                       <span className="text-2xl font-light text-amber-400" style={playfair}>
                         {c.price}
                       </span>
-                      <span className="text-xs text-stone-500">{c.units} homes</span>
+                      <span className="text-xs text-stone-400">{c.units} homes</span>
                     </div>
                   </div>
                   <div className="border-t border-stone-800 bg-stone-900 p-4 text-center text-sm font-medium text-stone-400 transition-colors group-hover:bg-amber-500 group-hover:text-stone-950">

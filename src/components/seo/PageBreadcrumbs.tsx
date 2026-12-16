@@ -17,7 +17,7 @@ export function PageBreadcrumbs({ items, className = '' }: PageBreadcrumbsProps)
     <div className={`border-b border-stone-800/50 bg-stone-950/80 px-6 py-3 ${className}`}>
       <JsonLd data={breadcrumbSchema(items)} />
       <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl">
-        <ol className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
+        <ol className="flex flex-wrap items-center gap-2 text-xs text-stone-400">
           {items.map((item, i) => {
             const last = i === items.length - 1;
             return (

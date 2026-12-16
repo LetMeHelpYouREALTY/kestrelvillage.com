@@ -7,6 +7,7 @@ import { SectionMedia } from '@/components/SectionMedia';
 import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { RelatedLinks } from '@/components/seo/RelatedLinks';
+import { LegacyHashRedirect } from '@/components/seo/LegacyHashRedirect';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { communities } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
@@ -44,6 +45,7 @@ const faqs = [
 export default function HomePage() {
   return (
     <PageShell>
+      <LegacyHashRedirect />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }])} />
       <JsonLd
         data={webPageSchema({
@@ -355,7 +357,7 @@ export default function HomePage() {
                 {SITE.agent.phoneDisplay}
               </a>
             </p>
-            <p className="mt-2 text-sm text-stone-500">
+            <p className="mt-2 text-sm text-stone-400">
               Hours: daily {SITE.hours.opens}–{SITE.hours.closes}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">

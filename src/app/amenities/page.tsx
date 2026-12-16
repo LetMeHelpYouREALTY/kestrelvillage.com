@@ -255,19 +255,19 @@ export default function AmenitiesPage() {
                 <p className="text-2xl text-amber-400" style={playfair}>
                   300+
                 </p>
-                <p className="mt-1 text-xs text-stone-500">Sunny days (metro avg.)</p>
+                <p className="mt-1 text-xs text-stone-400">Sunny days (metro avg.)</p>
               </div>
               <div>
                 <p className="text-2xl text-amber-400" style={playfair}>
                   3,000+
                 </p>
-                <p className="mt-1 text-xs text-stone-500">Ft elevation</p>
+                <p className="mt-1 text-xs text-stone-400">Ft elevation</p>
               </div>
               <div>
                 <p className="text-2xl text-amber-400" style={playfair}>
                   5–10°
                 </p>
-                <p className="mt-1 text-xs text-stone-500">Cooler vs. valley</p>
+                <p className="mt-1 text-xs text-stone-400">Cooler vs. valley</p>
               </div>
             </div>
             <CalendlyLink

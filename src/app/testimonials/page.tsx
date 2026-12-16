@@ -71,7 +71,7 @@ export default function TestimonialsPage() {
   return (
     <PageShell>
       <JsonLd data={realEstateAgentSchema()} />
-<JsonLd
+      <JsonLd
         data={webPageSchema({
           path: '/testimonials',
           name: 'Kestrel Village Client Testimonials',

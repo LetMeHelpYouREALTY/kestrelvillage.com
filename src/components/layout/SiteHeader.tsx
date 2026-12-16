@@ -28,7 +28,7 @@ export function SiteHeader() {
             <span className="block truncate font-semibold text-stone-100 group-hover:text-amber-400 transition-colors">
               {SITE.brand}
             </span>
-            <span className="hidden text-[11px] tracking-wide text-stone-500 sm:block">
+            <span className="hidden text-[11px] tracking-wide text-stone-400 sm:block">
               Dr. Jan Duffy · Luxury Home Search
             </span>
           </span>

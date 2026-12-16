@@ -142,7 +142,7 @@ export default function ListingsPage() {
                   {c.name}
                 </h3>
                 <p className="mt-2 text-sm text-amber-400">{c.price}</p>
-                <p className="mt-1 text-xs text-stone-500">
+                <p className="mt-1 text-xs text-stone-400">
                   {c.type} · {c.sqft}
                 </p>
               </Link>

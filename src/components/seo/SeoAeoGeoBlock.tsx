@@ -112,7 +112,7 @@ export function SeoAeoGeoBlock({
                   className="group border border-stone-800 bg-stone-950/50"
                 >
                   <summary className="cursor-pointer list-none px-5 py-4">
-                    <h4 className="pr-8 text-base font-medium text-stone-100">{faq.question}</h4>
+                    <span className="pr-8 text-base font-medium text-stone-100">{faq.question}</span>
                   </summary>
                   <p className="border-t border-stone-800 px-5 py-4 text-sm leading-relaxed text-stone-400">
                     {faq.answer}
