@@ -34,7 +34,7 @@ export function SectionAnswer({
         {h2}
       </h2>
       <p
-        data-aeo-answer
+        data-aeo-answer="primary"
         className="mt-5 max-w-3xl text-base leading-relaxed text-stone-300 md:text-lg"
       >
         {directAnswer}

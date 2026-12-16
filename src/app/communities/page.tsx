@@ -117,6 +117,13 @@ export default function CommunitiesPage() {
           >
             Browse by <span className="italic text-amber-400">neighborhood</span>
           </h2>
+          <p
+            data-aeo-answer="primary"
+            className="mb-10 max-w-3xl text-stone-400 leading-relaxed"
+          >
+            Each card shows builder, home type, square-foot range, and sales status—open a community page
+            for plan detail, then call Dr. Jan Duffy before your first model visit for builder registration.
+          </p>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {communities.map((c) => {
               const statusClass =
@@ -134,7 +141,7 @@ export default function CommunitiesPage() {
                   <div className="border-b border-stone-800 bg-stone-900/50 p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p data-aeo-answer className="text-xs uppercase tracking-wider text-amber-500">{c.builder}</p>
+                        <p className="text-xs uppercase tracking-wider text-amber-500">{c.builder}</p>
                         <h3 className="mt-1 text-2xl font-light text-stone-100 group-hover:text-amber-400" style={playfair}>
                           {c.name}
                         </h3>
@@ -185,7 +192,7 @@ export default function CommunitiesPage() {
             <h2 className="text-3xl font-light md:text-4xl" style={playfair}>
               Not sure which community <span className="italic text-amber-400">fits?</span>
             </h2>
-            <p data-aeo-answer className="mt-5 leading-relaxed text-stone-400">
+            <p data-aeo-answer="primary" className="mt-5 leading-relaxed text-stone-400">
               Dr. Jan Duffy maps garage count, single-story requirements, NextGen suites, and budget to Dove Rock,
               Falcon Crest, Quail Cove, Vireo, and the rest—then tours models with registration completed at the sales
               office.

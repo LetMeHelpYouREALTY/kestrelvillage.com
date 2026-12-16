@@ -88,7 +88,7 @@ export default function WhyRepresentationPage() {
           <h2 className="text-xl font-medium text-stone-100 md:text-2xl">
             First-visit registration is required
           </h2>
-          <p data-aeo-answer className="mt-4 text-stone-300 leading-relaxed">
+          <p data-aeo-answer="primary" className="mt-4 text-stone-300 leading-relaxed">
             Woodside, KB Home, Lennar, Pulte, and Taylor Morrison sales offices register your agent on your{' '}
             <strong className="text-amber-400">very first walk-through</strong>. If you tour alone, the builder team
             becomes your default contact—and independent buyer representation in that community can end there.
@@ -164,7 +164,7 @@ export default function WhyRepresentationPage() {
                   </span>
                   <div>
                     <h3 className="font-medium text-stone-100">{step.h3}</h3>
-                    <p data-aeo-answer className="mt-1 text-sm text-stone-400">{step.body}</p>
+                    <p data-aeo-answer="primary" className="mt-1 text-sm text-stone-400">{step.body}</p>
                   </div>
                 </div>
               ))}
@@ -193,7 +193,7 @@ export default function WhyRepresentationPage() {
                 <summary className="cursor-pointer list-none px-5 py-4 text-stone-100">
                   <h3 className="text-base font-medium">{faq.question}</h3>
                 </summary>
-                <p data-aeo-answer className="border-t border-stone-800 px-5 py-4 text-sm leading-relaxed text-stone-400">
+                <p data-aeo-answer="primary" className="border-t border-stone-800 px-5 py-4 text-sm leading-relaxed text-stone-400">
                   {faq.answer}
                 </p>
               </details>

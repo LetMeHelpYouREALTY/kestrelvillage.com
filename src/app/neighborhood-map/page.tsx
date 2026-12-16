@@ -50,7 +50,7 @@ export default function NeighborhoodMapPage() {
     <PageShell>
       <JsonLd data={realEstateAgentSchema()} />
       <JsonLd data={placeSchema()} />
-<JsonLd
+      <JsonLd
         data={webPageSchema({
           path: '/neighborhood-map',
           name: 'Kestrel Village Neighborhood Map',
@@ -95,7 +95,7 @@ export default function NeighborhoodMapPage() {
               title="Kestrel Village Neighborhood Map"
             />
           </div>
-          <p data-aeo-answer className="mt-4 text-center text-sm text-stone-500">
+          <p className="mt-4 text-center text-sm text-stone-500">
             Summerlin West, Las Vegas, NV 89138 · Call Dr. Jan Duffy before your first visit:{' '}
             <a href={`tel:${SITE.agent.phoneTel}`} className="text-amber-400">
               {SITE.agent.phoneDisplay}
@@ -112,6 +112,13 @@ export default function NeighborhoodMapPage() {
           >
             All eight <span className="italic text-amber-400">communities</span>
           </h2>
+          <p
+            data-aeo-answer="primary"
+            className="mb-8 max-w-3xl text-stone-400 leading-relaxed"
+          >
+            Eight Kestrel Village neighborhoods in Summerlin West (ZIP 89138) sit above 3,000 feet—use
+            each card for community detail or Google Maps directions to the model/home sales office.
+          </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {communities.map((c) => (
               <div
@@ -120,7 +127,7 @@ export default function NeighborhoodMapPage() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p data-aeo-answer className="text-xs uppercase text-amber-500">{c.builder}</p>
+                    <p className="text-xs uppercase text-amber-500">{c.builder}</p>
                     <h3 className="mt-0.5 font-semibold text-stone-100">{c.name}</h3>
                     <p className="mt-1 text-sm text-stone-400">{c.price}</p>
                   </div>
@@ -169,10 +176,18 @@ export default function NeighborhoodMapPage() {
               >
                 Key amenities & <span className="italic text-amber-400">drive times</span>
               </h2>
+              <p
+                data-aeo-answer="primary"
+                className="mb-8 max-w-3xl text-stone-400 leading-relaxed"
+              >
+                Typical drive times from Kestrel Village to Red Rock Canyon, Downtown Summerlin, and
+                the I-215 beltway help you plan showings around commute and outdoor time—not lifestyle
+                stereotypes.
+              </p>
               <div className="grid gap-4 sm:grid-cols-2">
                 {keyAmenities.map((a) => (
                   <div key={a.name} className="rounded-sm border border-stone-800 bg-stone-950/50 p-4">
-                    <p data-aeo-answer className="font-semibold text-stone-100">{a.name}</p>
+                    <p className="font-semibold text-stone-100">{a.name}</p>
                     <p className="mt-0.5 text-sm text-amber-400">{a.distance}</p>
                     <p className="mt-1 text-sm text-stone-500">{a.desc}</p>
                   </div>

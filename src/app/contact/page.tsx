@@ -65,7 +65,7 @@ export default function ContactPage() {
             >
               Office &amp; hours
             </h2>
-            <p data-aeo-answer className="mt-4 text-stone-300">{SITE.agent.name}</p>
+            <p className="mt-4 text-stone-300">{SITE.agent.name}</p>
             <p className="text-stone-400">{SITE.agent.brokerage}</p>
             <p className="mt-4 text-stone-300">
               {SITE.address.streetAddress}

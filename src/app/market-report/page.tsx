@@ -84,7 +84,7 @@ export default function MarketReportPage() {
               What she reviews with you
             </h2>
             <h3 className="mt-8 text-lg text-stone-100">Active vs. pending inventory</h3>
-            <p data-aeo-answer className="mt-2 text-sm text-stone-400">
+            <p data-aeo-answer="primary" className="mt-2 text-sm text-stone-400">
               How many Kestrel-area homes are competing this week—and which builders are offering credits.
             </p>
             <h3 className="mt-6 text-lg text-stone-100">Sell-side timing</h3>

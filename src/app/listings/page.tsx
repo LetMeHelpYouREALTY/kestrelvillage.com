@@ -104,7 +104,7 @@ export default function ListingsPage() {
                 ].map((tip) => (
                   <div key={tip.h3}>
                     <h3 className="text-lg font-medium text-stone-100">{tip.h3}</h3>
-                    <p data-aeo-answer className="mt-2 text-sm leading-relaxed text-stone-400">{tip.body}</p>
+                    <p data-aeo-answer="primary" className="mt-2 text-sm leading-relaxed text-stone-400">{tip.body}</p>
                   </div>
                 ))}
               </div>
@@ -127,7 +127,7 @@ export default function ListingsPage() {
           <h2 className="text-3xl font-light md:text-4xl" style={playfair}>
             Communities behind the <span className="italic text-amber-400">price tags</span>
           </h2>
-          <p data-aeo-answer className="mt-4 max-w-2xl text-stone-400">
+          <p data-aeo-answer="primary" className="mt-4 max-w-2xl text-stone-400">
             Starting points from community data—not a live quote. Confirm current pricing on a tour with Dr. Jan Duffy.
           </p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

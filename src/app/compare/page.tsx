@@ -58,7 +58,7 @@ export default function ComparePage() {
           </h2>
           <SectionMedia src={IMAGES.exterior.src} alt={IMAGES.exterior.alt} />
         </div>
-        <p data-aeo-answer className="mx-auto mt-6 max-w-3xl text-center text-sm text-stone-500">
+        <p className="mx-auto mt-6 max-w-3xl text-center text-sm text-stone-500">
           {SITE.agent.name} · {SITE.address.streetAddress}, {SITE.address.addressLocality},{' '}
           {SITE.address.addressRegion} {SITE.address.postalCode} · {SITE.agent.phoneDisplay}
         </p>

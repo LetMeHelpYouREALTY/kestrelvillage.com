@@ -46,7 +46,7 @@ export function PageSection({
         </h2>
         {lead && (
           <p
-            data-aeo-answer
+            data-aeo-answer="primary"
             className="mt-5 max-w-3xl text-base leading-relaxed text-stone-300 md:text-lg"
           >
             {lead}

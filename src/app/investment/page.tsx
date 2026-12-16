@@ -73,7 +73,7 @@ export default function InvestmentPage() {
               What gets analyzed
             </h2>
             <h3 className="mt-8 text-lg text-stone-100">Builder premiums vs. resale comps</h3>
-            <p data-aeo-answer className="mt-2 text-sm text-stone-400">
+            <p data-aeo-answer="primary" className="mt-2 text-sm text-stone-400">
               Option packages and lot premiums checked against nearby closed sales—not marketing flyers alone.
             </p>
             <h3 className="mt-6 text-lg text-stone-100">Hold and exit assumptions</h3>

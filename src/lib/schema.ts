@@ -140,7 +140,7 @@ export function webPageSchema(opts: {
     },
     speakable: {
       '@type': 'SpeakableSpecification',
-      cssSelector: ['h1', 'h2', '[data-aeo-answer]'],
+      cssSelector: ['h1', 'h2', '[data-aeo-answer="primary"]'],
     },
     significantLink: [
       absoluteUrl('/kestrel-village'),

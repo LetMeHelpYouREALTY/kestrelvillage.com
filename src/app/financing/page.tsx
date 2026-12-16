@@ -198,7 +198,7 @@ export default function FinancingPage() {
             <h2 className="text-2xl font-light md:text-3xl" style={playfair}>
               Kestrel Village + DPA
             </h2>
-            <p data-aeo-answer className="mt-4 text-sm text-stone-400 leading-relaxed">
+            <p data-aeo-answer="primary" className="mt-4 text-sm text-stone-400 leading-relaxed">
               With new construction often starting near $477,000 and up to $20,000 in assistance available,
               Dr. Jan Duffy connects you with HIP lenders who understand builder timelines.
             </p>
@@ -239,7 +239,7 @@ export default function FinancingPage() {
           </div>
           <div>
             <h2 className="text-lg font-semibold text-stone-100 mb-2">Kestrel Village + DPA = Affordable Homeownership</h2>
-            <p data-aeo-answer className="text-stone-300 text-sm">
+            <p data-aeo-answer="primary" className="text-stone-300 text-sm">
               With homes starting at <strong className="text-amber-400">$477,000</strong> and up to <strong className="text-amber-400">$20,000</strong> in 
               down payment assistance available, Kestrel Village is within reach for many Nevada buyers. 
               Dr. Jan Duffy can connect you with HIP-approved lenders who specialize in new construction.
@@ -255,7 +255,7 @@ export default function FinancingPage() {
             <h2 className="text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
               Home is Possible <span className="italic text-green-400">Programs</span>
             </h2>
-            <p data-aeo-answer className="text-stone-400 mt-4">Compare Nevada Housing Division programs to find your best option</p>
+            <p className="text-stone-400 mt-4">Compare Nevada Housing Division programs to find your best option</p>
           </div>
 
           <div className="space-y-8">
@@ -425,7 +425,7 @@ export default function FinancingPage() {
                   <span className="text-stone-950 font-bold text-lg">{item.step}</span>
                 </div>
                 <h3 className="text-lg font-semibold text-stone-100 mb-2">{item.title}</h3>
-                <p data-aeo-answer className="text-stone-400 text-sm">{item.desc}</p>
+                <p data-aeo-answer="primary" className="text-stone-400 text-sm">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -453,7 +453,7 @@ export default function FinancingPage() {
                   </span>
                 </summary>
                 <div className="px-6 pb-6">
-                  <p data-aeo-answer className="text-stone-400 leading-relaxed">{faq.answer}</p>
+                  <p data-aeo-answer="primary" className="text-stone-400 leading-relaxed">{faq.answer}</p>
                 </div>
               </details>
             ))}
@@ -479,7 +479,7 @@ export default function FinancingPage() {
             >
               <span className="text-3xl mb-4 block">📊</span>
               <h3 className="text-lg font-semibold text-stone-100 mb-2">Today&apos;s Rates</h3>
-              <p data-aeo-answer className="text-stone-400 text-sm">Current HIP program rates</p>
+              <p className="text-stone-400 text-sm">Current HIP program rates</p>
             </a>
 
             <a 

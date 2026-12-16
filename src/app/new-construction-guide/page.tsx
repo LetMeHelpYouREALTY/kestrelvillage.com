@@ -96,7 +96,7 @@ export default function NewConstructionGuidePage() {
           ].map((s) => (
             <div key={s.h3} className="mt-8 border-l border-amber-500/40 pl-5">
               <h3 className="text-lg text-stone-100">{s.h3}</h3>
-              <p data-aeo-answer className="mt-2 text-sm text-stone-400">{s.body}</p>
+              <p data-aeo-answer="primary" className="mt-2 text-sm text-stone-400">{s.body}</p>
             </div>
           ))}
         </div>

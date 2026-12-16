@@ -129,7 +129,7 @@ export default function TestimonialsPage() {
             >
               More feedback on <span className="italic text-amber-400">Google</span>
             </h2>
-            <p data-aeo-answer className="mt-4 text-stone-400">
+            <p data-aeo-answer="primary" className="mt-4 text-stone-400">
               Read additional public reviews on Dr. Jan Duffy&apos;s Google Business Profile.
             </p>
             <a

@@ -52,7 +52,7 @@ export function SeoAeoGeoBlock({
           {h2}
         </h2>
         <p
-          data-aeo-answer
+          data-aeo-answer="primary"
           className="mt-5 text-base leading-relaxed text-stone-300 md:text-lg"
         >
           {directAnswer}

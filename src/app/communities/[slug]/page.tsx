@@ -125,7 +125,7 @@ export default async function CommunityPage({ params }: PageProps) {
             >
               About <span className="italic text-amber-400">{community.name}</span>
             </h2>
-            <p data-aeo-answer className="mt-5 text-stone-400 leading-relaxed">{community.description}</p>
+            <p data-aeo-answer="primary" className="mt-5 text-stone-400 leading-relaxed">{community.description}</p>
             <h3 className="mt-8 text-lg text-stone-100">Quick specs</h3>
             <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
               {[
@@ -186,7 +186,7 @@ export default async function CommunityPage({ params }: PageProps) {
               </ul>
             </div>
           </div>
-          <p data-aeo-answer className="mt-8 text-sm text-stone-500">
+          <p className="mt-8 text-sm text-stone-500">
             <Link href="/compare" className="text-amber-400 hover:text-amber-300">
               Compare all communities →
             </Link>

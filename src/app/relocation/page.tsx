@@ -84,7 +84,7 @@ export default function RelocationPage() {
               Relocation search <span className="italic text-amber-400">playbook</span>
             </h2>
             <h3 className="mt-8 text-lg text-stone-100">1. Virtual shortlist</h3>
-            <p data-aeo-answer className="mt-2 text-sm text-stone-400 leading-relaxed">
+            <p data-aeo-answer="primary" className="mt-2 text-sm text-stone-400 leading-relaxed">
               Budget, beds, single-story needs, and arrival date mapped to eight Kestrel communities.
             </p>
             <h3 className="mt-6 text-lg text-stone-100">2. Trip itinerary with registration</h3>
