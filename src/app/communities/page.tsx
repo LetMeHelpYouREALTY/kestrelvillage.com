@@ -10,7 +10,12 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { communities } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, realEstateAgentSchema, webPageSchema } from '@/lib/schema';
+import {
+  breadcrumbSchema,
+  itemListSchema,
+  realEstateAgentSchema,
+  webPageSchema,
+} from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -53,6 +58,16 @@ export default function CommunitiesPage() {
           { name: 'Home', path: '/' },
           { name: 'Communities', path: '/communities' },
         ])}
+      />
+      <JsonLd
+        data={itemListSchema(
+          'Kestrel Village Communities',
+          communities.map((c, i) => ({
+            name: c.name,
+            path: `/communities/${c.slug}`,
+            position: i + 1,
+          }))
+        )}
       />
       <JsonLd
         data={webPageSchema({

@@ -2,22 +2,26 @@ import Link from 'next/link';
 import { CalendlyLink } from '@/components/CalendlyLink';
 import { SITE, NAP_LINE } from '@/lib/site';
 
+/** Localized footer anchors — sitewide internal backlink equity */
 const FOOTER_LINKS = [
-  { href: '/kestrel-village', label: 'About Kestrel Village' },
-  { href: '/communities', label: 'Communities' },
-  { href: '/listings', label: 'Homes for Sale' },
-  { href: '/floor-plans', label: 'Floor Plans' },
-  { href: '/builders', label: 'Builders' },
-  { href: '/amenities', label: 'Amenities' },
-  { href: '/neighborhood-map', label: 'Neighborhood Map' },
-  { href: '/why-representation', label: 'Buyer Representation' },
-  { href: '/new-construction-guide', label: 'New Construction Guide' },
-  { href: '/financing', label: 'Financing' },
-  { href: '/sell-your-home-to-buy-at-kestrel-village', label: 'Sell to Buy' },
-  { href: '/relocation', label: 'Relocation' },
+  { href: '/kestrel-village', label: 'Kestrel Village in Summerlin West' },
+  { href: '/communities', label: 'Eight Kestrel Village communities' },
+  { href: '/listings', label: 'Kestrel Village homes for sale' },
+  { href: '/floor-plans', label: 'Kestrel Village floor plans' },
+  { href: '/builders', label: 'Builders in Kestrel Village' },
+  { href: '/amenities', label: 'Kestrel Village parks & amenities' },
+  { href: '/neighborhood-map', label: 'Kestrel Village neighborhood map' },
+  { href: '/compare', label: 'Compare Kestrel Village communities' },
+  { href: '/why-representation', label: 'Buyer representation for new construction' },
+  { href: '/new-construction-guide', label: 'New construction buying guide' },
+  { href: '/financing', label: 'Financing a Summerlin West home' },
+  { href: '/sell-your-home-to-buy-at-kestrel-village', label: 'Sell to buy at Kestrel Village' },
+  { href: '/relocation', label: 'Relocate to Kestrel Village' },
+  { href: '/summerlin', label: 'Summerlin West living' },
+  { href: '/market-report', label: 'Kestrel Village market context' },
   { href: '/about', label: 'About Dr. Jan Duffy' },
-  { href: '/testimonials', label: 'Testimonials' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/testimonials', label: 'Client stories with Dr. Jan Duffy' },
+  { href: '/contact', label: 'Contact Dr. Jan Duffy' },
 ] as const;
 
 export function SiteFooter() {
@@ -62,7 +66,7 @@ export function SiteFooter() {
           <div>
             <h2 className="text-xs uppercase tracking-widest text-amber-500">Explore</h2>
             <ul className="mt-4 space-y-2 text-sm text-stone-400">
-              {FOOTER_LINKS.slice(0, 8).map((l) => (
+              {FOOTER_LINKS.slice(0, 9).map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-amber-400 transition-colors">
                     {l.label}
@@ -75,7 +79,7 @@ export function SiteFooter() {
           <div>
             <h2 className="text-xs uppercase tracking-widest text-amber-500">Work With Jan</h2>
             <ul className="mt-4 space-y-2 text-sm text-stone-400">
-              {FOOTER_LINKS.slice(8).map((l) => (
+              {FOOTER_LINKS.slice(9).map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-amber-400 transition-colors">
                     {l.label}

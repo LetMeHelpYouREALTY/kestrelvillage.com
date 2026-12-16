@@ -138,5 +138,32 @@ export function webPageSchema(opts: {
       '@type': 'ImageObject',
       url: `${SITE.domain}/images/hero-kestrel.jpg`,
     },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', 'h2', '[data-aeo-answer]'],
+    },
+    significantLink: [
+      absoluteUrl('/kestrel-village'),
+      absoluteUrl('/listings'),
+      absoluteUrl('/contact'),
+      absoluteUrl('/communities'),
+    ],
+  };
+}
+
+export function itemListSchema(
+  name: string,
+  items: { name: string; path: string; position: number }[]
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    itemListElement: items.map((item) => ({
+      '@type': 'ListItem',
+      position: item.position,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
   };
 }

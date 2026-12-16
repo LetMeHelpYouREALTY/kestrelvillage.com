@@ -1,5 +1,6 @@
 import { CalendlyLink } from '@/components/CalendlyLink';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { RelatedLinks } from '@/components/seo/RelatedLinks';
 import type { CalendlyEvent } from '@/lib/calendly';
 import { faqPageSchema } from '@/lib/schema';
 import { SITE, NAP_LINE } from '@/lib/site';
@@ -16,6 +17,8 @@ type SeoAeoGeoBlockProps = {
   faqs?: Faq[];
   calendlyEvent?: CalendlyEvent;
   calendlyLabel?: string;
+  /** Hide path-aware internal backlink hub (default shown) */
+  hideRelatedLinks?: boolean;
 };
 
 /**
@@ -23,6 +26,7 @@ type SeoAeoGeoBlockProps = {
  * - Direct answer under H2 (AEO / answer engines)
  * - Entity facts + NAP (GEO)
  * - Optional FAQ + FAQPage JSON-LD
+ * - Path-aware internal backlinks (hub-spoke equity)
  * - CTA with correct Calendly event
  */
 export function SeoAeoGeoBlock({
@@ -32,13 +36,14 @@ export function SeoAeoGeoBlock({
   faqs = [],
   calendlyEvent = 'showing',
   calendlyLabel,
+  hideRelatedLinks = false,
 }: SeoAeoGeoBlockProps) {
   return (
     <section className="border-t border-stone-800/60 bg-stone-900 px-6 py-16 md:py-20">
       {faqs.length > 0 && <JsonLd data={faqPageSchema(faqs)} />}
       <div className="mx-auto max-w-4xl">
         <p className="text-xs uppercase tracking-[0.2em] text-amber-500">
-          SEO · AEO · Local GEO
+          SEO · AEO · Local GEO · Internal links
         </p>
         <h2
           className="mt-3 text-3xl font-light md:text-4xl"
@@ -46,7 +51,10 @@ export function SeoAeoGeoBlock({
         >
           {h2}
         </h2>
-        <p className="mt-5 text-base leading-relaxed text-stone-300 md:text-lg">
+        <p
+          data-aeo-answer
+          className="mt-5 text-base leading-relaxed text-stone-300 md:text-lg"
+        >
           {directAnswer}
         </p>
 
@@ -113,6 +121,13 @@ export function SeoAeoGeoBlock({
               ))}
             </div>
           </div>
+        )}
+
+        {!hideRelatedLinks && (
+          <RelatedLinks
+            className="mt-12"
+            title="Related Kestrel Village pages"
+          />
         )}
       </div>
     </section>

@@ -6,6 +6,7 @@ import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
 import { SectionMedia } from '@/components/SectionMedia';
 import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { RelatedLinks } from '@/components/seo/RelatedLinks';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { communities } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
@@ -93,9 +94,10 @@ export default function HomePage() {
               How Dr. Jan Duffy finds your{' '}
               <span className="italic text-amber-400">Kestrel Village</span> home
             </h2>
-            <p className="mt-5 text-stone-400 leading-relaxed">
-              One focus: matching you to the right plan, lot, and builder inside Kestrel Village—not a citywide scatter search.
+            <p data-aeo-answer className="mt-5 text-stone-300 leading-relaxed">
+              Dr. Jan Duffy finds Kestrel Village homes by matching your must-haves to eight Summerlin West communities, registering you before the first model visit, and negotiating the builder contract—call (725) 720-2805.
             </p>
+            <RelatedLinks variant="section" className="mt-4" />
             <div className="mt-10 space-y-8">
               {[
                 {

@@ -28,6 +28,15 @@ Dr. Jan Duffy is a Nevada-licensed REALTOR® (S.0197614.LLC) with Berkshire Hath
 ## Coverage
 Kestrel Village, Summerlin West, Las Vegas NV 89138 (primary). Supporting context: Downtown Summerlin, Red Rock Canyon corridor.
 
+## Internal link hubs (backlink strategy)
+Entity hub: [${baseUrl}/kestrel-village](${baseUrl}/kestrel-village)
+Inventory hub: [${baseUrl}/listings](${baseUrl}/listings)
+Conversion hub: [${baseUrl}/contact](${baseUrl}/contact)
+Community index: [${baseUrl}/communities](${baseUrl}/communities)
+Spokes: why-representation, new-construction-guide, financing, sell-to-buy, relocation, builders, floor-plans, amenities, summerlin, schools, map, compare, market-report, investment, about, testimonials.
+
+Every page includes path-aware related links with localized anchors (place + service) plus footer equity links.
+
 ## Key pages
 - [Home](${baseUrl}/)
 - [Kestrel Village](${baseUrl}/kestrel-village)

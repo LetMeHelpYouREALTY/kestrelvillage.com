@@ -1,4 +1,5 @@
 import { RealScoutListingsSection } from '@/components/RealScoutListingsSection';
+import { RelatedLinks } from '@/components/seo/RelatedLinks';
 
 type RealScoutBelowHeroProps = {
   h2?: React.ReactNode;
@@ -7,6 +8,7 @@ type RealScoutBelowHeroProps = {
 
 /**
  * RealScout office listings — place immediately under every page hero.
+ * Includes AEO lead copy + section-level internal backlinks.
  */
 export function RealScoutBelowHero({
   h2 = (
@@ -14,7 +16,7 @@ export function RealScoutBelowHero({
       Kestrel Village <span className="italic text-amber-400">Homes for Sale</span>
     </>
   ),
-  lead = 'Live MLS inventory for Summerlin West and Kestrel Village. Filter, save favorites, and book a private tour with Dr. Jan Duffy.',
+  lead = 'Live MLS inventory for Summerlin West and Kestrel Village. Filter, save favorites, and book a private tour with Dr. Jan Duffy before any model visit.',
 }: RealScoutBelowHeroProps) {
   return (
     <section id="listings" className="border-b border-stone-800/60 bg-stone-900 px-6 py-16 md:py-20">
@@ -28,6 +30,7 @@ export function RealScoutBelowHero({
             {h2}
           </h2>
           <p className="mt-4 text-stone-400 leading-relaxed">{lead}</p>
+          <RelatedLinks variant="section" className="mt-5" />
         </div>
         <RealScoutListingsSection />
       </div>

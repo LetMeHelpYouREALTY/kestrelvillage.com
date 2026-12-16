@@ -9,6 +9,7 @@ const NAV = [
   { href: '/kestrel-village', label: 'Kestrel Village' },
   { href: '/communities', label: 'Communities' },
   { href: '/listings', label: 'Homes for Sale' },
+  { href: '/why-representation', label: 'Buyer Rep' },
   { href: '/about', label: 'Dr. Jan Duffy' },
   { href: '/contact', label: 'Contact' },
 ] as const;
