@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import Script from "next/script";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { realEstateAgentSchema } from "@/lib/schema";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const GA_TRACKING_ID = "G-XQ8YL4EWTR";
@@ -15,112 +18,71 @@ const dmSans = DM_Sans({
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Kestrel Village New Homes | Summerlin West",
+  title: {
+    default: "Kestrel Village Luxury Homes | Dr. Jan Duffy REALTOR®",
+    template: "%s | Kestrel Village · Dr. Jan Duffy",
+  },
   description:
-    "Kestrel Village new construction in Summerlin West, Las Vegas. Eight communities from $455K. VIP tours with Dr. Jan Duffy: 725-720-2805.",
-  keywords: "Kestrel Village, Summerlin West homes, Las Vegas new construction, Woodside Homes, KB Home, Pulte Homes, Lennar, Dr. Jan Duffy, 89138",
-  authors: [{ name: "Dr. Jan Duffy" }],
-  metadataBase: new URL("https://www.kestrelvillage.com"),
+    "Find a luxury home in Kestrel Village, Summerlin West, Las Vegas with Dr. Jan Duffy. Private showings, builder registration, and buyer representation. Call (725) 720-2805.",
+  keywords:
+    "Kestrel Village homes, Kestrel Village Las Vegas, Summerlin West luxury homes, Dr. Jan Duffy realtor, new construction Summerlin, 89138 homes for sale",
+  authors: [{ name: SITE.agent.name }],
+  metadataBase: new URL(SITE.domain),
   openGraph: {
-    title: "Kestrel Village New Homes | Summerlin West Las Vegas",
-    description: "New construction homes from $455K in Las Vegas' most sought-after village. 8 communities by Woodside, KB Home, Taylor Morrison, Lennar & Pulte.",
-    url: "https://www.kestrelvillage.com",
-    siteName: "Kestrel Village",
+    title: "Kestrel Village Luxury Homes | Dr. Jan Duffy",
+    description:
+      "Hyperlocal buyer representation for Kestrel Village new construction in Summerlin West. Private tours with Dr. Jan Duffy.",
+    url: SITE.domain,
+    siteName: SITE.brand,
     locale: "en_US",
     type: "website",
+    images: [{ url: "/images/hero-kestrel.jpg", width: 1920, height: 1280, alt: "Luxury home in Kestrel Village area" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kestrel Village New Homes | Summerlin West",
-    description: "New construction homes from $455K in Las Vegas' most sought-after village.",
+    title: "Kestrel Village Luxury Homes | Dr. Jan Duffy",
+    description: "Find your Kestrel Village home with Dr. Jan Duffy. Call (725) 720-2805.",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "https://www.kestrelvillage.com",
-  },
-  other: {
-    "theme-color": "#0c0a09",
-  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: SITE.domain },
+  other: { "theme-color": "#0c0a09" },
 };
 
-// BreadcrumbList for homepage (other pages add their own)
-const homeBreadcrumbSchema = {
+const websiteSchema = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.kestrelvillage.com" }],
+  "@type": "WebSite",
+  "@id": `${SITE.domain}/#website`,
+  url: SITE.domain,
+  name: SITE.brand,
+  description: "Luxury Kestrel Village home search with Dr. Jan Duffy.",
+  publisher: { "@id": `${SITE.domain}/#agent` },
 };
 
-// LocalBusiness Schema for GBP optimization
-const localBusinessSchema = {
+const orgSchema = {
   "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "name": "Dr. Jan Duffy - Kestrel Village Specialist",
-  "image": "https://www.kestrelvillage.com/dr-jan-duffy.jpg",
-  "description": "Expert REALTOR® specializing in Kestrel Village new construction homes in Summerlin West, Las Vegas. Licensed since 2008 · 35 years in Las Vegas, Ph.D. in Research.",
-  "url": "https://www.kestrelvillage.com",
-  "telephone": "+1-725-720-2805",
-  "email": "jan@drjanduffy.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "1980 Festival Plaza Drive, Suite 300",
-    "addressLocality": "Las Vegas",
-    "addressRegion": "NV",
-    "postalCode": "89135",
-    "addressCountry": "US"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 36.2468,
-    "longitude": -115.3280
-  },
-  "areaServed": [
-    {
-      "@type": "Place",
-      "name": "Kestrel Village"
-    },
-    {
-      "@type": "Place", 
-      "name": "Summerlin West"
-    },
-    {
-      "@type": "Place",
-      "name": "Las Vegas"
-    }
-  ],
-  "priceRange": "$455,000 - $900,000+",
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "08:00",
-      "closes": "20:00"
-    }
-  ],
-  "sameAs": [
-    "https://www.bhhsnv.com/drjanduffy"
-  ],
-  "memberOf": {
-    "@type": "Organization",
-    "name": "Berkshire Hathaway HomeServices Nevada Properties"
-  },
-  "hasCredential": {
-    "@type": "EducationalOccupationalCredential",
-    "credentialCategory": "Real Estate License",
-    "recognizedBy": {
-      "@type": "Organization",
-      "name": "Nevada Real Estate Division"
-    },
-    "name": "REALTOR® S.0197614.LLC"
-  }
+  "@type": "Organization",
+  "@id": `${SITE.domain}/#org`,
+  name: SITE.agent.brokerage,
+  url: SITE.domain,
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${SITE.domain}/#person`,
+  name: SITE.agent.name,
+  jobTitle: "REALTOR®",
+  telephone: SITE.agent.phoneE164,
+  email: SITE.agent.email,
+  url: SITE.domain,
+  worksFor: { "@id": `${SITE.domain}/#org` },
+  address: { "@type": "PostalAddress", ...SITE.address },
 };
 
 export default function RootLayout({
@@ -131,31 +93,18 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
-        {/* Critical preconnects - only for resources needed in first paint */}
         <link rel="preconnect" href="https://em.realscout.com" />
         <link rel="preconnect" href="https://www.realscout.com" />
-        {/* Deferred preconnects - for resources loaded after interaction */}
         <link rel="dns-prefetch" href="https://assets.calendly.com" />
         <link rel="dns-prefetch" href="https://calendly.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-        {/* Calendly CSS loaded dynamically on first interaction - see CalendlyLink component */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(homeBreadcrumbSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
+        <JsonLd data={websiteSchema} />
+        <JsonLd data={orgSchema} />
+        <JsonLd data={personSchema} />
+        <JsonLd data={realEstateAgentSchema()} />
       </head>
-      <body
-        className={`${dmSans.variable} ${playfair.variable} font-sans antialiased`}
-      >
+      <body className={`${dmSans.variable} ${playfair.variable} font-sans antialiased`}>
         {children}
-        {/* Calendly loaded on-demand via CalendlyLink component - NOT globally */}
-        {/* RealScout script loaded lazily when listings section is in view (see RealScoutListingsSection) */}
-        {/* Analytics deferred to lazyOnload - loads after page is fully interactive */}
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
           strategy="lazyOnload"

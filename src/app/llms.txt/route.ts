@@ -3,28 +3,40 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   const baseUrl = 'https://www.kestrelvillage.com';
   const content = `# Kestrel Village — Dr. Jan Duffy
-> Master-planned community homes in Las Vegas
-## About
-Dr. Jan Duffy is a Nevada-licensed real estate professional (S.0197614.LLC) with Berkshire Hathaway HomeServices Nevada Properties. Licensed since 2008 · 35 years in Las Vegas, with $127M+ in career sales, Dr. Duffy specializes in this community and helps families find their perfect Nevada home.
+> Luxury new-construction home search in Kestrel Village, Summerlin West, Las Vegas
+
+## Primary answer
+Dr. Jan Duffy is a Nevada-licensed REALTOR® (S.0197614.LLC) with Berkshire Hathaway HomeServices Nevada Properties. She specializes in helping buyers find and negotiate homes inside Kestrel Village (Summerlin West, ZIP 89138). Call (725) 720-2805 before visiting any model home so she can register you with the builder on the first visit.
+
+## NAP
+- **Name:** Dr. Jan Duffy
 - **Brokerage:** Berkshire Hathaway HomeServices Nevada Properties
 - **License:** Nevada S.0197614.LLC
-- **Phone:** 725-720-2805
+- **Phone:** (725) 720-2805
+- **Email:** jan@drjanduffy.com
+- **Address:** 1980 Festival Plaza Drive, Suite 300, Las Vegas, NV 89135
+- **Hours:** Daily 8:00–20:00
 - **Website:** ${baseUrl}
-## Services
-- Residential home buying and selling
-- Community-specific property expertise
-- Relocation services for moving to Nevada
-- Home valuation and market analysis
-- Investment property guidance
-## Coverage Area
-Las Vegas, Henderson, North Las Vegas, and surrounding Southern Nevada communities
-## Key Pages
+
+## Services (Kestrel Village focus)
+- Hyperlocal home search across Kestrel Village communities
+- Private showings and first-visit builder registration
+- Buyer consultation and builder-contract review
+- Sell-current-home / buy-at-Kestrel coordination
+- Relocation into Summerlin West
+
+## Coverage
+Kestrel Village, Summerlin West, Las Vegas NV 89138 (primary). Supporting context: Downtown Summerlin, Red Rock Canyon corridor.
+
+## Key pages
 - [Home](${baseUrl}/)
+- [Kestrel Village](${baseUrl}/kestrel-village)
+- [Communities](${baseUrl}/communities)
+- [Homes for Sale](${baseUrl}/listings)
+- [Why Representation](${baseUrl}/why-representation)
+- [Sell to Buy](${baseUrl}/sell-your-home-to-buy-at-kestrel-village)
+- [About Dr. Jan Duffy](${baseUrl}/about)
 - [Contact](${baseUrl}/contact)
-- [About](${baseUrl}/about)
-## Contact
-- **Call/Text:** 725-720-2805
-- **Website:** ${baseUrl}
 `;
   return new Response(content, {
     headers: {
