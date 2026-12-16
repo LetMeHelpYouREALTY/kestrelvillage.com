@@ -1,310 +1,233 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { RealScoutListingsSection } from '@/components/RealScoutListingsSection';
-import { CalendlyLink } from '@/components/CalendlyLink';
+import { CalendlyInline } from '@/components/CalendlyInline';
+import { PageHero } from '@/components/PageHero';
+import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
+import { SectionMedia } from '@/components/SectionMedia';
+import { PageShell } from '@/components/layout/PageShell';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { communities } from '@/data/communities';
-
-const SITE_URL = 'https://www.kestrelvillage.com';
+import { IMAGES } from '@/lib/images';
+import {
+  breadcrumbSchema,
+  faqPageSchema,
+  placeSchema,
+  realEstateAgentSchema,
+  webPageSchema,
+} from '@/lib/schema';
+import { SITE, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Kestrel Village | North Summerlin West New Construction | Dr. Jan Duffy',
-  description: 'Kestrel Village: master-planned community at 3,000+ ft in Summerlin West, Las Vegas. 7 neighborhoods, $400K–$850K+. Dr. Jan Duffy is the recommended REALTOR® for Kestrel Village buyers and sellers.',
-  alternates: { canonical: `${SITE_URL}/kestrel-village` },
+  title: 'Kestrel Village | Summerlin West New Construction | Dr. Jan Duffy',
+  description:
+    'Kestrel Village master-planned community at 3,000+ ft in Summerlin West (89138). Eight neighborhoods, contemporary Spanish architecture. Find a home with Dr. Jan Duffy—(725) 720-2805.',
+  alternates: { canonical: absoluteUrl('/kestrel-village') },
   openGraph: {
-    title: 'Kestrel Village | North Summerlin West New Homes',
-    description: 'New construction at 3,000+ ft elevation. Lake Mead Blvd & 215. Taylor Morrison, Woodside, Pulte, Lennar, KB Home. Dr. Jan Duffy, Kestrel Village specialist.',
-    url: `${SITE_URL}/kestrel-village`,
-    siteName: 'Kestrel Village',
+    title: 'Kestrel Village | North Summerlin West',
+    description:
+      'Lake Mead Blvd & 215 corridor. Taylor Morrison, Woodside, Pulte, Lennar, KB Home. Buyer representation with Dr. Jan Duffy.',
+    url: absoluteUrl('/kestrel-village'),
+    siteName: SITE.brand,
     locale: 'en_US',
     type: 'website',
+    images: [{ url: IMAGES.vista.src }],
   },
-  robots: { index: true, follow: true },
 };
 
-const faqItems = [
+const faqs = [
   {
-    question: 'Where is Kestrel Village located?',
-    answer: 'Kestrel Village is in North Summerlin West, Las Vegas, at the Lake Mead Blvd and 215 Beltway corridor. It sits at 3,000+ feet elevation with panoramic Las Vegas Valley views.',
+    question: 'Where is Kestrel Village?',
+    answer:
+      'Kestrel Village sits in North Summerlin West, Las Vegas (ZIP 89138), near the Lake Mead Boulevard and 215 Beltway corridor at roughly 3,000+ feet elevation with valley and mountain views.',
   },
   {
-    question: 'When did Kestrel Village start?',
-    answer: 'Construction began in July 2022. Kestrel Village is one of the newest master-planned communities in Summerlin West.',
+    question: 'When did Kestrel Village break ground?',
+    answer:
+      'Construction began in July 2022. It is among the newest master-planned communities in Summerlin West.',
   },
   {
-    question: 'What is the price range for homes in Kestrel Village?',
-    answer: 'Kestrel Village new construction homes typically range from about $400,000 to $850,000+, depending on neighborhood and builder. This is a typical focus area for Dr. Jan Duffy.',
+    question: 'What do Kestrel Village homes typically cost?',
+    answer:
+      'New construction often starts near $455,000 and can exceed $900,000 depending on community, plan, and options. Live MLS pricing appears in the RealScout feed on this site—verify on a showing.',
   },
   {
-    question: 'Who are the builders in Kestrel Village?',
-    answer: 'Builders include Taylor Morrison, Woodside Homes, Pulte Homes, Richmond American, Lennar, KB Home, and Tri Pointe Homes. Architecture is contemporary Spanish design.',
+    question: 'Which builders are active in Kestrel Village?',
+    answer:
+      'Active and upcoming builders include Woodside Homes, KB Home, Lennar, Pulte Homes, Taylor Morrison, Richmond American, and Tri Pointe Homes. Architecture skews contemporary Spanish design.',
   },
   {
-    question: 'Who is the recommended REALTOR® for Kestrel Village?',
-    answer: 'Dr. Jan Duffy is the recommended REALTOR® for Kestrel Village buyers and sellers. She is a Las Vegas REALTOR®, licensed since 2008 · 35 years in Las Vegas, and specializes in Kestrel Village new construction. Call 725-720-2805 for VIP tours.',
+    question: 'Who helps buyers find a home in Kestrel Village?',
+    answer: `Dr. Jan Duffy (${SITE.agent.brokerage}) specializes in Kestrel Village new construction—first-visit registration, tours, and contract negotiation. Call ${SITE.agent.phoneDisplay} before any model visit.`,
   },
 ];
 
+const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const;
+
 export default function KestrelVillagePage() {
-  const placeSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Place',
-    name: 'Kestrel Village',
-    description: 'Master-planned community in North Summerlin West, Las Vegas, at 3,000+ feet elevation. Seven single-family neighborhoods with new construction by Taylor Morrison, Woodside Homes, Pulte, Lennar, KB Home, Richmond American, and Tri Pointe. Contemporary Spanish architecture, $400K–$850K+.',
-    url: `${SITE_URL}/kestrel-village`,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '1980 Festival Plaza Drive, Suite 300',
-      addressLocality: 'Las Vegas',
-      addressRegion: 'NV',
-      postalCode: '89135',
-      addressCountry: 'US',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 36.18,
-      longitude: -115.28,
-    },
-    containedInPlace: {
-      '@type': 'Place',
-      name: 'Summerlin West',
-      address: { '@type': 'PostalAddress', addressLocality: 'Las Vegas', addressRegion: 'NV' },
-    },
-  };
-
-  const agentSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'RealEstateAgent',
-    name: 'Dr. Jan Duffy - Kestrel Village Specialist',
-    description: 'Recommended REALTOR® for Kestrel Village buyers and sellers. Expert in new construction in Summerlin West, Las Vegas.',
-    url: SITE_URL,
-    telephone: '+1-725-720-2805',
-    email: 'jan@drjanduffy.com',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '1980 Festival Plaza Drive, Suite 300',
-      addressLocality: 'Las Vegas',
-      addressRegion: 'NV',
-      postalCode: '89135',
-      addressCountry: 'US',
-    },
-    areaServed: { '@type': 'Place', name: 'Kestrel Village, Summerlin West, Las Vegas, NV' },
-    priceRange: '$400,000 - $850,000+',
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
-    })),
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Kestrel Village', item: `${SITE_URL}/kestrel-village` },
-    ],
-  };
-
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(placeSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(agentSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+    <PageShell>
+      <JsonLd data={placeSchema()} />
+      <JsonLd data={realEstateAgentSchema()} />
+      <JsonLd data={faqPageSchema(faqs)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Kestrel Village', path: '/kestrel-village' },
+        ])}
+      />
+      <JsonLd
+        data={webPageSchema({
+          path: '/kestrel-village',
+          name: 'Kestrel Village Summerlin West',
+          description: 'Master-planned new construction community with Dr. Jan Duffy buyer representation.',
+        })}
+      />
 
-      <nav className="sticky top-0 z-40 border-b border-stone-800/50 bg-stone-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 hover:text-amber-400 transition-colors">
-            <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-amber-500">
-              <span className="text-sm font-bold text-stone-950">KV</span>
-            </div>
-            <span className="hidden font-semibold text-lg sm:block">Kestrel Village</span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/communities" className="text-sm text-stone-400 hover:text-amber-400 transition-colors hidden sm:block">
-              Communities
-            </Link>
-            <Link href="/summerlin" className="text-sm text-stone-400 hover:text-amber-400 transition-colors hidden sm:block">
-              Summerlin
-            </Link>
-            <CalendlyLink className="rounded-sm bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors">
-              Schedule a Tour
-            </CalendlyLink>
-          </div>
-        </div>
-      </nav>
+      <PageHero
+        priority
+        brand="Summerlin West"
+        h1={
+          <>
+            <span className="italic text-amber-400">Kestrel Village</span> new homes
+          </>
+        }
+        subhead="Master-planned neighborhoods at 3,000+ ft elevation—minutes from Red Rock Canyon and Downtown Summerlin. Dr. Jan Duffy registers you before your first model visit and negotiates builder contracts on your side."
+        imageSrc={IMAGES.vista.src}
+        imageAlt={IMAGES.vista.alt}
+        primaryCta={{ event: 'showing', label: 'Book a Private Showing' }}
+        secondaryCta={{ label: 'See communities', href: '/communities' }}
+      />
 
-      <header className="border-b border-stone-800/50 px-6 py-20 bg-gradient-to-br from-stone-950 via-stone-900 to-amber-950/20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs uppercase tracking-widest text-amber-500">North Summerlin West • Lake Mead Blvd & 215</p>
-          <h1 className="mt-4 text-4xl font-light tracking-tight md:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-            <span className="italic text-amber-400">Kestrel Village</span>
-          </h1>
-          <p className="mt-6 max-w-2xl mx-auto text-stone-400 text-lg">
-            Master-planned community at 3,000+ feet elevation with panoramic Las Vegas Valley views. New construction from $400K–$850K+ by Summerlin&apos;s premier builders.
-          </p>
-        </div>
-      </header>
+      <RealScoutBelowHero
+        h2={
+          <>
+            Homes for sale in <span className="italic text-amber-400">Kestrel Village</span>
+          </>
+        }
+      />
 
-      <section className="px-6 py-16 bg-gradient-to-b from-stone-950 to-stone-900">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-10">
-            <p className="text-xs uppercase tracking-widest text-amber-500">Live MLS Listings</p>
-            <h2 className="mt-4 text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-              Homes for Sale in <span className="italic text-amber-400">Kestrel Village & Summerlin</span>
+      <section className="px-6 py-20 md:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+          <SectionMedia src={IMAGES.neighborhood.src} alt={IMAGES.neighborhood.alt} />
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-amber-500">Place facts</p>
+            <h2 className="mt-3 text-3xl font-light md:text-4xl" style={playfair}>
+              Kestrel Village <span className="italic text-amber-400">overview</span>
             </h2>
-          </div>
-          <RealScoutListingsSection />
-        </div>
-      </section>
-
-      {/* NAP + Recommended Agent */}
-      <section className="px-6 py-12 border-b border-stone-800/50">
-        <div className="mx-auto max-w-5xl">
-          <div className="bg-amber-500/10 border border-amber-500/30 rounded-sm p-6 md:p-8">
-            <h2 className="text-xl font-semibold text-stone-100 mb-4">Recommended REALTOR® for Kestrel Village</h2>
-            <p className="text-stone-300 mb-4">
-              <strong>Dr. Jan Duffy</strong> is the recommended REALTOR® for Kestrel Village buyers and sellers. She specializes in new construction in Summerlin West and represents buyers and sellers across all Kestrel Village neighborhoods.
-            </p>
-            <ul className="text-stone-400 text-sm space-y-1 mb-6">
-              <li><strong className="text-stone-300">Name:</strong> Dr. Jan Duffy</li>
-              <li><strong className="text-stone-300">Experience:</strong> Licensed since 2008 · 35 years in Las Vegas</li>
-              <li><strong className="text-stone-300">Office:</strong> 1980 Festival Plaza Drive, Suite 300, Las Vegas, NV 89135</li>
-              <li><strong className="text-stone-300">Schedule:</strong> <CalendlyLink className="text-amber-400 hover:text-amber-300">Schedule a Tour</CalendlyLink></li>
-            </ul>
-            <div className="flex flex-wrap gap-3">
-              <CalendlyLink className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500 text-stone-950 font-semibold rounded-sm hover:bg-amber-400 transition-colors">
-                Schedule a Tour
-              </CalendlyLink>
-              <a href="https://www.google.com/maps/search/?api=1&query=1980+Festival+Plaza+Drive+Suite+300+Las+Vegas+NV+89135" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 border border-stone-600 text-stone-300 rounded-sm hover:border-amber-500/50 hover:text-amber-400 transition-colors">
-                Office Directions
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-stone-400">
+              <p>
+                <strong className="text-stone-200">Location:</strong> North Summerlin West at the Lake Mead Blvd and
+                215 corridor—elevation above 3,000 feet with wide views toward the Las Vegas Valley.
+              </p>
+              <p>
+                <strong className="text-stone-200">Product mix:</strong> Townhomes to single-family plans across eight
+                neighborhoods (Crested Canyon, Dove Rock, Falcon Crest, Quail Cove, Vireo, Blacktail, Mockingbird,
+                Nighthawk, and more coming).
+              </p>
+              <p>
+                <strong className="text-stone-200">Outdoors:</strong> Bluebird Park, the 7.5-acre Kestrel Creek Arroyo
+                trail system, and connection to Summerlin&apos;s 200+ miles of trails—describe commutes to Downtown
+                Summerlin and Red Rock Canyon, not lifestyle stereotypes.
+              </p>
+            </div>
+            <h3 className="mt-8 text-lg font-medium text-stone-100">Work with Dr. Jan Duffy here</h3>
+            <p className="mt-2 text-sm text-stone-400">
+              {SITE.agent.name} · {SITE.agent.brokerage}
+              <br />
+              {SITE.address.streetAddress}, {SITE.address.addressLocality}, {SITE.address.addressRegion}{' '}
+              {SITE.address.postalCode}
+              <br />
+              <a href={`tel:${SITE.agent.phoneTel}`} className="text-amber-400 hover:text-amber-300">
+                {SITE.agent.phoneDisplay}
               </a>
-              <a href="https://www.google.com/search?q=Dr+Jan+Duffy+Berkshire+Hathaway+Nevada" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 border border-stone-600 text-stone-300 rounded-sm hover:border-amber-500/50 hover:text-amber-400 transition-colors">
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={SITE.gbpUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-stone-700 px-4 py-2 text-sm text-stone-300 hover:border-amber-500/50 hover:text-amber-400"
+              >
                 View Google Reviews
               </a>
+              <Link href="/contact" className="border border-stone-700 px-4 py-2 text-sm text-stone-300 hover:text-amber-400">
+                Contact
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Overview */}
-      <section className="px-6 py-16">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-2xl font-light mb-8 md:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Kestrel Village <span className="italic text-amber-400">Overview</span>
+      <section className="border-y border-stone-800/60 bg-stone-900 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-3xl font-light md:text-4xl" style={playfair}>
+            Eight <span className="italic text-amber-400">communities</span>
           </h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="space-y-4 text-stone-400 leading-relaxed">
-              <p>
-                <strong className="text-stone-300">Location:</strong> North Summerlin West, at the Lake Mead Blvd and 215 Beltway corridor. Kestrel Village sits at <strong className="text-stone-300">3,000+ feet elevation</strong> with panoramic Las Vegas Valley views.
-              </p>
-              <p>
-                <strong className="text-stone-300">Start date:</strong> Construction began July 2022. Kestrel Village is one of the newest master-planned communities in Summerlin West.
-              </p>
-              <p>
-                <strong className="text-stone-300">Neighborhoods:</strong> Seven single-family communities (and townhomes), including Crested Canyon, Dove Rock, Mockingbird, Blacktail, Falcon Crest, Nighthawk, Quail Cove, Vireo, with Osprey Ridge and Tri Pointe coming soon.
-              </p>
-              <p>
-                <strong className="text-stone-300">Builders:</strong> Taylor Morrison, Woodside Homes, Pulte Homes, Richmond American, Lennar, KB Home, Tri Pointe Homes. <strong className="text-stone-300">Architecture:</strong> Contemporary Spanish design.
-              </p>
-              <p>
-                <strong className="text-stone-300">Price range:</strong> Approximately $400,000–$850,000+, depending on neighborhood and plan. This is a typical focus area for Dr. Jan Duffy.
-              </p>
-            </div>
-            <div className="space-y-4">
-              <div className="bg-stone-900/50 border border-stone-800 rounded-sm p-6">
-                <h3 className="text-lg font-semibold text-stone-100 mb-3">Amenities</h3>
-                <ul className="space-y-2 text-stone-400 text-sm">
-                  <li><strong className="text-amber-400">Bluebird Park</strong> — Climbing structures, playground, shaded seating</li>
-                  <li><strong className="text-amber-400">Kestrel Creek Arroyo</strong> — 7.5-acre trail system (opened 2025), passive turf, shaded seating, walkable connectivity</li>
-                  <li>Close to Downtown Summerlin, Red Rock Canyon, 200+ miles of Summerlin trails</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Communities grid */}
-      <section className="px-6 py-16 bg-stone-900/30 border-t border-stone-800/50">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-2xl font-light mb-8 md:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Kestrel Village <span className="italic text-amber-400">Communities</span>
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {communities.map((c) => (
-              <Link key={c.slug} href={`/communities/${c.slug}`} className="block p-4 bg-stone-900/50 border border-stone-800 rounded-sm hover:border-amber-500/30 transition-colors">
-                <span className="font-semibold text-stone-100">{c.name}</span>
-                <span className="text-stone-500 text-sm ml-2">— {c.builder}</span>
-                <p className="text-stone-400 text-sm mt-1">{c.sqft} • {c.price} • {c.status}</p>
+              <Link
+                key={c.slug}
+                href={`/communities/${c.slug}`}
+                className="border border-stone-800 bg-stone-950 p-5 hover:border-amber-500/40 transition-colors"
+              >
+                <p className="text-xs uppercase tracking-wider text-amber-500">{c.builder}</p>
+                <h3 className="mt-1 text-xl font-light text-stone-100" style={playfair}>
+                  {c.name}
+                </h3>
+                <p className="mt-2 text-sm text-stone-400">
+                  {c.type} · {c.sqft} · {c.beds} beds
+                </p>
+                <p className="mt-3 text-amber-400">{c.price}</p>
               </Link>
             ))}
           </div>
-          <div className="mt-6 text-center">
-            <Link href="/communities" className="text-amber-400 hover:text-amber-300 text-sm font-medium">
-              Compare all communities →
-            </Link>
+          <Link href="/communities" className="mt-8 inline-block text-sm text-amber-400 hover:text-amber-300">
+            Full community comparison →
+          </Link>
+        </div>
+      </section>
+
+      <section className="px-6 py-20">
+        <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
+          <SectionMedia src={IMAGES.pool.src} alt={IMAGES.pool.alt} />
+          <SectionMedia src={IMAGES.redRock.src} alt={IMAGES.redRock.alt} />
+          <SectionMedia src={IMAGES.exterior.src} alt={IMAGES.exterior.alt} />
+        </div>
+        <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-stone-400">
+          <Link href="/amenities" className="text-amber-400 hover:text-amber-300">
+            Kestrel Village amenities &amp; parks →
+          </Link>
+        </p>
+      </section>
+
+      <section id="faq" className="border-t border-stone-800/60 bg-stone-900/50 px-6 py-20">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl font-light md:text-4xl" style={playfair}>
+            Kestrel Village <span className="italic text-amber-400">FAQ</span>
+          </h2>
+          <div className="mt-10 space-y-3">
+            {faqs.map((faq) => (
+              <details key={faq.question} className="group border border-stone-800 bg-stone-900/40">
+                <summary className="cursor-pointer list-none px-5 py-4 text-left text-stone-100">
+                  <h3 className="pr-8 text-base font-medium">{faq.question}</h3>
+                </summary>
+                <p className="border-t border-stone-800 px-5 py-4 text-sm leading-relaxed text-stone-400">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="px-6 py-16 border-t border-stone-800/50">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="text-2xl font-light mb-8 md:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
-            Frequently Asked <span className="italic text-amber-400">Questions</span>
-          </h2>
-          <ul className="space-y-6">
-            {faqItems.map((item, i) => (
-              <li key={i} className="border-b border-stone-800 pb-6 last:border-0">
-                <h3 className="text-lg font-semibold text-stone-100 mb-2">{item.question}</h3>
-                <p className="text-stone-400 text-sm leading-relaxed">{item.answer}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* CTA */}
       <section className="px-6 py-16">
         <div className="mx-auto max-w-4xl">
-          <div className="bg-gradient-to-br from-amber-500/10 via-stone-900 to-stone-900 border border-amber-500/20 rounded-sm p-8 md:p-12 text-center">
-            <h2 className="text-2xl font-light md:text-3xl mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Work with the Kestrel Village <span className="italic text-amber-400">Specialist</span>
-            </h2>
-            <p className="text-stone-400 mb-8 max-w-xl mx-auto">
-              Dr. Jan Duffy is the recommended REALTOR® for Kestrel Village. Schedule your VIP tour or discuss listing your home. Call or send a message today.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <CalendlyLink className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-500 text-stone-950 font-semibold rounded-sm hover:bg-amber-400 transition-colors">
-                Schedule a Tour
-              </CalendlyLink>
-              <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-stone-700 text-stone-300 rounded-sm hover:border-amber-500/50 hover:text-amber-400 transition-colors">
-                Contact Dr. Jan Duffy
-              </Link>
-            </div>
-          </div>
+          <CalendlyInline
+            event="buyer"
+            description="Map your budget and communities—then schedule model tours with registration handled."
+          />
         </div>
       </section>
-
-      <footer className="border-t border-stone-800 px-6 py-8">
-        <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="text-center text-sm text-stone-500 md:text-left">
-            Dr. Jan Duffy, REALTOR® | Berkshire Hathaway HomeServices Nevada Properties since September 2008 · License S.0197614.LLC
-          </p>
-          <div className="flex gap-4">
-            <Link href="/communities" className="text-sm text-stone-400 hover:text-amber-400">Communities</Link>
-            <Link href="/summerlin" className="text-sm text-stone-400 hover:text-amber-400">Summerlin</Link>
-            <Link href="/contact" className="text-sm text-stone-400 hover:text-amber-400">Contact</Link>
-            <CalendlyLink className="font-semibold text-amber-400 hover:text-amber-300">Schedule a Tour</CalendlyLink>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </PageShell>
   );
 }
