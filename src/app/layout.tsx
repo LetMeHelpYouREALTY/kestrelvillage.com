@@ -42,7 +42,14 @@ export const metadata: Metadata = {
     siteName: SITE.brand,
     locale: "en_US",
     type: "website",
-    images: [{ url: "/images/hero-kestrel.jpg", width: 1920, height: 1280, alt: "Luxury home in Kestrel Village area" }],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Kestrel Village new construction homes in Summerlin West, Las Vegas",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",

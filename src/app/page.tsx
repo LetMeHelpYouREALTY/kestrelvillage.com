@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CalendlyInline } from '@/components/CalendlyInline';
 import { CalendlyLink } from '@/components/CalendlyLink';
@@ -17,7 +18,43 @@ import {
   placeSchema,
   webPageSchema,
 } from '@/lib/schema';
-import { SITE } from '@/lib/site';
+import { SITE, absoluteUrl } from '@/lib/site';
+
+const HOME_TITLE = 'Kestrel Village New Homes | Summerlin West';
+const HOME_DESCRIPTION =
+  'Kestrel Village new construction in Summerlin West, Las Vegas. Eight communities from $455K. VIP tours with Dr. Jan Duffy: (725) 720-2805.';
+const OG_DESCRIPTION =
+  "New construction homes from $455K in Las Vegas' most sought-after village. 8 communities by Woodside, KB Home, Taylor Morrison, Lennar & Pulte.";
+const TWITTER_DESCRIPTION =
+  "New construction homes from $455K in Las Vegas' most sought-after village.";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: absoluteUrl('/') },
+  openGraph: {
+    title: 'Kestrel Village New Homes | Summerlin West Las Vegas',
+    description: OG_DESCRIPTION,
+    url: absoluteUrl('/'),
+    siteName: SITE.brand,
+    locale: 'en_US',
+    type: 'website',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Kestrel Village new construction homes in Summerlin West, Las Vegas',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HOME_TITLE,
+    description: TWITTER_DESCRIPTION,
+    images: ['/opengraph-image'],
+  },
+};
 
 const faqs = [
   {
