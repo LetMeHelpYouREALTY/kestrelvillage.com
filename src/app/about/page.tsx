@@ -94,7 +94,7 @@ export default function AboutPage() {
             <h2 className="mt-3 text-3xl font-light md:text-4xl" style={playfair}>
               New construction needs a <span className="italic text-amber-400">different</span> playbook
             </h2>
-            <p className="mt-5 text-stone-400 leading-relaxed">
+            <p data-aeo-answer className="mt-5 text-stone-400 leading-relaxed">
               Resale offers close in weeks. Builder deals span months of deposits, design-center choices, and
               incentive windows. Dr. Jan Duffy has guided buyers through Kestrel Village communities from Woodside,
               KB Home, Lennar, Pulte, and Taylor Morrison—reviewing contracts since 2008 with a research-trained eye
@@ -145,7 +145,7 @@ export default function AboutPage() {
             ].map((card) => (
               <div key={card.h3} className="border border-stone-800 bg-stone-950 p-6">
                 <h3 className="text-lg font-medium text-stone-100">{card.h3}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-stone-400">{card.body}</p>
+                <p data-aeo-answer className="mt-3 text-sm leading-relaxed text-stone-400">{card.body}</p>
               </div>
             ))}
           </div>
@@ -174,7 +174,7 @@ export default function AboutPage() {
           <h2 className="text-2xl font-light md:text-3xl" style={playfair}>
             {SITE.agent.name}
           </h2>
-          <p className="mt-2 text-stone-400">
+          <p data-aeo-answer className="mt-2 text-stone-400">
             {SITE.agent.brokerage} · License {SITE.agent.license}
           </p>
           <p className="mt-4 text-stone-300">

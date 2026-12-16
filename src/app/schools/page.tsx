@@ -152,7 +152,7 @@ export default function SchoolsPage() {
         <div className="mx-auto max-w-4xl">
           <div className="rounded-sm border border-stone-800 bg-stone-900/50 p-6">
             <h2 className="mb-2 text-lg font-semibold text-stone-100">Clark County School District (CCSD)</h2>
-            <p className="text-stone-400">
+            <p data-aeo-answer className="text-stone-400">
               Kestrel Village sits in Summerlin West (89138). Public school assignment is determined by CCSD
               zoning. Examples often referenced for this area include William R. Lummis Elementary, Sig Rogich
               Middle School, and Palo Verde High School—confirm your lot with CCSD before closing.
@@ -191,7 +191,7 @@ export default function SchoolsPage() {
             >
               Planning around a campus?
             </h2>
-            <p className="mt-4 text-stone-400">
+            <p data-aeo-answer className="mt-4 text-stone-400">
               Dr. Jan Duffy can share lot-specific address details so you can verify zones with CCSD. She does not
               assign or guarantee school placement.
             </p>

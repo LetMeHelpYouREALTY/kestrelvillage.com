@@ -176,7 +176,7 @@ export default function BuildersPage() {
             <h2 className="text-3xl font-light md:text-4xl" style={playfair}>
               Builder search <span className="italic text-amber-400">without</span> guesswork
             </h2>
-            <p className="mt-4 text-stone-400 leading-relaxed">
+            <p data-aeo-answer className="mt-4 text-stone-400 leading-relaxed">
               Dr. Jan Duffy maps your square-footage, garage, and elevation goals to the right builder
               lineup—then coordinates tours across Dove Rock, Quail Cove, Mockingbird, Blacktail, and more.
             </p>
@@ -196,7 +196,7 @@ export default function BuildersPage() {
                     <h2 className="text-2xl md:text-3xl font-light text-stone-100" style={{ fontFamily: "'Playfair Display', serif" }}>
                       {builder.name}
                     </h2>
-                    <p className="text-amber-400 text-sm">{builder.tagline}</p>
+                    <p data-aeo-answer className="text-amber-400 text-sm">{builder.tagline}</p>
                   </div>
                 </div>
                 <p className="text-stone-400 leading-relaxed max-w-3xl">{builder.description}</p>

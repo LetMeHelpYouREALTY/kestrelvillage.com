@@ -69,7 +69,7 @@ export default function KestrelVillagePage() {
       <JsonLd data={placeSchema()} />
       <JsonLd data={realEstateAgentSchema()} />
       <JsonLd data={faqPageSchema(faqs)} />
-<JsonLd
+      <JsonLd
         data={webPageSchema({
           path: '/kestrel-village',
           name: 'Kestrel Village Summerlin West',
@@ -109,7 +109,7 @@ export default function KestrelVillagePage() {
               Kestrel Village <span className="italic text-amber-400">overview</span>
             </h2>
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-stone-400">
-              <p>
+              <p data-aeo-answer>
                 <strong className="text-stone-200">Location:</strong> North Summerlin West at the Lake Mead Blvd and
                 215 corridor—elevation above 3,000 feet with wide views toward the Las Vegas Valley.
               </p>
@@ -164,7 +164,7 @@ export default function KestrelVillagePage() {
                 href={`/communities/${c.slug}`}
                 className="border border-stone-800 bg-stone-950 p-5 hover:border-amber-500/40 transition-colors"
               >
-                <p className="text-xs uppercase tracking-wider text-amber-500">{c.builder}</p>
+                <p data-aeo-answer className="text-xs uppercase tracking-wider text-amber-500">{c.builder}</p>
                 <h3 className="mt-1 text-xl font-light text-stone-100" style={playfair}>
                   {c.name}
                 </h3>
@@ -205,7 +205,7 @@ export default function KestrelVillagePage() {
                 <summary className="cursor-pointer list-none px-5 py-4 text-left text-stone-100">
                   <h3 className="pr-8 text-base font-medium">{faq.question}</h3>
                 </summary>
-                <p className="border-t border-stone-800 px-5 py-4 text-sm leading-relaxed text-stone-400">
+                <p data-aeo-answer className="border-t border-stone-800 px-5 py-4 text-sm leading-relaxed text-stone-400">
                   {faq.answer}
                 </p>
               </details>

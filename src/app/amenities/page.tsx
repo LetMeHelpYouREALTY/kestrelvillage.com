@@ -134,7 +134,7 @@ export default function AmenitiesPage() {
             <h2 className="mt-3 text-3xl font-light md:text-4xl" style={playfair}>
               Kestrel Creek <span className="italic text-green-400">Arroyo</span>
             </h2>
-            <p className="mt-5 text-stone-400 leading-relaxed">
+            <p data-aeo-answer className="mt-5 text-stone-400 leading-relaxed">
               The heart of Kestrel Village is this 7.5-acre linear park that winds through the community.
               Opened in 2025, Kestrel Creek Arroyo features meandering walking paths, passive turf areas,
               and shaded seating along desert-adapted landscaping.
@@ -170,7 +170,7 @@ export default function AmenitiesPage() {
             <h2 className="mt-3 text-3xl font-light md:text-4xl" style={playfair}>
               Bluebird <span className="italic text-amber-400">Park</span>
             </h2>
-            <p className="mt-5 text-stone-400 leading-relaxed">
+            <p data-aeo-answer className="mt-5 text-stone-400 leading-relaxed">
               Bluebird Park centers on climbing play structures, age-rated equipment, and open lawn—
               with shaded seating areas overlooking the playground.
             </p>
@@ -204,7 +204,7 @@ export default function AmenitiesPage() {
                 className="border border-stone-800 bg-stone-900/40 p-6 transition-colors hover:border-amber-500/30"
               >
                 <h3 className="text-lg font-medium text-stone-100">{item.title}</h3>
-                <p className="mt-2 text-sm text-stone-400">{item.desc}</p>
+                <p data-aeo-answer className="mt-2 text-sm text-stone-400">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -217,7 +217,7 @@ export default function AmenitiesPage() {
           <h2 className="mt-3 text-3xl font-light md:text-4xl" style={playfair}>
             Summerlin <span className="italic text-amber-400">amenities</span>
           </h2>
-          <p className="mt-4 max-w-2xl text-stone-400">
+          <p data-aeo-answer className="mt-4 max-w-2xl text-stone-400">
             Kestrel Village sits inside Summerlin West—Dr. Jan Duffy helps you match commute times and
             lifestyle priorities to the right community and lot.
           </p>
@@ -246,7 +246,7 @@ export default function AmenitiesPage() {
             <h2 className="text-3xl font-light md:text-4xl" style={playfair}>
               Year-round <span className="italic text-amber-400">outdoor living</span>
             </h2>
-            <p className="mt-5 text-stone-400 leading-relaxed">
+            <p data-aeo-answer className="mt-5 text-stone-400 leading-relaxed">
               Kestrel Village&apos;s elevation runs cooler than the valley floor—relevant when you are
               comparing lots, orientation, and outdoor space across builders.
             </p>

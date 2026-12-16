@@ -192,7 +192,7 @@ export default function FloorPlansPage() {
             <h2 className="text-2xl font-light md:text-3xl" style={playfair}>
               Shortlist plans before you tour
             </h2>
-            <p className="mt-4 text-sm text-stone-400 leading-relaxed">
+            <p data-aeo-answer className="mt-4 text-sm text-stone-400 leading-relaxed">
               Dr. Jan Duffy has walked every Kestrel Village model—she narrows communities by bed count,
               stories, garage, and budget before you step into a sales office.
             </p>
@@ -233,7 +233,7 @@ export default function FloorPlansPage() {
               <h2 className="text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Woodside <span className="italic text-amber-400">Homes</span>
               </h2>
-              <p className="text-stone-400 text-sm">3 Communities • Energy Star® Certified</p>
+              <p data-aeo-answer className="text-stone-400 text-sm">3 Communities • Energy Star® Certified</p>
             </div>
           </div>
 
@@ -293,7 +293,7 @@ export default function FloorPlansPage() {
               <h2 className="text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 <span className="italic text-purple-400">Lennar</span>
               </h2>
-              <p className="text-stone-400 text-sm">Everything&apos;s Included® • NextGen® Homes</p>
+              <p data-aeo-answer className="text-stone-400 text-sm">Everything&apos;s Included® • NextGen® Homes</p>
             </div>
           </div>
 
@@ -366,7 +366,7 @@ export default function FloorPlansPage() {
               <h2 className="text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Pulte <span className="italic text-blue-400">Homes</span>
               </h2>
-              <p className="text-stone-400 text-sm">Life Tested® Designs • Three-Story with Rooftop Decks</p>
+              <p data-aeo-answer className="text-stone-400 text-sm">Life Tested® Designs • Three-Story with Rooftop Decks</p>
             </div>
           </div>
 
@@ -420,7 +420,7 @@ export default function FloorPlansPage() {
               <h2 className="text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 Taylor <span className="italic text-orange-400">Morrison</span>
               </h2>
-              <p className="text-stone-400 text-sm">Contemporary Spanish Architecture • 9-Foot Ceilings</p>
+              <p data-aeo-answer className="text-stone-400 text-sm">Contemporary Spanish Architecture • 9-Foot Ceilings</p>
             </div>
           </div>
 
@@ -474,7 +474,7 @@ export default function FloorPlansPage() {
               <h2 className="text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
                 KB <span className="italic text-cyan-400">Home</span>
               </h2>
-              <p className="text-stone-400 text-sm">Built to Order® • 2 Neighborhoods in Kestrel Commons • First 3-Story in Las Vegas</p>
+              <p data-aeo-answer className="text-stone-400 text-sm">Built to Order® • 2 Neighborhoods in Kestrel Commons • First 3-Story in Las Vegas</p>
             </div>
           </div>
 

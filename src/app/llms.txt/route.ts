@@ -1,7 +1,9 @@
 export const dynamic = 'force-dynamic';
 
+import { GOOGLE_SEARCH_CONSOLE } from '@/lib/google-search-console';
+
 export async function GET() {
-  const baseUrl = 'https://www.kestrelvillage.com';
+  const baseUrl = GOOGLE_SEARCH_CONSOLE.propertyUrl;
   const content = `# Kestrel Village — Dr. Jan Duffy
 > Luxury new-construction home search in Kestrel Village, Summerlin West, Las Vegas
 
@@ -36,6 +38,15 @@ Community index: [${baseUrl}/communities](${baseUrl}/communities)
 Spokes: why-representation, new-construction-guide, financing, sell-to-buy, relocation, builders, floor-plans, amenities, summerlin, schools, map, compare, market-report, investment, about, testimonials.
 
 Every page includes path-aware related links with localized anchors (place + service) plus footer equity links.
+
+## Google Search Console (canonical indexing)
+- **Property URL:** ${GOOGLE_SEARCH_CONSOLE.propertyUrl}
+- **Canonical host:** ${GOOGLE_SEARCH_CONSOLE.canonicalHost} (apex redirects 301 to www)
+- **Sitemap:** ${GOOGLE_SEARCH_CONSOLE.sitemapUrl} (also declared in robots.txt)
+- **Robots:** ${GOOGLE_SEARCH_CONSOLE.robotsUrl}
+- **Verification:** Set env \`GOOGLE_SITE_VERIFICATION\` (meta tag) in Vercel Production + Preview
+- **GA4 link:** Associate measurement ID ${GOOGLE_SEARCH_CONSOLE.ga4MeasurementId} in GSC Settings
+- **After deploy:** Submit sitemap once; use URL Inspection on /, /kestrel-village, /listings
 
 ## Key pages
 - [Home](${baseUrl}/)

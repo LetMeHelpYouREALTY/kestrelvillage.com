@@ -93,7 +93,7 @@ export default function SellToBuyAtKestrelPage() {
             What is my home worth{' '}
             <span className="italic text-amber-400">before I reserve at Kestrel?</span>
           </h2>
-          <p className="mt-5 max-w-3xl text-stone-400 leading-relaxed">
+          <p data-aeo-answer className="mt-5 max-w-3xl text-stone-400 leading-relaxed">
             A sell-to-buy plan starts with your current equity, not a generic Summerlin pitch. We pair your list price
             and carry costs with builder deposits, rate-lock windows, and the communities on your Kestrel short list.
           </p>
@@ -131,7 +131,7 @@ export default function SellToBuyAtKestrelPage() {
               ].map((step) => (
                 <li key={step.h3} className="border-l border-amber-500/40 pl-4">
                   <h3 className="font-medium text-stone-100">{step.h3}</h3>
-                  <p className="mt-1 leading-relaxed">{step.body}</p>
+                  <p data-aeo-answer className="mt-1 leading-relaxed">{step.body}</p>
                 </li>
               ))}
             </ol>

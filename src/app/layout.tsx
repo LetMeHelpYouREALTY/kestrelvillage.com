@@ -49,8 +49,25 @@ export const metadata: Metadata = {
     title: "Kestrel Village Luxury Homes | Dr. Jan Duffy",
     description: "Find your Kestrel Village home with Dr. Jan Duffy. Call (725) 720-2805.",
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   alternates: { canonical: SITE.domain },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   other: { "theme-color": "#0c0a09" },
 };
 
@@ -98,6 +115,12 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://assets.calendly.com" />
         <link rel="dns-prefetch" href="https://calendly.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link
+          rel="sitemap"
+          type="application/xml"
+          title="Sitemap"
+          href="/sitemap.xml"
+        />
         <JsonLd data={websiteSchema} />
         <JsonLd data={orgSchema} />
         <JsonLd data={personSchema} />

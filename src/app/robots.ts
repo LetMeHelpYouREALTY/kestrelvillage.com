@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { GOOGLE_SEARCH_CONSOLE } from '@/lib/google-search-console';
 
 const AI_AGENTS = [
   'GPTBot',
@@ -27,6 +28,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: '*', allow: '/' },
       ...AI_AGENTS.map((userAgent) => ({ userAgent, allow: '/' })),
     ],
-    sitemap: 'https://www.kestrelvillage.com/sitemap.xml',
+    sitemap: GOOGLE_SEARCH_CONSOLE.sitemapUrl,
+    host: GOOGLE_SEARCH_CONSOLE.canonicalHost,
   };
 }

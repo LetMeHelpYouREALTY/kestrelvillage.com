@@ -95,7 +95,7 @@ export default function NeighborhoodMapPage() {
               title="Kestrel Village Neighborhood Map"
             />
           </div>
-          <p className="mt-4 text-center text-sm text-stone-500">
+          <p data-aeo-answer className="mt-4 text-center text-sm text-stone-500">
             Summerlin West, Las Vegas, NV 89138 · Call Dr. Jan Duffy before your first visit:{' '}
             <a href={`tel:${SITE.agent.phoneTel}`} className="text-amber-400">
               {SITE.agent.phoneDisplay}
@@ -120,7 +120,7 @@ export default function NeighborhoodMapPage() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs uppercase text-amber-500">{c.builder}</p>
+                    <p data-aeo-answer className="text-xs uppercase text-amber-500">{c.builder}</p>
                     <h3 className="mt-0.5 font-semibold text-stone-100">{c.name}</h3>
                     <p className="mt-1 text-sm text-stone-400">{c.price}</p>
                   </div>
@@ -172,7 +172,7 @@ export default function NeighborhoodMapPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 {keyAmenities.map((a) => (
                   <div key={a.name} className="rounded-sm border border-stone-800 bg-stone-950/50 p-4">
-                    <p className="font-semibold text-stone-100">{a.name}</p>
+                    <p data-aeo-answer className="font-semibold text-stone-100">{a.name}</p>
                     <p className="mt-0.5 text-sm text-amber-400">{a.distance}</p>
                     <p className="mt-1 text-sm text-stone-500">{a.desc}</p>
                   </div>

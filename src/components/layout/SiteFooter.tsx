@@ -91,6 +91,10 @@ export function SiteFooter() {
         </div>
 
         <p className="mt-12 text-center text-xs text-stone-600">
+          <Link href="/sitemap.xml" className="hover:text-stone-500 transition-colors">
+            Sitemap
+          </Link>
+          {' · '}
           © {new Date().getFullYear()} {SITE.brand}. Information deemed reliable but not guaranteed.
           Prices and availability change. Equal Housing Opportunity.
         </p>

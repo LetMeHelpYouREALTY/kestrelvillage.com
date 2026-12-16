@@ -143,7 +143,7 @@ export default function HomePage() {
             >
               Kestrel Village <span className="italic text-amber-400">communities</span>
             </h2>
-            <p className="mt-4 text-stone-400">
+            <p data-aeo-answer className="mt-4 text-stone-400">
               Townhomes to single-family plans from Summerlin&apos;s major builders. Tap a community for specs—then tour with representation.
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function HomePage() {
               Builder sales teams sell homes.{' '}
               <span className="italic text-amber-400">Jan represents you.</span>
             </h2>
-            <p className="mt-5 text-stone-400 leading-relaxed">
+            <p data-aeo-answer className="mt-5 text-stone-400 leading-relaxed">
               First-visit registration protects your right to independent advice. Her service costs you nothing extra on new construction—the builder pays the commission.
             </p>
             <ul className="mt-8 space-y-4 text-sm text-stone-300">
@@ -224,7 +224,7 @@ export default function HomePage() {
                 Elevation, trails, and <span className="italic text-amber-400">Red Rock</span> access
               </h2>
             </div>
-            <p className="text-stone-400">
+            <p data-aeo-answer className="text-stone-400">
               Kestrel Creek Arroyo, Bluebird Park, and quick drives to Downtown Summerlin and Red Rock Canyon—describe the place with commute times and amenities, not lifestyle stereotypes.
             </p>
           </div>
@@ -253,7 +253,7 @@ export default function HomePage() {
               Selling your current home to buy at{' '}
               <span className="italic text-amber-400">Kestrel Village</span>
             </h2>
-            <p className="mt-5 text-stone-400 leading-relaxed">
+            <p data-aeo-answer className="mt-5 text-stone-400 leading-relaxed">
               Timing list price, contingencies, and builder deposits is a two-transaction problem. Book a listing consultation so both sides stay coordinated.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -286,7 +286,7 @@ export default function HomePage() {
             >
               Three ways to <span className="italic text-amber-400">start</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-stone-400">
+            <p data-aeo-answer className="mx-auto mt-4 max-w-2xl text-stone-400">
               Showing · buyer consultation · listing consultation. Pick the path that matches where you are.
             </p>
           </div>
@@ -323,7 +323,7 @@ export default function HomePage() {
                 <summary className="cursor-pointer list-none px-5 py-4 text-left text-stone-100">
                   <h3 className="pr-8 text-base font-medium">{faq.question}</h3>
                 </summary>
-                <p className="border-t border-stone-800 px-5 py-4 text-sm leading-relaxed text-stone-400">
+                <p data-aeo-answer className="border-t border-stone-800 px-5 py-4 text-sm leading-relaxed text-stone-400">
                   {faq.answer}
                 </p>
               </details>
@@ -342,7 +342,7 @@ export default function HomePage() {
             >
               Meet your <span className="italic text-amber-400">Kestrel Village</span> agent
             </h2>
-            <p className="mt-4 text-stone-400 leading-relaxed">
+            <p data-aeo-answer className="mt-4 text-stone-400 leading-relaxed">
               {SITE.agent.name} · {SITE.agent.brokerage} · License {SITE.agent.license}
             </p>
             <p className="mt-2 text-stone-300">

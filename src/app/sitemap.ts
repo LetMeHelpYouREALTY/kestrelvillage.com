@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { getAllCommunitySlugs } from '@/data/communities';
+import { SITE } from '@/lib/site';
 
-const BASE_URL = 'https://www.kestrelvillage.com';
+const BASE_URL = SITE.domain;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

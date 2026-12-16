@@ -83,7 +83,7 @@ export default function SummerlinPage() {
             >
               Why buyers start in <span className="italic text-amber-400">Kestrel Village</span>
             </h2>
-            <p className="mt-5 text-stone-400 leading-relaxed">
+            <p data-aeo-answer className="mt-5 text-stone-400 leading-relaxed">
               Elevation, newer inventory, and proximity to Red Rock Canyon and Downtown Summerlin shopping. Dr. Jan Duffy compares builder incentives community by community.
             </p>
             <h3 className="mt-8 text-lg text-stone-100">Commute and access facts</h3>
