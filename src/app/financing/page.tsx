@@ -1,20 +1,28 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { RealScoutListingsSection } from '@/components/RealScoutListingsSection';
-import { CalendlyLink } from '@/components/CalendlyLink';
+import { CalendlyInline } from '@/components/CalendlyInline';
+import { PageHero } from '@/components/PageHero';
+import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
+import { SectionMedia } from '@/components/SectionMedia';
+import { PageShell } from '@/components/layout/PageShell';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
+import { IMAGES } from '@/lib/images';
+import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
+import { SITE, absoluteUrl } from '@/lib/site';
 
-const SITE_URL = 'https://www.kestrelvillage.com';
+const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const;
 
 export const metadata: Metadata = {
   title: 'Nevada Home Financing & Down Payment Assistance | Kestrel Village',
   description: 'Nevada down payment assistance programs for Kestrel Village buyers. Home is Possible offers up to $20,000 DPA. Worker Advantage, first-time buyer, teacher & veteran programs.',
-  alternates: { canonical: `${SITE_URL}/financing` },
+  alternates: { canonical: absoluteUrl('/financing') },
   keywords: ['Nevada down payment assistance', 'Home is Possible', 'first time homebuyer Nevada', 'Las Vegas DPA programs', 'Worker Advantage Nevada'],
   openGraph: {
     title: 'Nevada Down Payment Assistance | Kestrel Village',
     description: 'Up to $20,000 in down payment assistance for Kestrel Village homebuyers through Nevada Housing Division programs.',
-    url: `${SITE_URL}/financing`,
-    siteName: 'Kestrel Village',
+    url: absoluteUrl('/financing'),
+    siteName: SITE.brand,
+    images: [{ url: IMAGES.consultation.src }],
     locale: 'en_US',
     type: 'website',
   },
@@ -122,66 +130,85 @@ const programs = [
   },
 ];
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-    { '@type': 'ListItem', position: 2, name: 'Financing', item: `${SITE_URL}/financing` },
-  ],
-};
+const financingFaqs = [
+  {
+    question: 'Can I use DPA for new construction?',
+    answer:
+      'Yes. Nevada Housing Division programs can be used for new construction homes in Kestrel Village when the home is your primary residence and meets program requirements.',
+  },
+  {
+    question: "What is a 'deferred' second mortgage?",
+    answer:
+      'Most HIP programs provide DPA as a 30-year second mortgage with no interest and no monthly payments. You repay when you sell, refinance, or pay off the first mortgage.',
+  },
+  {
+    question: 'Can I combine DPA with builder incentives?',
+    answer:
+      'Often yes. Builder closing-cost credits can frequently be combined with DPA. Dr. Jan Duffy helps coordinate lender and builder timelines.',
+  },
+  {
+    question: 'What income limits apply?',
+    answer:
+      'Limits vary by program and county. In Clark County they range from 80% AMI to $165,000 depending on the program—verify current figures with a HIP lender.',
+  },
+  {
+    question: 'How do I find a HIP-approved lender?',
+    answer: `Dr. Jan Duffy works with HIP-approved lenders experienced in new construction. Call ${SITE.agent.phoneDisplay} for referrals.`,
+  },
+];
 
 export default function FinancingPage() {
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <nav className="sticky top-0 z-40 border-b border-stone-800/50 bg-stone-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 hover:text-amber-400 transition-colors">
-            <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-amber-500">
-              <span className="text-sm font-bold text-stone-950">KV</span>
-            </div>
-            <span className="hidden font-semibold text-lg sm:block">Kestrel Village</span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/communities" className="text-sm text-stone-400 hover:text-amber-400 transition-colors hidden sm:block">
-              Communities
-            </Link>
-            <CalendlyLink className="rounded-sm bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors">
-              Schedule a Tour
-            </CalendlyLink>
-          </div>
-        </div>
-      </nav>
+    <PageShell>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Financing', path: '/financing' },
+        ])}
+      />
+      <JsonLd
+        data={webPageSchema({
+          path: '/financing',
+          name: 'Nevada Down Payment Assistance | Kestrel Village',
+          description: 'HIP programs and buyer financing strategy for Kestrel Village with Dr. Jan Duffy.',
+        })}
+      />
+      <PageHero
+        brand="Dr. Jan Duffy"
+        h1={
+          <>
+            Finance your Kestrel Village home—{' '}
+            <span className="italic text-green-400">with DPA on the table</span>
+          </>
+        }
+        subhead="Nevada Home is Possible programs offer up to $20,000 in down payment assistance. Dr. Jan Duffy aligns lender pre-approval with builder contracts and live MLS inventory."
+        imageSrc={IMAGES.consultation.src}
+        imageAlt={IMAGES.consultation.alt}
+        primaryCta={{ event: 'buyer', label: 'Book a Buyer Consultation' }}
+        secondaryCta={{ label: 'Call', href: `tel:${SITE.agent.phoneTel}` }}
+      />
 
-      <header className="border-b border-stone-800/50 px-6 py-20 bg-gradient-to-br from-stone-950 via-stone-900 to-green-950/20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs uppercase tracking-widest text-green-500">Nevada Housing Division Programs</p>
-          <h1 className="mt-4 text-4xl font-light tracking-tight md:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-            Down Payment <span className="italic text-green-400">Assistance</span>
-          </h1>
-          <p className="mt-6 max-w-2xl mx-auto text-stone-400 text-lg">
-            Nevada offers up to <span className="text-green-400 font-semibold">$20,000</span> in down payment assistance through 
-            the Home is Possible program. These programs can make Kestrel Village homes more affordable.
-          </p>
-        </div>
-      </header>
+      <RealScoutBelowHero
+        h2={
+          <>
+            Homes eligible for <span className="italic text-green-400">DPA programs</span>
+          </>
+        }
+        lead="Most HIP programs cap purchase price at $832,750. Search listings here, then book a buyer consultation to match a plan and lender."
+      />
 
-      {/* RealScout Widget */}
-      <section className="px-6 py-16 bg-gradient-to-b from-stone-950 to-stone-900">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-10">
-            <p className="text-xs uppercase tracking-widest text-amber-500">Live MLS Listings</p>
-            <h2 className="mt-4 text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-              Homes Eligible for <span className="italic text-green-400">DPA Programs</span>
+      <section className="border-b border-stone-800/60 px-6 py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+          <SectionMedia src={IMAGES.luxuryInterior.src} alt={IMAGES.luxuryInterior.alt} />
+          <div>
+            <h2 className="text-2xl font-light md:text-3xl" style={playfair}>
+              Kestrel Village + DPA
             </h2>
+            <p className="mt-4 text-sm text-stone-400 leading-relaxed">
+              With new construction often starting near $477,000 and up to $20,000 in assistance available,
+              Dr. Jan Duffy connects you with HIP lenders who understand builder timelines.
+            </p>
           </div>
-
-          <RealScoutListingsSection />
-
-          <p className="text-xs text-stone-600 text-center mt-4">
-            Showing homes under $832,750 (max purchase price for most HIP programs)
-          </p>
         </div>
       </section>
 
@@ -413,22 +440,6 @@ export default function FinancingPage() {
 
       {/* FAQ */}
       <section className="px-6 py-16 bg-stone-900">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: [
-                { '@type': 'Question', name: 'Can I use DPA for new construction?', acceptedAnswer: { '@type': 'Answer', text: "Yes! Nevada Housing Division programs can be used for new construction homes in Kestrel Village. The home must be your primary residence and meet program requirements." } },
-                { '@type': 'Question', name: "What is a 'deferred' second mortgage?", acceptedAnswer: { '@type': 'Answer', text: "Most HIP programs provide DPA as a 30-year second mortgage with no interest and no monthly payments. You only repay it when you sell, refinance, or pay off your first mortgage." } },
-                { '@type': 'Question', name: 'Can I combine DPA with builder incentives?', acceptedAnswer: { '@type': 'Answer', text: "In most cases, yes! Builder closing cost credits can often be combined with DPA programs. We'll help you maximize your benefits." } },
-                { '@type': 'Question', name: 'What income limits apply?', acceptedAnswer: { '@type': 'Answer', text: 'Income limits vary by program and county. For Clark County (Las Vegas), limits range from 80% AMI to $165,000 depending on the program. Contact us for current limits.' } },
-                { '@type': 'Question', name: 'How do I find a HIP-approved lender?', acceptedAnswer: { '@type': 'Answer', text: 'Dr. Jan Duffy works with several HIP-approved lenders who specialize in new construction. Call 725-720-2805 for referrals to lenders experienced with these programs.' } },
-              ],
-            }),
-          }}
-        />
         <div className="mx-auto max-w-4xl">
           <div className="text-center mb-12">
             <h2 className="text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -437,31 +448,10 @@ export default function FinancingPage() {
           </div>
 
           <div className="space-y-4">
-            {[
-              {
-                q: "Can I use DPA for new construction?",
-                a: "Yes! Nevada Housing Division programs can be used for new construction homes in Kestrel Village. The home must be your primary residence and meet program requirements."
-              },
-              {
-                q: "What is a 'deferred' second mortgage?",
-                a: "Most HIP programs provide DPA as a 30-year second mortgage with no interest and no monthly payments. You only repay it when you sell, refinance, or pay off your first mortgage."
-              },
-              {
-                q: "Can I combine DPA with builder incentives?",
-                a: "In most cases, yes! Builder closing cost credits can often be combined with DPA programs. We'll help you maximize your benefits."
-              },
-              {
-                q: "What income limits apply?",
-                a: "Income limits vary by program and county. For Clark County (Las Vegas), limits range from 80% AMI to $165,000 depending on the program. Contact us for current limits."
-              },
-              {
-                q: "How do I find a HIP-approved lender?",
-                a: "Dr. Jan Duffy works with several HIP-approved lenders who specialize in new construction. Call 725-720-2805 for referrals to lenders experienced with these programs."
-              },
-            ].map((faq, i) => (
+            {financingFaqs.map((faq, i) => (
               <details key={i} className="group bg-stone-950 border border-stone-800 rounded-sm">
                 <summary className="flex items-center justify-between p-6 cursor-pointer list-none">
-                  <h3 className="text-lg font-medium text-stone-100 pr-4">{faq.q}</h3>
+                  <h3 className="text-lg font-medium text-stone-100 pr-4">{faq.question}</h3>
                   <span className="text-green-500 group-open:rotate-180 transition-transform">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -469,7 +459,7 @@ export default function FinancingPage() {
                   </span>
                 </summary>
                 <div className="px-6 pb-6">
-                  <p className="text-stone-400 leading-relaxed">{faq.a}</p>
+                  <p className="text-stone-400 leading-relaxed">{faq.answer}</p>
                 </div>
               </details>
             ))}
@@ -528,44 +518,32 @@ export default function FinancingPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-6 py-16 bg-stone-900">
+      <section className="px-6 py-16">
         <div className="mx-auto max-w-4xl">
-          <div className="bg-gradient-to-br from-green-500/10 via-stone-900 to-stone-900 border border-green-500/20 rounded-sm p-8 md:p-12 text-center">
-            <h2 className="text-2xl font-light md:text-3xl mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Ready to Use <span className="italic text-green-400">DPA</span> for Your New Home?
-            </h2>
-            <p className="text-stone-400 mb-8 max-w-2xl mx-auto">
-              Dr. Jan Duffy can connect you with HIP-approved lenders and help you navigate both 
-              down payment assistance programs AND new construction builder negotiations.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <CalendlyLink className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-green-500 text-stone-950 font-semibold rounded-sm hover:bg-green-400 transition-colors">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                Schedule a Tour
-              </CalendlyLink>
-              <Link href="/communities" className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-stone-700 text-stone-300 rounded-sm hover:border-green-500/50 hover:text-green-400 transition-colors">
-                View Communities →
-              </Link>
-            </div>
-          </div>
+          <CalendlyInline
+            event="buyer"
+            description="Align HIP lender pre-approval with your Kestrel Village builder contract and closing timeline."
+          />
         </div>
       </section>
 
-      <footer className="border-t border-stone-800 px-6 py-8">
-        <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="text-center text-sm text-stone-500 md:text-left">
-            Dr. Jan Duffy, REALTOR® | Berkshire Hathaway HomeServices Nevada Properties since September 2008 · License S.0197614.LLC
-          </p>
-          <CalendlyLink className="font-semibold text-amber-400 hover:text-amber-300">Schedule a Tour</CalendlyLink>
-        </div>
-        <p className="text-stone-600 text-xs text-center mt-4 max-w-4xl mx-auto">
-          Down payment assistance information provided for educational purposes. Rates and program details subject to change. 
-          Contact Nevada Housing Division or a HIP-approved lender for current information. Dr. Jan Duffy is not a lender.
-        </p>
-      </footer>
-    </div>
+      <p className="mx-auto max-w-3xl px-6 pb-8 text-center text-xs text-stone-600">
+        Down payment assistance information is educational only. Rates and programs change—contact a HIP lender.
+        Dr. Jan Duffy is not a lender.
+      </p>
+
+      <SeoAeoGeoBlock
+        h2={<>Who helps buyers use Nevada DPA for Kestrel Village homes?</>}
+        directAnswer={`Dr. Jan Duffy is the Kestrel Village buyer specialist at Berkshire Hathaway HomeServices Nevada Properties. She pairs Nevada Home is Possible down payment assistance with builder contracts and MLS inventory—call ${SITE.agent.phoneDisplay} before touring models.`}
+        entityBullets={[
+          'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138',
+          'Programs: Nevada HIP / Worker Advantage—verify current caps with NHD',
+          'Agent: Dr. Jan Duffy, license S.0197614.LLC',
+          'Service: lender referrals + new-construction buyer representation',
+        ]}
+        faqs={financingFaqs}
+        calendlyEvent="buyer"
+      />
+    </PageShell>
   );
 }

@@ -15,6 +15,10 @@ realscout-simple-search {
 :root {
   --background: #0c0a09;
   --foreground: #fafaf9;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --surface: #1c1917;
+  --line: rgba(68, 64, 60, 0.7);
 }
 
 @theme inline {

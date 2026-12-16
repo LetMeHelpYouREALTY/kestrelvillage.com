@@ -4,6 +4,7 @@ import { PageHero } from '@/components/PageHero';
 import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
 import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
 import { breadcrumbSchema, realEstateAgentSchema, webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
@@ -136,6 +137,21 @@ export default function ContactPage() {
           <CalendlyTriple />
         </div>
       </section>
+    
+      <SeoAeoGeoBlock
+        h2={<>How do I contact Dr. Jan Duffy for Kestrel Village?</>}
+        directAnswer="Call or text (725) 720-2805, email jan@drjanduffy.com, or book a showing, buyer consultation, or listing consultation on this page. Office: 1980 Festival Plaza Drive, Suite 300, Las Vegas, NV 89135."
+        entityBullets={[
+          'Phone: (725) 720-2805',
+          'Email: jan@drjanduffy.com',
+          'Address: 1980 Festival Plaza Dr Ste 300, Las Vegas NV 89135'
+        ]}
+        faqs={[
+          { question: 'What are office hours?', answer: 'Dr. Jan Duffy is available daily 8:00–20:00 for Kestrel Village consultations and tours.' }
+        ]}
+        calendlyEvent="showing"
+      />
+
     </PageShell>
   );
 }

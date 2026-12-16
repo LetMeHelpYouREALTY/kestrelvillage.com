@@ -7,6 +7,7 @@ import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
 import { SectionMedia } from '@/components/SectionMedia';
 import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
 import { breadcrumbSchema, realEstateAgentSchema, webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
@@ -199,6 +200,22 @@ export default function AboutPage() {
           </CalendlyLink>
         </div>
       </section>
+    
+      <SeoAeoGeoBlock
+        h2={<>Who is Dr. Jan Duffy for Kestrel Village buyers?</>}
+        directAnswer="Dr. Jan Duffy is a Nevada REALTOR® (S.0197614.LLC) with Berkshire Hathaway HomeServices Nevada Properties who specializes in finding Kestrel Village homes in Summerlin West. Call (725) 720-2805 before model visits."
+        entityBullets={[
+          'Agent: Dr. Jan Duffy',
+          'License: S.0197614.LLC',
+          'Focus: Kestrel Village home search',
+          'Phone: (725) 720-2805'
+        ]}
+        faqs={[
+          { question: 'What does Dr. Jan Duffy specialize in?', answer: 'Hyperlocal buyer representation for Kestrel Village new construction in Summerlin West, Las Vegas.' }
+        ]}
+        calendlyEvent="buyer"
+      />
+
     </PageShell>
   );
 }

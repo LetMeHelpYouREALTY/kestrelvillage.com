@@ -52,15 +52,17 @@ export function RealScoutListingsSection() {
       )}
     </div>
     {/* Booking strip directly after the RealScout listings */}
-    <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-sm bg-stone-900 p-6 text-center md:flex-row md:text-left">
-      <p className="text-lg font-semibold text-stone-100">See a home you like? Pick a time with Dr. Jan Duffy.</p>
+    <div className="mt-6 flex flex-col items-center justify-between gap-4 border border-stone-800 bg-stone-950 p-6 text-center md:flex-row md:text-left">
+      <p className="text-lg font-light text-stone-100" style={{ fontFamily: 'var(--font-playfair), Georgia, serif' }}>
+        See a Kestrel Village home you like? Book a private showing with Dr. Jan Duffy.
+      </p>
       <a
         href={calendlyUrl(pathname, 'after-listings')}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center rounded-sm bg-amber-500 px-6 py-3 font-semibold text-stone-950 hover:bg-amber-400 transition-colors"
+        className="inline-flex items-center justify-center bg-amber-500 px-6 py-3 font-semibold text-stone-950 hover:bg-amber-400 transition-colors"
       >
-        Schedule time with me
+        Book a Private Showing
       </a>
     </div>
     </>

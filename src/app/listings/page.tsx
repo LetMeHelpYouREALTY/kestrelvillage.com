@@ -6,6 +6,7 @@ import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
 import { SectionMedia } from '@/components/SectionMedia';
 import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { communities } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
 import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
@@ -176,6 +177,21 @@ export default function ListingsPage() {
           </a>
         </p>
       </section>
+    
+      <SeoAeoGeoBlock
+        h2={<>Where are Kestrel Village homes for sale listed?</>}
+        directAnswer="Live MLS listings appear in the RealScout office widget on this page. Dr. Jan Duffy schedules private showings—call (725) 720-2805 before touring models."
+        entityBullets={[
+          'Data: GLVAR MLS via RealScout',
+          'Place: Kestrel Village / 89138',
+          'Agent: Dr. Jan Duffy'
+        ]}
+        faqs={[
+          { question: 'Are prices guaranteed on the website?', answer: 'No. MLS and builder pricing change; verify on a showing with Dr. Jan Duffy.' }
+        ]}
+        calendlyEvent="showing"
+      />
+
     </PageShell>
   );
 }

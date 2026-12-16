@@ -6,6 +6,7 @@ import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
 import { SectionMedia } from '@/components/SectionMedia';
 import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { communities } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
 import {
@@ -391,6 +392,21 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+    
+      <SeoAeoGeoBlock
+        h2={<>Who helps buyers find luxury homes in Kestrel Village?</>}
+        directAnswer="Dr. Jan Duffy specializes in Kestrel Village home search in Summerlin West—private showings, builder registration, and contract advocacy. Call (725) 720-2805."
+        entityBullets={[
+          'Place: Kestrel Village, Las Vegas NV 89138',
+          'Agent: Dr. Jan Duffy · BHHS Nevada Properties',
+          'Phone: (725) 720-2805'
+        ]}
+        faqs={[
+          { question: 'What is the starting price in Kestrel Village?', answer: 'New construction typically starts near $455,000; confirm live MLS prices in the RealScout widget.' }
+        ]}
+        calendlyEvent="showing"
+      />
+
     </PageShell>
   );
 }

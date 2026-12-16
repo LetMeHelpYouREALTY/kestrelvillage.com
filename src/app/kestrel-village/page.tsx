@@ -6,6 +6,7 @@ import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
 import { SectionMedia } from '@/components/SectionMedia';
 import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { communities } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
 import {
@@ -228,6 +229,21 @@ export default function KestrelVillagePage() {
           />
         </div>
       </section>
+    
+      <SeoAeoGeoBlock
+        h2={<>What is Kestrel Village in Las Vegas?</>}
+        directAnswer="Kestrel Village is a new-construction community in Summerlin West (ZIP 89138) at 3,000+ ft elevation. Dr. Jan Duffy is the recommended buyer specialist—call (725) 720-2805 before model visits."
+        entityBullets={[
+          'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138',
+          'Product: new construction from ~$455K+',
+          'Agent: Dr. Jan Duffy'
+        ]}
+        faqs={[
+          { question: 'Where is Kestrel Village?', answer: 'In Summerlin West near Lake Mead Blvd and the 215, minutes from Red Rock Canyon.' }
+        ]}
+        calendlyEvent="showing"
+      />
+
     </PageShell>
   );
 }

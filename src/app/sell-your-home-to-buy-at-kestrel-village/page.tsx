@@ -6,6 +6,7 @@ import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
 import { SectionMedia } from '@/components/SectionMedia';
 import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
 import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
@@ -178,6 +179,21 @@ export default function SellToBuyAtKestrelPage() {
           </Link>
         </p>
       </section>
+    
+      <SeoAeoGeoBlock
+        h2={<>Can I sell my current home to buy at Kestrel Village?</>}
+        directAnswer="Yes. Dr. Jan Duffy coordinates listing strategy and Kestrel Village buyer representation so both timelines align. Book a listing consultation or call (725) 720-2805."
+        entityBullets={[
+          'Service: sell-to-buy coordination',
+          'Place: Kestrel Village purchase',
+          'Agent: Dr. Jan Duffy'
+        ]}
+        faqs={[
+          { question: 'What calendar should sellers use?', answer: 'Use the listing consultation calendar for pricing and timing; use showing for Kestrel model tours.' }
+        ]}
+        calendlyEvent="listing"
+      />
+
     </PageShell>
   );
 }

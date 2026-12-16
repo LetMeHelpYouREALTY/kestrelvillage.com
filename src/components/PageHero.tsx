@@ -76,14 +76,24 @@ export function PageHero({
             >
               {ctaLabel}
             </CalendlyLink>
-            {secondaryCta && (
-              <Link
-                href={secondaryCta.href}
-                className="inline-flex items-center justify-center border border-stone-400/40 px-7 py-3.5 text-sm text-stone-100 hover:border-amber-500/50 hover:text-amber-400 transition-colors"
-              >
-                {secondaryCta.label}
-              </Link>
-            )}
+            {secondaryCta &&
+              (secondaryCta.href.startsWith('tel:') ||
+              secondaryCta.href.startsWith('mailto:') ||
+              secondaryCta.href.startsWith('http') ? (
+                <a
+                  href={secondaryCta.href}
+                  className="inline-flex items-center justify-center border border-stone-400/40 px-7 py-3.5 text-sm text-stone-100 hover:border-amber-500/50 hover:text-amber-400 transition-colors"
+                >
+                  {secondaryCta.label}
+                </a>
+              ) : (
+                <Link
+                  href={secondaryCta.href}
+                  className="inline-flex items-center justify-center border border-stone-400/40 px-7 py-3.5 text-sm text-stone-100 hover:border-amber-500/50 hover:text-amber-400 transition-colors"
+                >
+                  {secondaryCta.label}
+                </Link>
+              ))}
           </div>
         </div>
       </div>

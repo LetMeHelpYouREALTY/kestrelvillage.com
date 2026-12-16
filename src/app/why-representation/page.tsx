@@ -7,6 +7,7 @@ import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
 import { SectionMedia } from '@/components/SectionMedia';
 import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
 import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
@@ -225,6 +226,21 @@ export default function WhyRepresentationPage() {
           </p>
         </div>
       </section>
+    
+      <SeoAeoGeoBlock
+        h2={<>Why do I need my own agent for Kestrel Village new construction?</>}
+        directAnswer="Builder sales teams represent the builder. Dr. Jan Duffy represents you—registration on the first visit, contract review, and negotiation, typically at no extra cost because the builder pays the commission. Call (725) 720-2805."
+        entityBullets={[
+          'Issue: first-visit registration',
+          'Benefit: independent advocacy',
+          'Agent: Dr. Jan Duffy'
+        ]}
+        faqs={[
+          { question: 'What if I already visited alone?', answer: 'Contact Dr. Jan Duffy immediately; representation rules vary by builder and timing.' }
+        ]}
+        calendlyEvent="buyer"
+      />
+
     </PageShell>
   );
 }
