@@ -1,166 +1,193 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { CalendlyLink } from '@/components/CalendlyLink';
+import { CalendlyInline } from '@/components/CalendlyInline';
+import { PageHero } from '@/components/PageHero';
+import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
+import { SectionMedia } from '@/components/SectionMedia';
+import { PageShell } from '@/components/layout/PageShell';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
+import { IMAGES } from '@/lib/images';
+import { webPageSchema } from '@/lib/schema';
+import { SITE, absoluteUrl } from '@/lib/site';
 
-const SITE_URL = 'https://www.kestrelvillage.com';
 const PAGE_PATH = '/sell-your-home-to-buy-at-kestrel-village';
 
 export const metadata: Metadata = {
-  title: 'Sell to Buy at Kestrel Village | Dr. Jan Duffy',
+  title: 'Sell to Buy at Kestrel Village | Listing + New Build | Dr. Jan Duffy',
   description:
-    'Planning a Kestrel Village new-build? Dr. Jan Duffy helps you price, prepare, and sell your current home so you can buy at Kestrel Village. Call 725-720-2805.',
-  alternates: { canonical: `${SITE_URL}${PAGE_PATH}` },
+    'Sell your current Las Vegas home and buy new construction at Kestrel Village. Dr. Jan Duffy coordinates list-side timing, deposits, and buyer registration. (725) 720-2805.',
+  alternates: { canonical: absoluteUrl(PAGE_PATH) },
   openGraph: {
     title: 'Sell Your Home to Buy at Kestrel Village',
-    description:
-      'Listing strategy, timing, and buyer representation for Kestrel Village new construction—without losing your place in line.',
-    url: `${SITE_URL}${PAGE_PATH}`,
-    siteName: 'Kestrel Village',
+    description: 'Listing strategy aligned with Kestrel Village builder timelines and deposits.',
+    url: absoluteUrl(PAGE_PATH),
+    siteName: SITE.brand,
     locale: 'en_US',
     type: 'website',
+    images: [{ url: IMAGES.sunset.src }],
   },
-  robots: { index: true, follow: true },
 };
 
 const listingApproach = [
   {
-    title: 'Market pricing for your timeline',
-    body:
-      'We review comparable sales near your current home, builder deposit deadlines, and your Kestrel Village community choice so list price supports both closings.',
+    h3: 'Market pricing for your timeline',
+    body: 'Comparable sales near your current home, builder deposit deadlines, and your Kestrel community choice—so list price supports both closings.',
   },
   {
-    title: 'Preparation before photos go live',
-    body:
-      'Simple repairs, staging priorities, and disclosure prep so your listing shows well while you still tour Kestrel models with me.',
+    h3: 'Preparation before photos go live',
+    body: 'Repairs, staging priorities, and disclosure prep so your listing shows well while you tour Kestrel models with representation intact.',
   },
   {
-    title: 'Marketing that reaches ready buyers',
-    body:
-      'Professional photography, MLS exposure through Berkshire Hathaway HomeServices Nevada Properties, and targeted outreach while I keep your builder registration intact.',
+    h3: 'MLS marketing through BHHS Nevada Properties',
+    body: 'Professional photography and MLS exposure while Dr. Jan Duffy keeps your buyer registration current at each builder sales office.',
   },
   {
-    title: 'Negotiation through both transactions',
-    body:
-      'From list-side offers to builder upgrade credits, one advisor coordinates contingencies so you are not juggling two contracts alone.',
+    h3: 'Negotiation across both transactions',
+    body: 'List-side offers and builder upgrade credits coordinated in one plan—contingencies aligned so you are not juggling two contracts alone.',
   },
 ];
 
+const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const;
+
 export default function SellToBuyAtKestrelPage() {
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100">
-      <nav className="sticky top-0 z-40 border-b border-stone-800/50 bg-stone-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 hover:text-amber-400 transition-colors">
-            <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-amber-500">
-              <span className="text-sm font-bold text-stone-950">KV</span>
-            </div>
-            <span className="hidden font-semibold text-lg sm:block">Kestrel Village</span>
-          </Link>
-          <div className="flex items-center gap-4 text-sm">
-            <Link href="/communities" className="text-stone-400 hover:text-amber-400 transition-colors hidden sm:block">
-              Communities
-            </Link>
-            <Link href="/sell-your-home-to-buy-at-kestrel-village" className="text-amber-400 font-medium hidden sm:block">
-              Sell to Buy
-            </Link>
-            <CalendlyLink className="rounded-sm bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors">
-              Listing Consultation
-            </CalendlyLink>
-          </div>
-        </div>
-      </nav>
+    <PageShell>
+<JsonLd
+        data={webPageSchema({
+          path: PAGE_PATH,
+          name: 'Sell to Buy at Kestrel Village',
+          description: 'Listing and Kestrel Village new-build coordination with Dr. Jan Duffy.',
+        })}
+      />
 
-      <header className="border-b border-stone-800/50 px-6 py-20 bg-gradient-to-br from-stone-950 via-stone-900 to-amber-950/20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs uppercase tracking-widest text-amber-500">Sell · Buy · Kestrel Village</p>
-          <h1
-            className="mt-4 text-4xl font-light tracking-tight md:text-5xl"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-          >
-            Sell Your Current Home to Buy at{' '}
+      <PageHero
+        priority
+        brand="Sell · Buy"
+        h1={
+          <>
+            Sell your home to buy at{' '}
             <span className="italic text-amber-400">Kestrel Village</span>
-          </h1>
-          <p className="mt-6 max-w-2xl mx-auto text-stone-400 text-lg leading-relaxed">
-            New construction at Kestrel moves fast. I help you list your existing home with a clear plan—pricing,
-            preparation, marketing, and negotiation—so you can reserve the Kestrel floor plan you want.
-          </p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <CalendlyLink className="px-8 py-4 bg-amber-500 text-stone-950 font-semibold rounded-sm hover:bg-amber-400 transition-colors">
-              Book a Listing Consultation
-            </CalendlyLink>
-            <a
-              href="tel:+17257202805"
-              className="px-8 py-4 border border-stone-700 text-stone-300 rounded-sm hover:border-amber-500/50 hover:text-amber-400 transition-all"
-            >
-              Call 725-720-2805
-            </a>
-          </div>
-        </div>
-      </header>
+          </>
+        }
+        subhead="Kestrel new construction moves on deposit and design-center clocks. Dr. Jan Duffy lists your current home with a timeline tied to the floor plan you want—while still registering you before every model visit."
+        imageSrc={IMAGES.sunset.src}
+        imageAlt={IMAGES.sunset.alt}
+        primaryCta={{ event: 'listing', label: 'Book a Listing Consultation' }}
+        secondaryCta={{ label: 'Browse Kestrel inventory', href: '/listings' }}
+      />
 
-      <section className="px-6 py-16 border-b border-stone-800/50">
+      <RealScoutBelowHero
+        h2={
+          <>
+            See <span className="italic text-amber-400">Kestrel</span> inventory while you list
+          </>
+        }
+        lead="Track available homes and new plans in RealScout—then align your list date with builder hold times."
+      />
+
+      <section className="px-6 py-20">
         <div className="mx-auto max-w-5xl">
-          <h2
-            className="text-2xl font-light mb-10 text-center md:text-3xl"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-          >
-            What&apos;s my home worth{' '}
-            <span className="italic text-amber-400">before I buy at Kestrel?</span>
+          <p className="text-xs uppercase tracking-[0.2em] text-amber-500">Two transactions, one advisor</p>
+          <h2 className="mt-3 text-3xl font-light md:text-4xl" style={playfair}>
+            What is my home worth{' '}
+            <span className="italic text-amber-400">before I reserve at Kestrel?</span>
           </h2>
-          <p className="text-stone-400 text-center max-w-3xl mx-auto mb-12 leading-relaxed">
-            A valuation conversation is not a generic Summerlin West pitch—it is about your current property, your
-            equity, and how that pairs with builder deposits and design-center timing at Kestrel Village. We map both
-            sides before you tour models.
+          <p data-aeo-answer="primary" className="mt-5 max-w-3xl text-stone-400 leading-relaxed">
+            A sell-to-buy plan starts with your current equity, not a generic Summerlin pitch. We pair your list price
+            and carry costs with builder deposits, rate-lock windows, and the communities on your Kestrel short list.
           </p>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {listingApproach.map((item) => (
-              <div key={item.title} className="bg-stone-900/50 border border-stone-800 rounded-sm p-6">
-                <h3 className="text-lg font-semibold text-stone-100 mb-3">{item.title}</h3>
-                <p className="text-stone-400 text-sm leading-relaxed">{item.body}</p>
+              <div key={item.h3} className="border border-stone-800 bg-stone-900/40 p-6">
+                <h3 className="text-lg font-medium text-stone-100">{item.h3}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-stone-400">{item.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="px-6 py-16 bg-stone-900/40">
-        <div className="mx-auto max-w-4xl">
-          <div className="bg-amber-500/10 border border-amber-500/30 rounded-sm p-8 md:p-10 text-center">
-            <h2
-              className="text-2xl font-light md:text-3xl mb-4"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            >
-              Ready for a <span className="italic text-amber-400">sell-to-buy</span> plan?
+      <section className="px-6 py-20 md:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-light md:text-4xl" style={playfair}>
+              Order of operations
             </h2>
-            <p className="text-stone-400 mb-8 max-w-2xl mx-auto">
-              Schedule a listing consultation to review your home, Kestrel communities on your short list, and the order
-              of operations—still call before your first model visit so builder registration stays with me as your buyer
-              agent.
-            </p>
-            <CalendlyLink className="inline-flex px-8 py-4 bg-amber-500 text-stone-950 font-semibold rounded-sm hover:bg-amber-400 transition-colors">
-              Schedule Listing Consultation
-            </CalendlyLink>
+            <ol className="mt-8 space-y-6 text-sm text-stone-400">
+              {[
+                {
+                  h3: 'Listing consultation first',
+                  body: 'Review home condition, comparable sales, and how long you need to list before committing builder deposits.',
+                },
+                {
+                  h3: 'Buyer registration before models',
+                  body: `Call ${SITE.agent.phoneDisplay} before any sales-office visit so representation stays with Dr. Jan Duffy at each builder.`,
+                },
+                {
+                  h3: 'Contingency design',
+                  body: 'Sale contingencies, rent-backs, and bridge plans mapped to your Kestrel community and estimated completion date.',
+                },
+              ].map((step) => (
+                <li key={step.h3} className="border-l border-amber-500/40 pl-4">
+                  <h3 className="font-medium text-stone-100">{step.h3}</h3>
+                  <p data-aeo-answer="primary" className="mt-1 leading-relaxed">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+            <Link href="/why-representation" className="mt-8 inline-block text-sm text-amber-400 hover:text-amber-300">
+              Why buyer registration matters →
+            </Link>
           </div>
+          <SectionMedia src={IMAGES.familyHome.src} alt={IMAGES.familyHome.alt} />
+        </div>
+      </section>
+
+      <section className="border-t border-stone-800/60 bg-stone-900 px-6 py-16">
+        <div className="mx-auto max-w-4xl">
+          <CalendlyInline
+            event="listing"
+            description="Review your current home, target Kestrel communities, and a sell-to-buy timeline."
+          />
         </div>
       </section>
 
       <section className="px-6 py-12">
-        <div className="mx-auto max-w-4xl text-center text-sm text-stone-500 leading-relaxed">
-          <p>
-            Dr. Jan Duffy, REALTOR® | Berkshire Hathaway HomeServices Nevada Properties · License S.0197614.LLC ·
-            1980 Festival Plaza Drive, Suite 300, Las Vegas, NV 89135 · 725-720-2805
-          </p>
-          <p className="mt-4 text-xs text-stone-600">
-            Data relating to real estate for sale on this website comes in part from the Internet Data Exchange program of
-            the Greater Las Vegas Association of REALTORS® (GLVAR). Real estate listings held by brokerage firms other
-            than Berkshire Hathaway HomeServices Nevada Properties are marked with the GLVAR IDX logo. Information deemed
-            reliable but not guaranteed. All buyers should register with their agent before visiting builder model homes.
-          </p>
-          <p className="mt-4">
-            <Link href="/" className="text-amber-400 hover:text-amber-300">← Back to Kestrel Village new homes</Link>
-          </p>
-        </div>
+        <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-stone-600">
+          {SITE.agent.name}, REALTOR® | {SITE.agent.brokerage} · License {SITE.agent.license}
+          <br />
+          {SITE.address.streetAddress}, {SITE.address.addressLocality}, {SITE.address.addressRegion}{' '}
+          {SITE.address.postalCode} ·{' '}
+          <a href={`tel:${SITE.agent.phoneTel}`} className="text-amber-400">
+            {SITE.agent.phoneDisplay}
+          </a>
+          <br />
+          <span className="mt-4 block">
+            MLS data via GLVAR. Information deemed reliable but not guaranteed. Register with your agent before
+            visiting builder model homes.
+          </span>
+        </p>
+        <p className="mt-6 text-center">
+          <Link href="/" className="text-sm text-amber-400 hover:text-amber-300">
+            ← Kestrel Village home search
+          </Link>
+        </p>
       </section>
-    </div>
+    
+      <SeoAeoGeoBlock
+        h2={<>Can I sell my current home to buy at Kestrel Village?</>}
+        directAnswer="Yes. Dr. Jan Duffy coordinates listing strategy and Kestrel Village buyer representation so both timelines align. Book a listing consultation or call (725) 720-2805."
+        entityBullets={[
+          'Service: sell-to-buy coordination',
+          'Place: Kestrel Village purchase',
+          'Agent: Dr. Jan Duffy'
+        ]}
+        faqs={[
+          { question: 'What calendar should sellers use?', answer: 'Use the listing consultation calendar for pricing and timing; use showing for Kestrel model tours.' }
+        ]}
+        calendlyEvent="listing"
+      />
+
+    </PageShell>
   );
 }

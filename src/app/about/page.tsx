@@ -1,269 +1,215 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { RealScoutListingsSection } from '@/components/RealScoutListingsSection';
+import { CalendlyInline } from '@/components/CalendlyInline';
 import { CalendlyLink } from '@/components/CalendlyLink';
-
-const SITE_URL = 'https://www.kestrelvillage.com';
+import { PageHero } from '@/components/PageHero';
+import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
+import { SectionMedia } from '@/components/SectionMedia';
+import { PageShell } from '@/components/layout/PageShell';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
+import { IMAGES } from '@/lib/images';
+import { realEstateAgentSchema, webPageSchema } from '@/lib/schema';
+import { SITE, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'About Dr. Jan Duffy | Kestrel Village Real Estate Specialist',
-  description: 'Dr. Jan Duffy - Licensed since 2008 · 35 years in Las Vegas. Ph.D. in Research. $127M+ in sales. Kestrel Village new construction specialist.',
-  alternates: { canonical: `${SITE_URL}/about` },
+  title: 'About Dr. Jan Duffy | Kestrel Village Home-Search Specialist',
+  description:
+    'Dr. Jan Duffy helps buyers find luxury new construction in Kestrel Village, Summerlin West. Licensed since 2008, $127M+ in Las Vegas sales. Call (725) 720-2805.',
+  alternates: { canonical: absoluteUrl('/about') },
   openGraph: {
-    title: 'About Dr. Jan Duffy | Your Kestrel Village Expert',
-    description: 'Licensed since 2008 · 35 years in Las Vegas. Ph.D. in Research. Specializing in Kestrel Village new construction homes.',
-    url: `${SITE_URL}/about`,
-    siteName: 'Kestrel Village',
+    title: 'About Dr. Jan Duffy | Kestrel Village REALTOR®',
+    description:
+      'Hyperlocal buyer representation for Kestrel Village—first-visit registration, builder contracts, and private showings.',
+    url: absoluteUrl('/about'),
+    siteName: SITE.brand,
     locale: 'en_US',
     type: 'website',
+    images: [{ url: IMAGES.consultation.src }],
   },
-  robots: { index: true, follow: true },
 };
+
+const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const;
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100">
-      <nav className="sticky top-0 z-40 border-b border-stone-800/50 bg-stone-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link
-            href="/"
-            className="flex items-center gap-2 hover:text-amber-400 transition-colors"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-amber-500">
-              <span className="text-sm font-bold text-stone-950">KV</span>
-            </div>
-            <span className="hidden font-semibold text-lg sm:block">
-              Kestrel Village
-            </span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/communities"
-              className="text-sm text-stone-400 hover:text-amber-400 transition-colors hidden sm:block"
-            >
-              Communities
-            </Link>
-            <CalendlyLink className="rounded-sm bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors">
-              Schedule a Tour
-            </CalendlyLink>
-          </div>
-        </div>
-      </nav>
+    <PageShell>
+      <JsonLd data={realEstateAgentSchema()} />
+<JsonLd
+        data={webPageSchema({
+          path: '/about',
+          name: 'About Dr. Jan Duffy',
+          description: 'Kestrel Village luxury new-construction specialist in Summerlin West.',
+        })}
+      />
 
-      <header className="border-b border-stone-800/50 px-6 py-20 bg-gradient-to-br from-stone-950 via-stone-900 to-amber-950/20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs uppercase tracking-widest text-amber-500">
-            Your Kestrel Village Expert
-          </p>
-          <h1
-            className="mt-4 text-4xl font-light tracking-tight md:text-6xl"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-          >
-            Dr. Jan <span className="italic text-amber-400">Duffy</span>
-          </h1>
-          <p className="mt-6 text-xl text-stone-400">
-            REALTOR® | New Construction Specialist | Summerlin Expert
-          </p>
-        </div>
-      </header>
+      <PageHero
+        priority
+        brand="Dr. Jan Duffy"
+        h1={
+          <>
+            Your Kestrel Village <span className="italic text-amber-400">home-search</span> specialist
+          </>
+        }
+        subhead="One focus: matching you to the right plan, lot, and builder inside Kestrel Village—with first-visit registration, contract review, and negotiation at no extra cost to you on new construction."
+        imageSrc={IMAGES.consultation.src}
+        imageAlt={IMAGES.consultation.alt}
+        primaryCta={{ event: 'buyer', label: 'Book a Buyer Consultation' }}
+        secondaryCta={{ label: 'Browse listings', href: '/listings' }}
+      />
 
-      {/* RealScout Widget */}
-      <section className="px-6 py-16 bg-gradient-to-b from-stone-950 to-stone-900">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-10">
-            <p className="text-xs uppercase tracking-widest text-amber-500">
-              Live MLS Listings
-            </p>
-            <h2
-              className="mt-4 text-2xl font-light md:text-3xl"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            >
-              Current <span className="italic text-amber-400">Kestrel Village</span> Homes
-            </h2>
-          </div>
+      <RealScoutBelowHero
+        h2={
+          <>
+            Current <span className="italic text-amber-400">Kestrel Village</span> inventory
+          </>
+        }
+        lead="MLS listings update in RealScout. Spot a home—then book a consultation so your builder registration stays with Dr. Jan Duffy."
+      />
 
-          <RealScoutListingsSection />
-        </div>
-      </section>
-
-      {/* Credentials */}
-      <section className="px-6 py-16">
+      <section className="px-6 py-16 border-b border-stone-800/60">
         <div className="mx-auto max-w-5xl">
-          <div className="grid md:grid-cols-4 gap-6 mb-16">
+          <div className="grid gap-6 md:grid-cols-4">
             {[
-              { value: 'Since 2008', label: 'In Real Estate' },
+              { value: 'Since 2008', label: 'Nevada license' },
               { value: 'Ph.D.', label: 'Research' },
-              { value: '$127M+', label: 'In Sales' },
-              { value: '500+', label: 'Families Served' },
-            ].map((stat, i) => (
-              <div key={i} className="text-center p-6 bg-stone-900/50 border border-stone-800 rounded-sm">
-                <div className="text-3xl font-light text-amber-400" style={{ fontFamily: "'Playfair Display', serif" }}>
+              { value: '$127M+', label: 'Las Vegas sales' },
+              { value: '5.0★', label: 'Realtor.com reviews' },
+            ].map((stat) => (
+              <div key={stat.label} className="border border-stone-800 bg-stone-900/40 p-6 text-center">
+                <p className="text-2xl font-light text-amber-400 md:text-3xl" style={playfair}>
                   {stat.value}
-                </div>
-                <div className="text-sm text-stone-500 uppercase tracking-wider mt-2">
-                  {stat.label}
-                </div>
+                </p>
+                <p className="mt-2 text-xs uppercase tracking-wider text-stone-500">{stat.label}</p>
               </div>
             ))}
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <h2
-                className="text-2xl font-light mb-6 md:text-3xl"
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                Why Choose <span className="italic text-amber-400">Dr. Jan Duffy?</span>
-              </h2>
-              <div className="space-y-4 text-stone-400 leading-relaxed">
-                <p>
-                  Licensed since 2008 · 35 years in Las Vegas and with a Ph.D. in Research, 
-                  I bring an analytical, data-driven approach to helping you find the perfect home. 
-                  I specialize in new construction because I understand the unique challenges and 
-                  opportunities these transactions present.
-                </p>
-                <p>
-                  Unlike buying a resale home, new construction requires specific expertise in 
-                  negotiating with builders, reviewing complex contracts, and understanding 
-                  upgrade options and incentives. I&apos;ve helped hundreds of families navigate 
-                  this process successfully.
-                </p>
-                <p>
-                  As a Kestrel Village specialist, I know every community, every builder, 
-                  and every floor plan. I&apos;ll help you find the right home at the right price 
-                  while protecting your interests every step of the way.
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <div className="bg-stone-900/50 border border-stone-800 rounded-sm p-6">
-                <h3 className="text-lg font-semibold text-stone-100 mb-4">Specializations</h3>
-                <ul className="space-y-3">
-                  {[
-                    'New Construction Homes',
-                    'Kestrel Village Communities',
-                    'Summerlin West',
-                    'Builder Contract Negotiation',
-                    'Buyer Representation',
-                    'Investment Properties',
-                  ].map((item, i) => (
-                    <li key={i} className="flex items-center gap-3 text-stone-400">
-                      <span className="h-2 w-2 rounded-full bg-amber-500" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="bg-stone-900/50 border border-stone-800 rounded-sm p-6">
-                <h3 className="text-lg font-semibold text-stone-100 mb-4">Credentials</h3>
-                <div className="space-y-3 text-stone-400">
-                  <p><strong className="text-stone-300">Rating:</strong> 5.0★ from 50 Realtor.com reviews</p> <p><strong className="text-stone-300">Education:</strong> Ph.D. in Research</p> <p><strong className="text-stone-300">Experience:</strong> Licensed Since 2008</p>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* What I Offer */}
-      <section className="px-6 py-16 bg-stone-900">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center mb-12">
-            <h2
-              className="text-2xl font-light md:text-3xl"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              What I <span className="italic text-amber-400">Offer</span>
+      <section className="px-6 py-20 md:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-amber-500">Why work with Jan</p>
+            <h2 className="mt-3 text-3xl font-light md:text-4xl" style={playfair}>
+              New construction needs a <span className="italic text-amber-400">different</span> playbook
             </h2>
+            <p data-aeo-answer="primary" className="mt-5 text-stone-400 leading-relaxed">
+              Resale offers close in weeks. Builder deals span months of deposits, design-center choices, and
+              incentive windows. Dr. Jan Duffy has guided buyers through Kestrel Village communities from Woodside,
+              KB Home, Lennar, Pulte, and Taylor Morrison—reviewing contracts since 2008 with a research-trained eye
+              on the details that move price and timeline.
+            </p>
+            <p className="mt-4 text-stone-400 leading-relaxed">
+              She does not run a citywide lead funnel. Inventory alerts, model tours, and negotiation stay scoped to
+              Kestrel Village and your short list inside Summerlin West (ZIP 89138).
+            </p>
+            <h3 className="mt-8 text-lg font-medium text-stone-100">What you get on every search</h3>
+            <ul className="mt-4 space-y-3 text-sm text-stone-400">
+              {[
+                'Buyer registration at the sales office before your first model visit',
+                'Side-by-side comparison of plans, lot premiums, and active incentives',
+                'Line-by-line contract review and upgrade-credit negotiation',
+                'Inspection and walkthrough coordination through closing',
+              ].map((item) => (
+                <li key={item} className="border-l border-amber-500/40 pl-4">
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
+          <SectionMedia src={IMAGES.luxuryInterior.src} alt={IMAGES.luxuryInterior.alt} />
+        </div>
+      </section>
 
-          <div className="grid md:grid-cols-3 gap-6">
+      <section className="border-y border-stone-800/60 bg-stone-900 px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs uppercase tracking-[0.2em] text-amber-500">Service scope</p>
+          <h2 className="mt-3 text-3xl font-light md:text-4xl" style={playfair}>
+            Built for <span className="italic text-amber-400">Kestrel Village</span> buyers
+          </h2>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
               {
-                icon: '🛡️',
-                title: 'Buyer Protection',
-                desc: 'I work exclusively for you, not the builder. Your interests come first in every negotiation.'
+                h3: 'Hyperlocal inventory',
+                body: 'Eight neighborhoods, multiple builders—shortlists tied to your floor-plan and garage requirements, not generic metro alerts.',
               },
               {
-                icon: '💰',
-                title: 'Zero Cost to You',
-                desc: 'The builder pays my commission. My expertise, built over 35 years in Las Vegas, costs you nothing extra.'
+                h3: 'Zero extra buyer fee',
+                body: 'On registered new construction, the builder pays commission. Her negotiation and contract work does not add a line item to your side.',
               },
               {
-                icon: '📋',
-                title: 'Contract Expertise',
-                desc: 'I review every page of builder contracts, catching issues most buyers miss.'
+                h3: 'Sell-to-buy coordination',
+                body: 'Listing your current home while reserving a Kestrel build? She coordinates both sides—see the dedicated sell-to-buy page.',
               },
-              {
-                icon: '🏠',
-                title: 'Local Knowledge',
-                desc: 'I know every Kestrel Village community, floor plan, and builder incentive available.'
-              },
-              {
-                icon: '📊',
-                title: 'Market Analysis',
-                desc: 'Ph.D.-level research ensures you pay the right price for your new home.'
-              },
-              {
-                icon: '🤝',
-                title: 'Full Service',
-                desc: 'From first tour to closing and beyond, I guide you through every step.'
-              },
-            ].map((item, i) => (
-              <div key={i} className="bg-stone-950 border border-stone-800 rounded-sm p-6 hover:border-amber-500/30 transition-all">
-                <span className="text-3xl mb-4 block">{item.icon}</span>
-                <h3 className="text-lg font-semibold text-stone-100 mb-2">{item.title}</h3>
-                <p className="text-stone-400 text-sm">{item.desc}</p>
+            ].map((card) => (
+              <div key={card.h3} className="border border-stone-800 bg-stone-950 p-6">
+                <h3 className="text-lg font-medium text-stone-100">{card.h3}</h3>
+                <p data-aeo-answer="primary" className="mt-3 text-sm leading-relaxed text-stone-400">{card.body}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link href="/why-representation" className="text-sm text-amber-400 hover:text-amber-300">
+              Why buyer representation matters →
+            </Link>
+            <Link href="/kestrel-village" className="text-sm text-amber-400 hover:text-amber-300">
+              Kestrel Village overview →
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
       <section className="px-6 py-16">
         <div className="mx-auto max-w-4xl">
-          <div className="bg-gradient-to-br from-amber-500/10 via-stone-900 to-stone-900 border border-amber-500/20 rounded-sm p-8 md:p-12 text-center">
-            <h2
-              className="text-2xl font-light md:text-3xl mb-4"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              Ready to Find Your <span className="italic text-amber-400">Dream Home?</span>
-            </h2>
-            <p className="text-stone-400 mb-8 max-w-2xl mx-auto">
-              Let&apos;s schedule a VIP tour of Kestrel Village. I&apos;ll meet you at the model homes 
-              and ensure you&apos;re properly registered with the builder from day one.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <CalendlyLink className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-500 text-stone-950 font-semibold rounded-sm hover:bg-amber-400 transition-colors">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                Schedule a Tour
-              </CalendlyLink>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-stone-700 text-stone-300 rounded-sm hover:border-amber-500/50 hover:text-amber-400 transition-colors"
-              >
-                Contact Page →
-              </Link>
-            </div>
-          </div>
+          <CalendlyInline
+            event="buyer"
+            description="30-minute strategy call: communities, budget, financing timeline, and first-visit registration."
+          />
         </div>
       </section>
 
-      <footer className="border-t border-stone-800 px-6 py-8">
-        <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="text-center text-sm text-stone-500 md:text-left">
-            Dr. Jan Duffy, REALTOR® | Berkshire Hathaway HomeServices Nevada Properties since September 2008 · License S.0197614.LLC
+      <section className="border-t border-stone-800/60 bg-stone-900 px-6 py-14">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-2xl font-light md:text-3xl" style={playfair}>
+            {SITE.agent.name}
+          </h2>
+          <p data-aeo-answer="primary" className="mt-2 text-stone-400">
+            {SITE.agent.brokerage} · License {SITE.agent.license}
           </p>
-          <CalendlyLink className="font-semibold text-amber-400 hover:text-amber-300">
-            Schedule a Tour
+          <p className="mt-4 text-stone-300">
+            {SITE.address.streetAddress}, {SITE.address.addressLocality}, {SITE.address.addressRegion}{' '}
+            {SITE.address.postalCode}
+          </p>
+          <p className="mt-4">
+            <a href={`tel:${SITE.agent.phoneTel}`} className="text-xl text-amber-400 hover:text-amber-300">
+              {SITE.agent.phoneDisplay}
+            </a>
+          </p>
+          <CalendlyLink
+            event="showing"
+            className="mt-6 inline-flex bg-amber-500 px-6 py-3 text-sm font-semibold text-stone-950 hover:bg-amber-400"
+          >
+            Book a Private Showing
           </CalendlyLink>
         </div>
-      </footer>
-    </div>
+      </section>
+    
+      <SeoAeoGeoBlock
+        h2={<>Who is Dr. Jan Duffy for Kestrel Village buyers?</>}
+        directAnswer="Dr. Jan Duffy is a Nevada REALTOR® (S.0197614.LLC) with Berkshire Hathaway HomeServices Nevada Properties who specializes in finding Kestrel Village homes in Summerlin West. Call (725) 720-2805 before model visits."
+        entityBullets={[
+          'Agent: Dr. Jan Duffy',
+          'License: S.0197614.LLC',
+          'Focus: Kestrel Village home search',
+          'Phone: (725) 720-2805'
+        ]}
+        faqs={[
+          { question: 'What does Dr. Jan Duffy specialize in?', answer: 'Hyperlocal buyer representation for Kestrel Village new construction in Summerlin West, Las Vegas.' }
+        ]}
+        calendlyEvent="buyer"
+      />
+
+    </PageShell>
   );
 }

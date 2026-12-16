@@ -1,20 +1,29 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { RealScoutListingsSection } from '@/components/RealScoutListingsSection';
-import { CalendlyLink } from '@/components/CalendlyLink';
+import { CalendlyInline } from '@/components/CalendlyInline';
+import { PageHero } from '@/components/PageHero';
+import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
+import { SectionMedia } from '@/components/SectionMedia';
+import { PageShell } from '@/components/layout/PageShell';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
+import { IMAGES } from '@/lib/images';
+import { webPageSchema } from '@/lib/schema';
+import { SITE, absoluteUrl } from '@/lib/site';
 
-const SITE_URL = 'https://www.kestrelvillage.com';
+const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const;
 
 export const metadata: Metadata = {
   title: 'Kestrel Village Floor Plans | New Construction Home Designs',
-  description: 'Browse Kestrel Village floor plans from Woodside, Lennar, Pulte, Taylor Morrison, and KB Home. 1,441 to 3,335 sq ft. Townhomes to luxury homes.',
-  alternates: { canonical: `${SITE_URL}/floor-plans` },
+  description:
+    'Compare Kestrel Village floor plans (1,441–3,335 sq ft) with Dr. Jan Duffy. Woodside, Lennar, Pulte, Taylor Morrison, and KB Home—then search live MLS homes.',
+  alternates: { canonical: absoluteUrl('/floor-plans') },
   keywords: ['Kestrel Village floor plans', 'Summerlin new construction floor plans', 'Woodside Homes floor plans', 'Lennar NextGen', 'Pulte floor plans', 'Taylor Morrison', 'KB Home'],
   openGraph: {
     title: 'Kestrel Village Floor Plans | Home Designs',
     description: 'Explore floor plans from 1,441 to 3,335 sq ft in Kestrel Village. Townhomes, single-story, two-story, and NextGen options.',
-    url: `${SITE_URL}/floor-plans`,
-    siteName: 'Kestrel Village',
+    url: absoluteUrl('/floor-plans'),
+    siteName: SITE.brand,
+    images: [{ url: IMAGES.interior.src }],
     locale: 'en_US',
     type: 'website',
   },
@@ -129,51 +138,65 @@ const floorPlans = {
   },
 };
 
+const floorPlanFaqs = [
+  {
+    question: 'What size range are Kestrel Village floor plans?',
+    answer:
+      'Plans in Kestrel Village generally run from about 1,441 sq ft townhomes up to roughly 3,335 sq ft two-story designs, depending on builder and community. Dr. Jan Duffy matches square footage and bed count to your search.',
+  },
+  {
+    question: 'Which builder offers NextGen suites at Kestrel Village?',
+    answer:
+      'Lennar’s Mockingbird community includes NextGen floor plans with a private suite. Dr. Jan Duffy can tour available models and check current inventory.',
+  },
+];
+
 export default function FloorPlansPage() {
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100">
-      <nav className="sticky top-0 z-40 border-b border-stone-800/50 bg-stone-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 hover:text-amber-400 transition-colors">
-            <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-amber-500">
-              <span className="text-sm font-bold text-stone-950">KV</span>
-            </div>
-            <span className="hidden font-semibold text-lg sm:block">Kestrel Village</span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/communities" className="text-sm text-stone-400 hover:text-amber-400 transition-colors hidden sm:block">
-              Communities
-            </Link>
-            <CalendlyLink className="rounded-sm bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors">
-              Schedule a Tour
-            </CalendlyLink>
-          </div>
-        </div>
-      </nav>
+    <PageShell>
+<JsonLd
+        data={webPageSchema({
+          path: '/floor-plans',
+          name: 'Kestrel Village Floor Plans',
+          description: 'Compare builder floor plans and search MLS homes with Dr. Jan Duffy.',
+        })}
+      />
 
-      <header className="border-b border-stone-800/50 px-6 py-20 bg-gradient-to-br from-stone-950 via-stone-900 to-amber-950/20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs uppercase tracking-widest text-amber-500">Home Designs</p>
-          <h1 className="mt-4 text-4xl font-light tracking-tight md:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-            Kestrel Village <span className="italic text-amber-400">Floor Plans</span>
-          </h1>
-          <p className="mt-6 max-w-2xl mx-auto text-stone-400 text-lg">
-            Explore floor plans from 1,441 to 3,335 sq ft. Townhomes, single-story, two-story, and NextGen multigenerational designs.
-          </p>
-        </div>
-      </header>
+      <PageHero
+        brand="Dr. Jan Duffy"
+        h1={
+          <>
+            Kestrel Village floor plans—{' '}
+            <span className="italic text-amber-400">matched to your search</span>
+          </>
+        }
+        subhead="From 1,441 sq ft townhomes to 3,335 sq ft two-story designs across Woodside, KB Home, Lennar, Pulte, and Taylor Morrison. Compare plans, then book a private model tour."
+        imageSrc={IMAGES.interior.src}
+        imageAlt={IMAGES.interior.alt}
+        primaryCta={{ event: 'showing' }}
+        secondaryCta={{ label: 'Call', href: `tel:${SITE.agent.phoneTel}` }}
+      />
 
-      {/* RealScout Widget */}
-      <section className="px-6 py-16 bg-gradient-to-b from-stone-950 to-stone-900">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-10">
-            <p className="text-xs uppercase tracking-widest text-amber-500">Available Now</p>
-            <h2 className="mt-4 text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-              Homes for <span className="italic text-amber-400">Sale</span>
+      <RealScoutBelowHero
+        h2={
+          <>
+            MLS homes by <span className="italic text-amber-400">plan size</span>
+          </>
+        }
+      />
+
+      <section className="border-b border-stone-800/60 px-6 py-10">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+          <SectionMedia src={IMAGES.kitchen.src} alt={IMAGES.kitchen.alt} />
+          <div>
+            <h2 className="text-2xl font-light md:text-3xl" style={playfair}>
+              Shortlist plans before you tour
             </h2>
+            <p data-aeo-answer="primary" className="mt-4 text-sm text-stone-400 leading-relaxed">
+              Dr. Jan Duffy has walked every Kestrel Village model—she narrows communities by bed count,
+              stories, garage, and budget before you step into a sales office.
+            </p>
           </div>
-
-          <RealScoutListingsSection />
         </div>
       </section>
 
@@ -183,19 +206,19 @@ export default function FloorPlansPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             <div>
               <div className="text-2xl font-light text-amber-400" style={{ fontFamily: "'Playfair Display', serif" }}>14+</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Floor Plans</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Floor Plans</div>
             </div>
             <div>
               <div className="text-2xl font-light text-blue-400" style={{ fontFamily: "'Playfair Display', serif" }}>1,441</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Min Sq Ft</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Min Sq Ft</div>
             </div>
             <div>
               <div className="text-2xl font-light text-purple-400" style={{ fontFamily: "'Playfair Display', serif" }}>3,335</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Max Sq Ft</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Max Sq Ft</div>
             </div>
             <div>
               <div className="text-2xl font-light text-green-400" style={{ fontFamily: "'Playfair Display', serif" }}>2-5</div>
-              <div className="text-xs text-stone-500 uppercase tracking-wider mt-1">Bedrooms</div>
+              <div className="text-xs text-stone-400 uppercase tracking-wider mt-1">Bedrooms</div>
             </div>
           </div>
         </div>
@@ -233,7 +256,7 @@ export default function FloorPlansPage() {
                 {community.plans.map((plan, i) => (
                   <div key={i} className="bg-stone-900/50 border border-stone-800 rounded-sm p-5 hover:border-amber-500/30 transition-all">
                     <div className="flex items-start justify-between mb-3">
-                      <h4 className="text-lg font-medium text-stone-100">{plan.name}</h4>
+                      <h3 className="text-lg font-medium text-stone-100">{plan.name}</h3>
                       <span className="text-amber-400 font-semibold text-sm">{plan.price}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-sm">
@@ -250,7 +273,7 @@ export default function FloorPlansPage() {
                         <span>🏗️</span> {plan.stories} story
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-500">
+                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-400">
                       {plan.garage}-car garage
                     </div>
                   </div>
@@ -290,7 +313,7 @@ export default function FloorPlansPage() {
                   }`}>
                     <div className="flex items-start justify-between mb-3">
                       <div>
-                        <h4 className="text-lg font-medium text-stone-100">{plan.name}</h4>
+                        <h3 className="text-lg font-medium text-stone-100">{plan.name}</h3>
                         {plan.nextgen && (
                           <span className="text-xs bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded-full">
                             NextGen® Suite
@@ -313,7 +336,7 @@ export default function FloorPlansPage() {
                         <span>🏗️</span> {plan.stories} story
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-500">
+                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-400">
                       {plan.garage}-car garage • Everything&apos;s Included®
                     </div>
                   </div>
@@ -360,7 +383,7 @@ export default function FloorPlansPage() {
                 {community.plans.map((plan, i) => (
                   <div key={i} className="bg-stone-900/50 border border-stone-800 rounded-sm p-5 hover:border-blue-500/30 transition-all">
                     <div className="flex items-start justify-between mb-3">
-                      <h4 className="text-lg font-medium text-stone-100">{plan.name}</h4>
+                      <h3 className="text-lg font-medium text-stone-100">{plan.name}</h3>
                       <span className="text-blue-400 font-semibold text-sm">{plan.price}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-sm">
@@ -377,7 +400,7 @@ export default function FloorPlansPage() {
                         <span>🏗️</span> {plan.stories} story
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-500">
+                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-400">
                       {plan.garage}-car garage • Rooftop Deck • Life Tested®
                     </div>
                   </div>
@@ -414,7 +437,7 @@ export default function FloorPlansPage() {
                 {community.plans.map((plan, i) => (
                   <div key={i} className="bg-stone-950 border border-stone-800 rounded-sm p-5 hover:border-orange-500/30 transition-all">
                     <div className="flex items-start justify-between mb-3">
-                      <h4 className="text-lg font-medium text-stone-100">{plan.name}</h4>
+                      <h3 className="text-lg font-medium text-stone-100">{plan.name}</h3>
                       <span className="text-orange-400 font-semibold text-sm">{plan.price}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-sm">
@@ -431,7 +454,7 @@ export default function FloorPlansPage() {
                         <span>🏗️</span> {plan.stories} story
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-500">
+                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-400">
                       {plan.garage}-car garage • 9-ft ceilings • Gated
                     </div>
                   </div>
@@ -468,7 +491,7 @@ export default function FloorPlansPage() {
                 {community.plans.map((plan, i) => (
                   <div key={i} className="bg-stone-900/50 border border-stone-800 rounded-sm p-5 hover:border-cyan-500/30 transition-all">
                     <div className="flex items-start justify-between mb-3">
-                      <h4 className="text-lg font-medium text-stone-100">{plan.name}</h4>
+                      <h3 className="text-lg font-medium text-stone-100">{plan.name}</h3>
                       <span className="text-cyan-400 font-semibold text-sm">{plan.price}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-sm">
@@ -485,7 +508,7 @@ export default function FloorPlansPage() {
                         <span>🏗️</span> {plan.stories} story
                       </div>
                     </div>
-                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-500">
+                    <div className="mt-3 pt-3 border-t border-stone-800 text-xs text-stone-400">
                       {plan.garage}-car garage • WaterSense® • Loft Available
                     </div>
                   </div>
@@ -506,38 +529,31 @@ export default function FloorPlansPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-6 py-16 bg-stone-900">
+      <section className="px-6 py-16">
         <div className="mx-auto max-w-4xl">
-          <div className="bg-gradient-to-br from-amber-500/10 via-stone-900 to-stone-900 border border-amber-500/20 rounded-sm p-8 md:p-12 text-center">
-            <h2 className="text-2xl font-light md:text-3xl mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Need Help Choosing a <span className="italic text-amber-400">Floor Plan?</span>
-            </h2>
-            <p className="text-stone-400 mb-8 max-w-2xl mx-auto">
-              Dr. Jan Duffy has toured every model home in Kestrel Village and can help you find the perfect 
-              floor plan for your lifestyle and budget.
-            </p>
-            <CalendlyLink className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-500 text-stone-950 font-semibold rounded-sm hover:bg-amber-400 transition-colors">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              Schedule a Tour
-            </CalendlyLink>
-          </div>
+          <CalendlyInline
+            event="showing"
+            description="Tour the floor plans on your shortlist with first-visit builder registration handled."
+          />
         </div>
       </section>
 
-      <footer className="border-t border-stone-800 px-6 py-8">
-        <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="text-center text-sm text-stone-500 md:text-left">
-            Dr. Jan Duffy, REALTOR® | Berkshire Hathaway HomeServices Nevada Properties since September 2008 · License S.0197614.LLC
-          </p>
-          <CalendlyLink className="font-semibold text-amber-400 hover:text-amber-300">Schedule a Tour</CalendlyLink>
-        </div>
-        <p className="text-stone-600 text-xs text-center mt-4 max-w-4xl mx-auto">
-          Floor plans and pricing subject to change without notice. Contact builder or Dr. Jan Duffy for current availability.
-        </p>
-      </footer>
-    </div>
+      <p className="mx-auto max-w-3xl px-6 pb-4 text-center text-xs text-stone-600">
+        Floor plans and pricing change without notice. Confirm availability with Dr. Jan Duffy or the builder.
+      </p>
+
+      <SeoAeoGeoBlock
+        h2={<>Who helps buyers compare Kestrel Village floor plans?</>}
+        directAnswer={`Dr. Jan Duffy is the Kestrel Village specialist at Berkshire Hathaway HomeServices Nevada Properties. She shortlists builder plans from 1,441–3,335 sq ft and books private model tours—call ${SITE.agent.phoneDisplay} before your first visit.`}
+        entityBullets={[
+          'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138',
+          'Builders: Woodside, KB Home, Lennar, Pulte, Taylor Morrison',
+          'Agent: Dr. Jan Duffy, license S.0197614.LLC',
+          'Service: floor-plan matching + MLS inventory search',
+        ]}
+        faqs={floorPlanFaqs}
+        calendlyEvent="showing"
+      />
+    </PageShell>
   );
 }

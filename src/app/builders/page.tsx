@@ -1,21 +1,31 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { RealScoutListingsSection } from '@/components/RealScoutListingsSection';
-import { CalendlyLink } from '@/components/CalendlyLink';
+import { CalendlyInline } from '@/components/CalendlyInline';
+import { PageHero } from '@/components/PageHero';
+import { RealScoutBelowHero } from '@/components/RealScoutBelowHero';
+import { SectionMedia } from '@/components/SectionMedia';
+import { PageShell } from '@/components/layout/PageShell';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
+import { IMAGES } from '@/lib/images';
+import { webPageSchema } from '@/lib/schema';
+import { SITE, absoluteUrl } from '@/lib/site';
 
-const SITE_URL = 'https://www.kestrelvillage.com';
+const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const;
 
 export const metadata: Metadata = {
   title: 'Kestrel Village Builders | Woodside, Lennar, Pulte, Taylor Morrison, KB Home',
-  description: 'Learn about Kestrel Village builders: Woodside Homes, Lennar, Pulte Homes, Taylor Morrison, and KB Home. Compare floor plans, features, and pricing from $477K.',
-  alternates: { canonical: `${SITE_URL}/builders` },
+  description:
+    'Compare Kestrel Village builders with Dr. Jan Duffy: Woodside, Lennar, Pulte, Taylor Morrison, and KB Home. Search MLS inventory and register before model visits.',
+  alternates: { canonical: absoluteUrl('/builders') },
   openGraph: {
-    title: 'Kestrel Village Builders | 5 Premier Homebuilders',
-    description: 'Compare builders in Kestrel Village: Woodside, Lennar, Pulte, Taylor Morrison, and KB Home. New construction from $477K.',
-    url: `${SITE_URL}/builders`,
-    siteName: 'Kestrel Village',
+    title: 'Kestrel Village Builders | Dr. Jan Duffy',
+    description: 'Builder comparison and buyer representation for Kestrel Village new construction.',
+    url: absoluteUrl('/builders'),
+    siteName: SITE.brand,
     locale: 'en_US',
     type: 'website',
+    images: [{ url: IMAGES.exterior.src }],
   },
   robots: { index: true, follow: true },
 };
@@ -113,65 +123,64 @@ const builders = [
 
 export default function BuildersPage() {
   return (
-    <div className="min-h-screen bg-stone-950 text-stone-100">
-      <nav className="sticky top-0 z-40 border-b border-stone-800/50 bg-stone-950/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 hover:text-amber-400 transition-colors">
-            <div className="flex h-8 w-8 items-center justify-center rounded-sm bg-amber-500">
-              <span className="text-sm font-bold text-stone-950">KV</span>
-            </div>
-            <span className="hidden font-semibold text-lg sm:block">Kestrel Village</span>
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/communities" className="text-sm text-stone-400 hover:text-amber-400 transition-colors hidden sm:block">
-              Communities
-            </Link>
-            <CalendlyLink className="rounded-sm bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors">
-              Schedule a Tour
-            </CalendlyLink>
-          </div>
-        </div>
-      </nav>
+    <PageShell>
+<JsonLd
+        data={webPageSchema({
+          path: '/builders',
+          name: 'Kestrel Village Builders',
+          description:
+            'Compare Woodside, Lennar, Pulte, Taylor Morrison, and KB Home in Kestrel Village with Dr. Jan Duffy.',
+        })}
+      />
 
-      <header className="border-b border-stone-800/50 px-6 py-20 bg-gradient-to-br from-stone-950 via-stone-900 to-amber-950/20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs uppercase tracking-widest text-amber-500">Premier Home Builders</p>
-          <h1 className="mt-4 text-4xl font-light tracking-tight md:text-6xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-            Kestrel Village <span className="italic text-amber-400">Builders</span>
-          </h1>
-          <p className="mt-6 max-w-2xl mx-auto text-stone-400 text-lg">
-            Five of America&apos;s most trusted homebuilders are creating new communities in Kestrel Village and Kestrel Commons. 
-            Each brings unique designs, features, and value to Summerlin West.
+      <PageHero
+        brand="Dr. Jan Duffy"
+        h1={
+          <>
+            Five builders in Kestrel Village—one buyer&apos;s agent{' '}
+            <span className="italic text-amber-400">advocating for you</span>
+          </>
+        }
+        subhead="Woodside, Lennar, Pulte, Taylor Morrison, and KB Home each bring distinct plans and incentives. Dr. Jan Duffy registers you on first visit, compares inventory, and negotiates builder contracts."
+        imageSrc={IMAGES.exterior.src}
+        imageAlt={IMAGES.exterior.alt}
+        primaryCta={{ event: 'showing' }}
+        secondaryCta={{ label: 'Call first', href: `tel:${SITE.agent.phoneTel}` }}
+      />
+
+      <RealScoutBelowHero
+        h2={
+          <>
+            MLS homes by <span className="italic text-amber-400">builder community</span>
+          </>
+        }
+        lead="Resales and quick-move inventory update live. Book a showing after you shortlist—never tour a model without registering your agent."
+      />
+
+      <section className="border-b border-amber-500/20 bg-amber-500/5 px-6 py-8">
+        <div className="mx-auto max-w-4xl">
+          <p className="text-sm text-stone-300">
+            <strong className="text-amber-400">Before any model visit:</strong> call{' '}
+            <a href={`tel:${SITE.agent.phoneTel}`} className="text-amber-400 underline-offset-2 hover:underline">
+              {SITE.agent.phoneDisplay}
+            </a>
+            . Builder registration on your first visit protects your buyer representation rights.
           </p>
-        </div>
-      </header>
-
-      {/* RealScout Widget */}
-      <section className="px-6 py-16 bg-gradient-to-b from-stone-950 to-stone-900">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-10">
-            <p className="text-xs uppercase tracking-widest text-amber-500">Live MLS Listings</p>
-            <h2 className="mt-4 text-2xl font-light md:text-3xl" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
-              Available <span className="italic text-amber-400">Builder Homes</span>
-            </h2>
-          </div>
-
-          <RealScoutListingsSection />
         </div>
       </section>
 
-      {/* Important Notice */}
-      <section className="px-6 py-8 bg-gradient-to-r from-amber-500/10 to-rose-500/10 border-b border-amber-500/30">
-        <div className="mx-auto max-w-4xl flex items-center gap-4">
-          <div className="w-10 h-10 bg-amber-500/20 rounded-full flex items-center justify-center flex-shrink-0">
-            <svg className="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
+      <section className="px-6 py-12 md:py-16">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+          <SectionMedia src={IMAGES.kitchen.src} alt={IMAGES.kitchen.alt} />
+          <div>
+            <h2 className="text-3xl font-light md:text-4xl" style={playfair}>
+              Builder search <span className="italic text-amber-400">without</span> guesswork
+            </h2>
+            <p data-aeo-answer="primary" className="mt-4 text-stone-400 leading-relaxed">
+              Dr. Jan Duffy maps your square-footage, garage, and elevation goals to the right builder
+              lineup—then coordinates tours across Dove Rock, Quail Cove, Mockingbird, Blacktail, and more.
+            </p>
           </div>
-          <p className="text-stone-300 text-sm">
-            <strong className="text-amber-400">Remember:</strong> Call Dr. Jan Duffy at 725-720-2805 BEFORE visiting any builder&apos;s model homes. 
-            Registration is required on your first visit to protect your buyer representation rights.
-          </p>
         </div>
       </section>
 
@@ -312,35 +321,26 @@ export default function BuildersPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-6 py-16">
+      <section className="border-t border-stone-800/60 bg-stone-900 px-6 py-16">
         <div className="mx-auto max-w-4xl">
-          <div className="bg-gradient-to-br from-amber-500/10 via-stone-900 to-stone-900 border border-amber-500/20 rounded-sm p-8 md:p-12 text-center">
-            <h2 className="text-2xl font-light md:text-3xl mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
-              Which Builder is <span className="italic text-amber-400">Right for You?</span>
-            </h2>
-            <p className="text-stone-400 mb-8 max-w-2xl mx-auto">
-              Each builder offers unique advantages. Let Dr. Jan Duffy help you compare options, 
-              negotiate upgrades, and find the perfect home—all at no cost to you.
-            </p>
-            <CalendlyLink className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-amber-500 text-stone-950 font-semibold rounded-sm hover:bg-amber-400 transition-colors">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              Schedule a Tour
-            </CalendlyLink>
-          </div>
+          <CalendlyInline
+            event="showing"
+            description="Tour multiple builder models in one trip—with registration and incentive questions handled up front."
+          />
         </div>
       </section>
 
-      <footer className="border-t border-stone-800 px-6 py-8">
-        <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="text-center text-sm text-stone-500 md:text-left">
-            Dr. Jan Duffy, REALTOR® | Berkshire Hathaway HomeServices Nevada Properties since September 2008 · License S.0197614.LLC
-          </p>
-          <CalendlyLink className="font-semibold text-amber-400 hover:text-amber-300">Schedule a Tour</CalendlyLink>
-        </div>
-      </footer>
-    </div>
+      <SeoAeoGeoBlock
+        h2={<>Who represents buyers at Kestrel Village builder sales offices?</>}
+        directAnswer={`Dr. Jan Duffy is the Kestrel Village specialist at Berkshire Hathaway HomeServices Nevada Properties. She registers you on the first model visit and compares Woodside, KB Home, Lennar, Pulte, and Taylor Morrison—call ${SITE.agent.phoneDisplay} first.`}
+        entityBullets={[
+          'Place: Kestrel Village & Kestrel Commons, Summerlin West NV 89138',
+          'Builders: Woodside, KB Home, Lennar, Pulte, Taylor Morrison',
+          'Agent: Dr. Jan Duffy, license S.0197614.LLC',
+          'Service: first-visit registration + builder contract advocacy',
+        ]}
+        calendlyEvent="showing"
+      />
+    </PageShell>
   );
 }

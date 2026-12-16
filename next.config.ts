@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async redirects() {
     return [
       {
@@ -43,10 +46,12 @@ const nextConfig: NextConfig = {
               "https://calendly.com https://assets.calendly.com https://dfp.calendly.com",
               "https://js.stripe.com https://m.stripe.network https://m.stripe.com",
               "https://www.recaptcha.net https://notifier-configs.airbrake.io;",
+              "img-src 'self' data: blob: https:;",
               "frame-src https://widgetbe.com https://*.widgetbe.com 'self'",
               "https://em.realscout.com https://www.realscout.com",
               "https://calendly.com",
               "https://js.stripe.com https://m.stripe.network",
+              "https://www.google.com https://maps.google.com",
               "https://www.recaptcha.net https://accounts.google.com;"
             ].join(" "),
           },
@@ -83,6 +88,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizeCss: true,
+    agentUpgrade: "security",
   },
 };
 

@@ -1,69 +1,34 @@
 import type { MetadataRoute } from 'next';
-import { headers } from 'next/headers';
+import { GOOGLE_SEARCH_CONSOLE } from '@/lib/google-search-console';
 
-export default async function robots(): Promise<MetadataRoute.Robots> {
-  const headersList = await headers();
-  const host = headersList.get('x-forwarded-host') || headersList.get('host') || 'localhost';
-  const baseUrl = `https://${host.split(':')[0]}`;
+const AI_AGENTS = [
+  'GPTBot',
+  'ChatGPT-User',
+  'OAI-SearchBot',
+  'ClaudeBot',
+  'Claude-User',
+  'Claude-SearchBot',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Google-Extended',
+  'cohere-ai',
+  'Applebot-Extended',
+  'Amazonbot',
+  'meta-externalagent',
+  'meta-externalfetcher',
+  'YouBot',
+  'Diffbot',
+  'CCBot',
+  'Bytespider',
+] as const;
 
+export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      // Default: allow all crawlers
-      {
-        userAgent: '*',
-        allow: '/',
-      },
-      // ── AI Retrieval Bots (power AI search results) ──
-      {
-        userAgent: 'GPTBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'ChatGPT-User',
-        allow: '/',
-      },
-      {
-        userAgent: 'OAI-SearchBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'ClaudeBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'Claude-Web',
-        allow: '/',
-      },
-      {
-        userAgent: 'PerplexityBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'Applebot-Extended',
-        allow: '/',
-      },
-      {
-        userAgent: 'Bytespider',
-        allow: '/',
-      },
-      // ── AI Training Bots (maximizes visibility in AI models) ──
-      {
-        userAgent: 'Google-Extended',
-        allow: '/',
-      },
-      {
-        userAgent: 'CCBot',
-        allow: '/',
-      },
-      {
-        userAgent: 'cohere-ai',
-        allow: '/',
-      },
-      {
-        userAgent: 'Meta-ExternalAgent',
-        allow: '/',
-      },
+      { userAgent: '*', allow: '/' },
+      ...AI_AGENTS.map((userAgent) => ({ userAgent, allow: '/' })),
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: GOOGLE_SEARCH_CONSOLE.sitemapUrl,
+    host: GOOGLE_SEARCH_CONSOLE.canonicalHost,
   };
 }
