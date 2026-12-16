@@ -66,7 +66,10 @@ export function PageHero({
           >
             {h1}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-stone-300 md:text-lg">
+          <p
+            data-aeo-answer
+            className="mt-5 max-w-2xl text-base leading-relaxed text-stone-300 md:text-lg"
+          >
             {subhead}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">

@@ -8,7 +8,7 @@ import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
+import { webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 const PAGE_PATH = '/sell-your-home-to-buy-at-kestrel-village';
@@ -53,13 +53,7 @@ const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const
 export default function SellToBuyAtKestrelPage() {
   return (
     <PageShell>
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Sell to Buy', path: PAGE_PATH },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path: PAGE_PATH,
           name: 'Sell to Buy at Kestrel Village',

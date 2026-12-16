@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { communities } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, placeSchema, realEstateAgentSchema, webPageSchema } from '@/lib/schema';
+import { placeSchema, realEstateAgentSchema, webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 function directionsUrl(communityName: string): string {
@@ -50,13 +50,7 @@ export default function NeighborhoodMapPage() {
     <PageShell>
       <JsonLd data={realEstateAgentSchema()} />
       <JsonLd data={placeSchema()} />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Neighborhood Map', path: '/neighborhood-map' },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path: '/neighborhood-map',
           name: 'Kestrel Village Neighborhood Map',

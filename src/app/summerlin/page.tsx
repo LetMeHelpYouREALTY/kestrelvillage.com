@@ -8,7 +8,7 @@ import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
+import { webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -43,13 +43,7 @@ const faqs = [
 export default function SummerlinPage() {
   return (
     <PageShell>
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Summerlin', path: '/summerlin' },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path: '/summerlin',
           name: 'Summerlin West & Kestrel Village',

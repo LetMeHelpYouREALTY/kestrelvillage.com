@@ -11,7 +11,6 @@ import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { communities } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
 import {
-  breadcrumbSchema,
   itemListSchema,
   realEstateAgentSchema,
   webPageSchema,
@@ -53,13 +52,7 @@ export default function CommunitiesPage() {
   return (
     <PageShell>
       <JsonLd data={realEstateAgentSchema()} />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Communities', path: '/communities' },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={itemListSchema(
           'Kestrel Village Communities',
           communities.map((c, i) => ({

@@ -7,7 +7,7 @@ import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, faqPageSchema, realEstateAgentSchema, webPageSchema } from '@/lib/schema';
+import { faqPageSchema, realEstateAgentSchema, webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -116,13 +116,7 @@ export default function SchoolsPage() {
   return (
     <PageShell>
       <JsonLd data={realEstateAgentSchema()} />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Schools', path: '/schools' },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path: '/schools',
           name: 'Schools Near Kestrel Village',

@@ -10,7 +10,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { getAllCommunitySlugs, getCommunityBySlug } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, realEstateAgentSchema, webPageSchema } from '@/lib/schema';
+import { realEstateAgentSchema, webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -84,14 +84,7 @@ export default async function CommunityPage({ params }: PageProps) {
     <PageShell>
       <JsonLd data={realEstateAgentSchema()} />
       <JsonLd data={residentialComplex} />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Communities', path: '/communities' },
-          { name: community.name, path },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path,
           name: `${community.name} at Kestrel Village`,

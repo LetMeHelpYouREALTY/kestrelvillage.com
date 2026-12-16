@@ -7,7 +7,7 @@ import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, realEstateAgentSchema, webPageSchema } from '@/lib/schema';
+import { realEstateAgentSchema, webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -71,13 +71,7 @@ export default function TestimonialsPage() {
   return (
     <PageShell>
       <JsonLd data={realEstateAgentSchema()} />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Testimonials', path: '/testimonials' },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path: '/testimonials',
           name: 'Kestrel Village Client Testimonials',

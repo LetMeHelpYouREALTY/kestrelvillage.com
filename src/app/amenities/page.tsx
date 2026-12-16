@@ -8,7 +8,7 @@ import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
+import { webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const;
@@ -93,13 +93,7 @@ const summerlinAmenities = [
 export default function AmenitiesPage() {
   return (
     <PageShell>
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Amenities', path: '/amenities' },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path: '/amenities',
           name: 'Kestrel Village Amenities',

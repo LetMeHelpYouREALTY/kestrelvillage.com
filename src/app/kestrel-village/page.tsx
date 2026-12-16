@@ -10,7 +10,6 @@ import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { communities } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
 import {
-  breadcrumbSchema,
   faqPageSchema,
   placeSchema,
   realEstateAgentSchema,
@@ -70,13 +69,7 @@ export default function KestrelVillagePage() {
       <JsonLd data={placeSchema()} />
       <JsonLd data={realEstateAgentSchema()} />
       <JsonLd data={faqPageSchema(faqs)} />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Kestrel Village', path: '/kestrel-village' },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path: '/kestrel-village',
           name: 'Kestrel Village Summerlin West',

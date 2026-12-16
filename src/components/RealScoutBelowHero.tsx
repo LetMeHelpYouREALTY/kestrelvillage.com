@@ -29,7 +29,9 @@ export function RealScoutBelowHero({
           >
             {h2}
           </h2>
-          <p className="mt-4 text-stone-400 leading-relaxed">{lead}</p>
+          <p data-aeo-answer className="mt-4 text-stone-400 leading-relaxed">
+            {lead}
+          </p>
           <RelatedLinks variant="section" className="mt-5" />
         </div>
         <RealScoutListingsSection />

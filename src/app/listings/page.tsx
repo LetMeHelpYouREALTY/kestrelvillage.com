@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { communities } from '@/data/communities';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, webPageSchema } from '@/lib/schema';
+import { webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -33,13 +33,7 @@ const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const
 export default function ListingsPage() {
   return (
     <PageShell>
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Listings', path: '/listings' },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path: '/listings',
           name: 'Kestrel Village MLS Listings',

@@ -9,7 +9,7 @@ import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema';
+import { faqPageSchema, webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -51,13 +51,7 @@ export default function WhyRepresentationPage() {
   return (
     <PageShell>
       <JsonLd data={faqPageSchema(faqs)} />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Why Representation', path: '/why-representation' },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path: '/why-representation',
           name: 'Why Buyer Representation Matters',

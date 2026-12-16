@@ -6,7 +6,7 @@ import { PageShell } from '@/components/layout/PageShell';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SeoAeoGeoBlock } from '@/components/seo/SeoAeoGeoBlock';
 import { IMAGES } from '@/lib/images';
-import { breadcrumbSchema, realEstateAgentSchema, webPageSchema } from '@/lib/schema';
+import { realEstateAgentSchema, webPageSchema } from '@/lib/schema';
 import { SITE } from '@/lib/site';
 import { CompareWorkspace } from './CompareWorkspace';
 
@@ -14,13 +14,7 @@ export default function ComparePage() {
   return (
     <PageShell>
       <JsonLd data={realEstateAgentSchema()} />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Compare Communities', path: '/compare' },
-        ])}
-      />
-      <JsonLd
+<JsonLd
         data={webPageSchema({
           path: '/compare',
           name: 'Compare Kestrel Village Communities',
