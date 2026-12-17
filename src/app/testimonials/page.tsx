@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: 'Testimonials | Kestrel Village | Dr. Jan Duffy',
     description: 'Buyer experiences with Dr. Jan Duffy at Kestrel Village new construction.',
     url: absoluteUrl('/testimonials'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.consultation.src }],
@@ -170,7 +170,7 @@ export default function TestimonialsPage() {
         directAnswer="Client comments on this page reflect personal experiences. For your Kestrel Village search, call (725) 720-2805 to book a showing or buyer consultation with Dr. Jan Duffy."
         entityBullets={[
           'Agent: Dr. Jan Duffy',
-          'Focus: Kestrel Village representation',
+          'Focus: Kestrel Village buyer’s agent',
           'Phone: (725) 720-2805'
         ]}
         faqs={[

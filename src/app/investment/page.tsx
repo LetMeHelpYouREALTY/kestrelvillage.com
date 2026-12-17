@@ -13,13 +13,13 @@ import { SITE, absoluteUrl } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Kestrel Village Investment Homes | Dr. Jan Duffy',
   description:
-    'Evaluate Kestrel Village new construction as a long-hold or primary-home purchase with Dr. Jan Duffy. Live MLS, builder terms, and exit timing. (725) 720-2805.',
+    'Evaluate Kestrel Village new construction as a long-hold or primary-home purchase with Dr. Jan Duffy. Live listings, builder terms, and exit timing. (725) 720-2805.',
   alternates: { canonical: absoluteUrl('/investment') },
   openGraph: {
     title: 'Investing in Kestrel Village Homes',
     description: 'Purchase analysis for Kestrel Village with buyer or listing consultation.',
     url: absoluteUrl('/investment'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.sunset.src }],
@@ -30,7 +30,7 @@ const faqs = [
   {
     question: 'Does Dr. Jan Duffy help investors buy in Kestrel Village?',
     answer:
-      'She helps clients evaluate Kestrel Village purchases—including primary residences and long-hold properties—using live MLS data and builder contract review. Call (725) 720-2805 for a consultation. She does not guarantee appreciation or rental yields.',
+      'She helps clients evaluate Kestrel Village purchases—including primary residences and long-hold properties—using live listing data and builder contract review. Call (725) 720-2805 for a consultation. She does not guarantee appreciation or rental yields.',
   },
 ];
 
@@ -92,11 +92,11 @@ export default function InvestmentPage() {
 
       <SeoAeoGeoBlock
         h2={<>Can I buy a Kestrel Village home as an investment?</>}
-        directAnswer="Buyers can purchase Kestrel Village new construction for primary use or long-hold strategies. Dr. Jan Duffy reviews contracts and MLS comps; she does not guarantee investment returns. Call (725) 720-2805."
+        directAnswer="Buyers can purchase Kestrel Village new construction for primary use or long-hold strategies. Dr. Jan Duffy reviews contracts and recent sales nearby; she does not guarantee investment returns. Call (725) 720-2805."
         entityBullets={[
           'Focus: Kestrel Village, Summerlin West',
           'Advisor: Dr. Jan Duffy',
-          'Tools: RealScout MLS + builder contract review',
+          'Tools: RealScout home search + builder contract review',
           'Disclaimer: no guaranteed appreciation or rental yield',
         ]}
         faqs={faqs}

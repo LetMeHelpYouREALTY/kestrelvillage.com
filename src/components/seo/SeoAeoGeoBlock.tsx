@@ -44,7 +44,7 @@ export function SeoAeoGeoBlock({
       {faqs.length > 0 && <JsonLd data={faqPageSchema(faqs)} />}
       <div className="mx-auto max-w-4xl">
         <p className="text-xs uppercase tracking-[0.2em] text-amber-500">
-          SEO · AEO · Local GEO · Internal links
+          Quick answers
         </p>
         <h2
           className="mt-3 text-3xl font-light md:text-4xl"
@@ -62,7 +62,7 @@ export function SeoAeoGeoBlock({
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-stone-100">
-              Entity facts
+              At a glance
             </h3>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-stone-400">
               {entityBullets.map((b) => (
@@ -74,7 +74,7 @@ export function SeoAeoGeoBlock({
           </div>
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-stone-100">
-              Local business (NAP)
+              Contact &amp; office
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-stone-400">{NAP_LINE}</p>
             <p className="mt-2 text-sm text-stone-500">License {SITE.agent.license}</p>

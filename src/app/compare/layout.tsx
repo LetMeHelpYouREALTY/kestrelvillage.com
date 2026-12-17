@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     description:
       'Side-by-side comparison of Kestrel Village communities. Select 2–3 to compare specs and price.',
     url: absoluteUrl('/compare'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.neighborhood.src }],

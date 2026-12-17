@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: 'New Construction Guide for Kestrel Village',
     description: 'How to buy a builder home in Kestrel Village with your own agent.',
     url: absoluteUrl('/new-construction-guide'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.familyHome.src }],
@@ -33,7 +33,7 @@ const faqs = [
       'Call Dr. Jan Duffy at (725) 720-2805 before visiting any model home. She registers you with the builder on the first visit so she can represent you through contract and closing.',
   },
   {
-    question: 'Does buyer representation cost extra on new construction?',
+    question: 'Does a buyer’s agent cost extra on new construction?',
     answer:
       'Typically no. On registered new construction, the builder pays the buyer-broker commission. You still get independent contract review and negotiation.',
   },
@@ -63,7 +63,7 @@ export default function NewConstructionGuidePage() {
         imageSrc={IMAGES.familyHome.src}
         imageAlt={IMAGES.familyHome.alt}
         primaryCta={{ event: 'buyer', label: 'Book a Buyer Consultation' }}
-        secondaryCta={{ label: 'Why representation', href: '/why-representation' }}
+        secondaryCta={{ label: 'Why your own agent', href: '/why-representation' }}
       />
 
       <RealScoutBelowHero />
@@ -79,7 +79,7 @@ export default function NewConstructionGuidePage() {
           {[
             {
               h3: 'Call before the first model visit',
-              body: 'Protect representation. Builders record who walked in with you.',
+              body: 'Register your buyer’s agent. Builders record who walked in with you.',
             },
             {
               h3: 'Shortlist communities and plans',
@@ -114,7 +114,7 @@ export default function NewConstructionGuidePage() {
 
       <SeoAeoGeoBlock
         h2={<>How do I buy new construction in Kestrel Village?</>}
-        directAnswer="Call Dr. Jan Duffy at (725) 720-2805 before visiting models, get registered on the first visit, compare plans across Kestrel communities, then negotiate upgrades and close with independent representation."
+        directAnswer="Call Dr. Jan Duffy at (725) 720-2805 before visiting models, get registered on the first visit, compare plans across Kestrel communities, then negotiate upgrades and close with your own buyer’s agent."
         entityBullets={[
           'Process: register → shortlist → negotiate → close',
           'Place: Kestrel Village new construction',

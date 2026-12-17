@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About Dr. Jan Duffy | Kestrel Village REALTOR®',
     description:
-      'Hyperlocal buyer representation for Kestrel Village—first-visit registration, builder contracts, and private showings.',
+      'Kestrel Village–focused buyer’s agent—first-visit registration, builder contracts, and private showings.',
     url: absoluteUrl('/about'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.consultation.src }],
@@ -64,7 +64,7 @@ export default function AboutPage() {
             Current <span className="italic text-amber-400">Kestrel Village</span> inventory
           </>
         }
-        lead="MLS listings update in RealScout. Spot a home—then book a consultation so your builder registration stays with Dr. Jan Duffy."
+        lead="Home listings update in RealScout. Spot a home—then book a consultation so your builder registration stays with Dr. Jan Duffy."
       />
 
       <section className="px-6 py-16 border-b border-stone-800/60">
@@ -131,7 +131,7 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
               {
-                h3: 'Hyperlocal inventory',
+                h3: 'Homes in Kestrel Village only',
                 body: 'Eight neighborhoods, multiple builders—shortlists tied to your floor-plan and garage requirements, not generic metro alerts.',
               },
               {
@@ -151,7 +151,7 @@ export default function AboutPage() {
           </div>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link href="/why-representation" className="text-sm text-amber-400 hover:text-amber-300">
-              Why buyer representation matters →
+              Why you need your own buyer’s agent →
             </Link>
             <Link href="/kestrel-village" className="text-sm text-amber-400 hover:text-amber-300">
               Kestrel Village overview →
@@ -205,7 +205,7 @@ export default function AboutPage() {
           'Phone: (725) 720-2805'
         ]}
         faqs={[
-          { question: 'What does Dr. Jan Duffy specialize in?', answer: 'Hyperlocal buyer representation for Kestrel Village new construction in Summerlin West, Las Vegas.' }
+          { question: 'What does Dr. Jan Duffy specialize in?', answer: 'She is a buyer’s agent focused on Kestrel Village new construction in Summerlin West, Las Vegas.' }
         ]}
         calendlyEvent="buyer"
       />

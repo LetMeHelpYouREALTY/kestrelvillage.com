@@ -19,7 +19,7 @@ ${gbpEntityBullets().map((b) => `- ${b}`).join('\n')}
 - **Maps:** ${SITE.gbp.mapsUrl}
 
 ## Services (Kestrel Village focus)
-- Hyperlocal home search across Kestrel Village communities
+- Kestrel Village–focused home search across eight communities
 - Private showings and first-visit builder registration
 - Buyer consultation and builder-contract review
 - Sell-current-home / buy-at-Kestrel coordination

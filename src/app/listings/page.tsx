@@ -13,15 +13,15 @@ import { webPageSchema } from '@/lib/schema';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Kestrel Village Listings | MLS Homes for Sale with Dr. Jan Duffy',
+  title: 'Kestrel Village Listings | Homes for Sale with Dr. Jan Duffy',
   description:
-    'Search live MLS listings for Kestrel Village and Summerlin West (89138). New construction and resale—with buyer representation from Dr. Jan Duffy. Call (725) 720-2805 before model visits.',
+    'Search live homes for sale in Kestrel Village and Summerlin West (89138). New construction and resale—with your buyer’s agent, Dr. Jan Duffy. Call (725) 720-2805 before model visits.',
   alternates: { canonical: absoluteUrl('/listings') },
   openGraph: {
     title: 'Homes for Sale in Kestrel Village',
-    description: 'RealScout MLS search for Kestrel Village. Book a showing with Dr. Jan Duffy.',
+    description: 'RealScout home search for Kestrel Village. Book a showing with Dr. Jan Duffy.',
     url: absoluteUrl('/listings'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.hero.src }],
@@ -36,8 +36,8 @@ export default function ListingsPage() {
 <JsonLd
         data={webPageSchema({
           path: '/listings',
-          name: 'Kestrel Village MLS Listings',
-          description: 'Live MLS listings for Kestrel Village and Summerlin West.',
+          name: 'Kestrel Village Homes for Sale',
+          description: 'Live homes for sale in Kestrel Village and Summerlin West.',
         })}
       />
 
@@ -46,7 +46,7 @@ export default function ListingsPage() {
         brand="Kestrel Village"
         h1={
           <>
-            MLS homes for sale in{' '}
+            Homes for sale in{' '}
             <span className="italic text-amber-400">Kestrel Village</span>
           </>
         }
@@ -60,7 +60,7 @@ export default function ListingsPage() {
       <RealScoutBelowHero
         h2={
           <>
-            Live <span className="italic text-amber-400">MLS</span> search
+            Live <span className="italic text-amber-400">home</span> search
           </>
         }
         lead="Filter by ZIP 89138 and Summerlin West for Kestrel Village inventory. Prices and availability change—verify status on a showing."
@@ -73,8 +73,8 @@ export default function ListingsPage() {
             <a href={`tel:${SITE.agent.phoneTel}`} className="text-amber-400 hover:text-amber-300">
               {SITE.agent.phoneDisplay}
             </a>
-            . Builders register your agent on the first walk-through. Touring alone can limit independent buyer
-            representation in that community.
+            . Builders register your agent on the first walk-through. Touring alone can mean you lose your
+            own buyer’s agent in that community.
           </p>
         </div>
       </section>
@@ -174,14 +174,14 @@ export default function ListingsPage() {
     
       <SeoAeoGeoBlock
         h2={<>Where are Kestrel Village homes for sale listed?</>}
-        directAnswer="Live MLS listings appear in the RealScout office widget on this page. Dr. Jan Duffy schedules private showings—call (725) 720-2805 before touring models."
+        directAnswer="Live homes for sale appear in the RealScout search on this page. Dr. Jan Duffy schedules private showings—call (725) 720-2805 before touring models."
         entityBullets={[
-          'Data: GLVAR MLS via RealScout',
+          'Listings: RealScout (Realtors® database)',
           'Place: Kestrel Village / 89138',
           'Agent: Dr. Jan Duffy'
         ]}
         faqs={[
-          { question: 'Are prices guaranteed on the website?', answer: 'No. MLS and builder pricing change; verify on a showing with Dr. Jan Duffy.' }
+          { question: 'Are prices guaranteed on the website?', answer: 'No. Listed and builder pricing change often; verify on a showing with Dr. Jan Duffy.' }
         ]}
         calendlyEvent="showing"
       />

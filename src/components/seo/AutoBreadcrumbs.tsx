@@ -11,7 +11,7 @@ const LABELS: Record<string, string> = {
   '/listings': 'Homes for Sale',
   '/about': 'About Dr. Jan Duffy',
   '/contact': 'Contact',
-  '/why-representation': 'Buyer Representation',
+  '/why-representation': 'Your buyer’s agent',
   '/new-construction-guide': 'New Construction Guide',
   '/financing': 'Financing',
   '/sell-your-home-to-buy-at-kestrel-village': 'Sell to Buy',

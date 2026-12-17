@@ -16,13 +16,13 @@ const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const
 export const metadata: Metadata = {
   title: 'Kestrel Village Amenities | Parks, Trails & Recreation',
   description:
-    'Explore Kestrel Village amenities with Dr. Jan Duffy: Kestrel Creek Arroyo, Bluebird Park, trails, and Summerlin West recreation—then search live MLS homes.',
+    'Explore Kestrel Village amenities with Dr. Jan Duffy: Kestrel Creek Arroyo, Bluebird Park, trails, and Summerlin West recreation—then search live homes for sale.',
   alternates: { canonical: absoluteUrl('/amenities') },
   openGraph: {
     title: 'Kestrel Village Amenities | Dr. Jan Duffy',
     description: 'Parks, trails, and outdoor spaces in Kestrel Village, Summerlin West.',
     url: absoluteUrl('/amenities'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.vista.src }],
@@ -110,7 +110,7 @@ export default function AmenitiesPage() {
             <span className="italic text-amber-400">steps from the trails</span>
           </>
         }
-        subhead="Tour arroyo parks, Bluebird play space, and Summerlin West recreation—then search live MLS inventory and book a private showing with your Kestrel Village buyer’s agent."
+        subhead="Tour arroyo parks, Bluebird play space, and Summerlin West recreation—then search homes for sale and book a private showing with your Kestrel Village buyer’s agent."
         imageSrc={IMAGES.vista.src}
         imageAlt={IMAGES.vista.alt}
         primaryCta={{ event: 'showing', label: 'Book a Trail-Area Showing' }}
@@ -124,7 +124,7 @@ export default function AmenitiesPage() {
             <span className="italic text-amber-400">parks &amp; trails</span>
           </>
         }
-        lead="Filter MLS listings for Summerlin West and Kestrel Village. When a floor plan fits your lifestyle, schedule a tour—call before any model visit."
+        lead="Filter homes for sale in Summerlin West and Kestrel Village. When a floor plan fits your lifestyle, schedule a tour—call before any model visit."
       />
 
       <section className="px-6 py-16 md:py-20">
@@ -292,12 +292,12 @@ export default function AmenitiesPage() {
 
       <SeoAeoGeoBlock
         h2={<>Who helps buyers find homes near Kestrel Village parks and trails?</>}
-        directAnswer={`Dr. Jan Duffy is the Kestrel Village specialist. She books trail-area showings and searches MLS inventory near Kestrel Creek Arroyo and Bluebird Park—call ${SITE.agent.phoneDisplay} before model visits.`}
+        directAnswer={`Dr. Jan Duffy is the Kestrel Village specialist. She books trail-area showings and searches homes for sale near Kestrel Creek Arroyo and Bluebird Park—call ${SITE.agent.phoneDisplay} before model visits.`}
         entityBullets={[
           'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138',
           'Amenities: Kestrel Creek Arroyo (7.5 acres), Bluebird Park, village trails',
           'Agent: Dr. Jan Duffy, license S.0197614.LLC',
-          'Service: luxury new-construction buyer representation',
+          'Service: buyer’s agent for luxury new construction',
         ]}
         faqs={[
           {

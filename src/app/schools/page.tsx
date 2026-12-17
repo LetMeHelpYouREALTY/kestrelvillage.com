@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: 'Schools Near Kestrel Village | Summerlin West',
     description: 'Campus names and distances near Kestrel Village. Confirm assignment with Clark County School District.',
     url: absoluteUrl('/schools'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.familyHome.src }],
@@ -145,7 +145,7 @@ export default function SchoolsPage() {
             Homes near these <span className="italic text-amber-400">campuses</span>
           </>
         }
-        lead="Live MLS listings in Summerlin West. Confirm school assignment separately with CCSD for any address you shortlist."
+        lead="Live homes for sale in Summerlin West. Confirm school assignment separately with CCSD for any address you shortlist."
       />
 
       <section className="border-b border-stone-800/50 px-6 py-12">

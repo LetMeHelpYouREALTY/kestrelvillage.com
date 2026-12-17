@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     description:
       'Explore Kestrel Village communities and Summerlin West amenities on the map.',
     url: absoluteUrl('/neighborhood-map'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.vista.src }],

@@ -14,13 +14,13 @@ import { SITE, absoluteUrl } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Summerlin West & Kestrel Village Homes | Dr. Jan Duffy',
   description:
-    'Find a home in Kestrel Village inside Summerlin West, Las Vegas—22,500-acre master plan, trails, and Red Rock access. Buyer representation by Dr. Jan Duffy. (725) 720-2805.',
+    'Find a home in Kestrel Village inside Summerlin West, Las Vegas—22,500-acre master plan, trails, and Red Rock access. Buyer’s agent: Dr. Jan Duffy. (725) 720-2805.',
   alternates: { canonical: absoluteUrl('/summerlin') },
   openGraph: {
     title: 'Summerlin West Homes in Kestrel Village',
-    description: 'Hyperlocal search for Kestrel Village inside Summerlin West with Dr. Jan Duffy.',
+    description: 'Home search focused on Kestrel Village inside Summerlin West with Dr. Jan Duffy.',
     url: absoluteUrl('/summerlin'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.vista.src }],
@@ -116,7 +116,7 @@ export default function SummerlinPage() {
           'Parent place: Summerlin / Summerlin West master plan',
           'Focus community: Kestrel Village',
           'Agent: Dr. Jan Duffy · S.0197614.LLC',
-          'Service: hyperlocal MLS search + builder registration',
+          'Service: Kestrel Village home search + builder registration',
         ]}
         faqs={faqs}
         calendlyEvent="showing"

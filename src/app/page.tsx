@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     title: 'Kestrel Village New Homes | Summerlin West Las Vegas',
     description: OG_DESCRIPTION,
     url: absoluteUrl('/'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [
@@ -70,7 +70,7 @@ const faqs = [
   {
     question: 'What price range are Kestrel Village homes?',
     answer:
-      'New construction in Kestrel Village typically starts near $455,000 and runs into the $900,000+ range depending on community, plan, and options. Live MLS prices appear in the RealScout listings on this site.',
+      'New construction in Kestrel Village typically starts near $455,000 and runs into the $900,000+ range depending on community, plan, and options. Live asking prices appear in the RealScout home search on this site.',
   },
   {
     question: 'Where is Kestrel Village in Las Vegas?',
@@ -105,7 +105,7 @@ export default function HomePage() {
             <span className="italic text-amber-400">Dr. Jan Duffy</span>
           </>
         }
-        subhead="Hyperlocal search for Kestrel Village new construction: private showings, first-visit builder registration, and contract advocacy from a Las Vegas REALTOR® who works only for you."
+        subhead="Search focused on Kestrel Village new construction: private showings, first-visit builder registration, and contract advocacy from a Las Vegas REALTOR® who works only for you."
         imageSrc={IMAGES.hero.src}
         imageAlt={IMAGES.hero.alt}
         primaryCta={{ event: 'showing', label: 'Book a Private Showing' }}
@@ -118,7 +118,7 @@ export default function HomePage() {
             Search <span className="italic text-amber-400">Kestrel Village</span> inventory now
           </>
         }
-        lead="RealScout office listings update from the MLS. Spot a home—then book a showing with Dr. Jan Duffy before you visit any model."
+        lead="Listings update throughout the day in RealScout. Spot a home—then book a showing with Dr. Jan Duffy before you visit any model."
       />
 
       {/* How she finds your home */}
@@ -145,7 +145,7 @@ export default function HomePage() {
                 },
                 {
                   h3: 'Register before the first model visit',
-                  body: 'She meets you at the sales office so your buyer representation stays intact across Woodside, KB Home, Lennar, Pulte, and Taylor Morrison.',
+                  body: 'She meets you at the sales office so you keep your own buyer’s agent across Woodside, KB Home, Lennar, Pulte, and Taylor Morrison.',
                 },
                 {
                   h3: 'Negotiate the builder contract',
@@ -183,7 +183,7 @@ export default function HomePage() {
               Kestrel Village <span className="italic text-amber-400">communities</span>
             </h2>
             <p data-aeo-answer="primary" className="mt-4 text-stone-400">
-              Townhomes to single-family plans from Summerlin&apos;s major builders. Tap a community for specs—then tour with representation.
+              Townhomes to single-family plans from Summerlin&apos;s major builders. Tap a community for specs—then tour with your buyer’s agent.
             </p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -236,7 +236,7 @@ export default function HomePage() {
                 <p className="mt-1 text-stone-400">Hundreds of builder agreements reviewed across Summerlin West.</p>
               </li>
               <li className="border-l border-amber-500/50 pl-4">
-                <h3 className="font-medium text-stone-100">Hyperlocal inventory</h3>
+                <h3 className="font-medium text-stone-100">Homes in Kestrel Village only</h3>
                 <p className="mt-1 text-stone-400">Focused on Kestrel Village—not generic metro-wide alerts.</p>
               </li>
             </ul>
@@ -244,7 +244,7 @@ export default function HomePage() {
               href="/why-representation"
               className="mt-8 inline-block text-sm text-amber-400 hover:text-amber-300"
             >
-              Why buyer representation matters →
+              Why you need your own buyer’s agent →
             </Link>
           </div>
         </div>
@@ -443,7 +443,7 @@ export default function HomePage() {
           'Phone: (725) 720-2805'
         ]}
         faqs={[
-          { question: 'What is the starting price in Kestrel Village?', answer: 'New construction typically starts near $455,000; confirm live MLS prices in the RealScout widget.' }
+          { question: 'What is the starting price in Kestrel Village?', answer: 'New construction typically starts near $455,000; confirm live asking prices in the RealScout home search.' }
         ]}
         calendlyEvent="showing"
       />

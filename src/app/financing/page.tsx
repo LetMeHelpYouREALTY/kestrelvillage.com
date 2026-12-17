@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Nevada Down Payment Assistance | Kestrel Village',
     description: 'Up to $20,000 in down payment assistance for Kestrel Village homebuyers through Nevada Housing Division programs.',
     url: absoluteUrl('/financing'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     images: [{ url: IMAGES.consultation.src }],
     locale: 'en_US',
     type: 'website',
@@ -175,7 +175,7 @@ export default function FinancingPage() {
             <span className="italic text-green-400">with DPA on the table</span>
           </>
         }
-        subhead="Nevada Home is Possible programs offer up to $20,000 in down payment assistance. Dr. Jan Duffy aligns lender pre-approval with builder contracts and live MLS inventory."
+        subhead="Nevada Home is Possible programs offer up to $20,000 in down payment assistance. Dr. Jan Duffy aligns lender pre-approval with builder contracts and homes you are considering."
         imageSrc={IMAGES.consultation.src}
         imageAlt={IMAGES.consultation.alt}
         primaryCta={{ event: 'buyer', label: 'Book a Buyer Consultation' }}
@@ -528,12 +528,12 @@ export default function FinancingPage() {
 
       <SeoAeoGeoBlock
         h2={<>Who helps buyers use Nevada DPA for Kestrel Village homes?</>}
-        directAnswer={`Dr. Jan Duffy is the Kestrel Village buyer specialist. She pairs Nevada Home is Possible down payment assistance with builder contracts and MLS inventory—call ${SITE.agent.phoneDisplay} before touring models.`}
+        directAnswer={`Dr. Jan Duffy is the Kestrel Village buyer specialist. She pairs Nevada Home is Possible down payment assistance with builder contracts and your home search—call ${SITE.agent.phoneDisplay} before touring models.`}
         entityBullets={[
           'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138',
           'Programs: Nevada HIP / Worker Advantage—verify current caps with NHD',
           'Agent: Dr. Jan Duffy, license S.0197614.LLC',
-          'Service: lender referrals + new-construction buyer representation',
+          'Service: lender referrals + buyer’s agent for new construction',
         ]}
         faqs={financingFaqs}
         calendlyEvent="buyer"

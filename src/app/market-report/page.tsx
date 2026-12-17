@@ -13,13 +13,13 @@ import { SITE, absoluteUrl } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Kestrel Village Market Report | Dr. Jan Duffy',
   description:
-    'Understand Kestrel Village and Summerlin West pricing context with Dr. Jan Duffy. Live MLS via RealScout—plus listing strategy if you are selling to buy. (725) 720-2805.',
+    'Understand Kestrel Village and Summerlin West pricing context with Dr. Jan Duffy. Live home listings via RealScout—plus listing strategy if you are selling to buy. (725) 720-2805.',
   alternates: { canonical: absoluteUrl('/market-report') },
   openGraph: {
     title: 'Kestrel Village Market Insights',
-    description: 'MLS-backed inventory view for Kestrel Village buyers and sellers.',
+    description: 'Live listing view for Kestrel Village buyers and sellers.',
     url: absoluteUrl('/market-report'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.exterior.src }],
@@ -30,12 +30,12 @@ const faqs = [
   {
     question: 'Where can I see current Kestrel Village prices?',
     answer:
-      'Use the live RealScout MLS listings on this site for current asking prices and status. Dr. Jan Duffy interprets builder incentives and comps on a consultation—call (725) 720-2805.',
+      'Use the live RealScout home search on this site for current asking prices and status. Dr. Jan Duffy interprets builder incentives and recent sales on a consultation—call (725) 720-2805.',
   },
   {
     question: 'Do you publish a static average price for Kestrel Village?',
     answer:
-      'No. Prices and incentives change frequently. This page points to live MLS data and a consultation rather than a frozen average that could mislead buyers or sellers.',
+      'No. Prices and incentives change frequently. This page points to live listings and a consultation rather than a frozen average that could mislead buyers or sellers.',
   },
 ];
 
@@ -46,7 +46,7 @@ export default function MarketReportPage() {
         data={webPageSchema({
           path: '/market-report',
           name: 'Kestrel Village Market Report',
-          description: 'Live MLS context for Kestrel Village with Dr. Jan Duffy.',
+          description: 'Live pricing context for Kestrel Village with Dr. Jan Duffy.',
         })}
       />
 
@@ -58,7 +58,7 @@ export default function MarketReportPage() {
             Kestrel Village pricing—<span className="italic text-amber-400">live</span>, not guessed
           </>
         }
-        subhead="Skip stale averages. Review MLS inventory above, then book time with Dr. Jan Duffy to read builder incentives, days on market, and sell-to-buy timing."
+        subhead="Skip stale averages. Review homes for sale above, then book time with Dr. Jan Duffy to read builder incentives, days on market, and sell-to-buy timing."
         imageSrc={IMAGES.exterior.src}
         imageAlt={IMAGES.exterior.alt}
         primaryCta={{ event: 'listing', label: 'Book a Listing Consultation' }}
@@ -68,7 +68,7 @@ export default function MarketReportPage() {
       <RealScoutBelowHero
         h2={
           <>
-            Live <span className="italic text-amber-400">MLS</span> is the market report
+            Live <span className="italic text-amber-400">listings</span> are the market report
           </>
         }
         lead="Filter Summerlin West / 89138 inventory. Ask Dr. Jan Duffy what a list price implies for your Kestrel Village purchase or sale."
@@ -107,9 +107,9 @@ export default function MarketReportPage() {
 
       <SeoAeoGeoBlock
         h2={<>How do I get a current Kestrel Village market update?</>}
-        directAnswer="Review live RealScout MLS listings on kestrelvillage.com, then schedule a consultation with Dr. Jan Duffy at (725) 720-2805 for builder incentives and sell-to-buy timing. We do not invent static averages."
+        directAnswer="Review live RealScout home listings on kestrelvillage.com, then schedule a consultation with Dr. Jan Duffy at (725) 720-2805 for builder incentives and sell-to-buy timing. We do not invent static averages."
         entityBullets={[
-          'Data: GLVAR MLS via RealScout office widget',
+          'Listings: RealScout (Realtors® database)',
           'Place: Kestrel Village / Summerlin West 89138',
           'Advisor: Dr. Jan Duffy',
           'Paths: buyer consultation or listing consultation',

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: 'Sell Your Home to Buy at Kestrel Village',
     description: 'Listing strategy aligned with Kestrel Village builder timelines and deposits.',
     url: absoluteUrl(PAGE_PATH),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.sunset.src }],
@@ -36,11 +36,11 @@ const listingApproach = [
   },
   {
     h3: 'Preparation before photos go live',
-    body: 'Repairs, staging priorities, and disclosure prep so your listing shows well while you tour Kestrel models with representation intact.',
+    body: 'Repairs, staging priorities, and disclosure prep so your listing shows well while you tour Kestrel models with your buyer’s agent registered at each builder.',
   },
   {
-    h3: 'MLS marketing through BHHS Nevada Properties',
-    body: 'Professional photography and MLS exposure while Dr. Jan Duffy keeps your buyer registration current at each builder sales office.',
+    h3: 'Marketing when we list your current home',
+    body: 'Professional photography and wide listing exposure while Dr. Jan Duffy keeps your buyer registration current at each builder sales office.',
   },
   {
     h3: 'Negotiation across both transactions',
@@ -122,7 +122,7 @@ export default function SellToBuyAtKestrelPage() {
                 },
                 {
                   h3: 'Buyer registration before models',
-                  body: `Call ${SITE.agent.phoneDisplay} before any sales-office visit so representation stays with Dr. Jan Duffy at each builder.`,
+                  body: `Call ${SITE.agent.phoneDisplay} before any sales-office visit so Dr. Jan Duffy stays registered as your buyer’s agent at each builder.`,
                 },
                 {
                   h3: 'Contingency design',
@@ -163,7 +163,8 @@ export default function SellToBuyAtKestrelPage() {
           </a>
           <br />
           <span className="mt-4 block">
-            MLS data via GLVAR. Information deemed reliable but not guaranteed. Register with your agent before
+            Listing data via Greater Las Vegas Association of REALTORS®. Information deemed reliable but not
+            guaranteed. Register with your agent before
             visiting builder model homes.
           </span>
         </p>
@@ -176,7 +177,7 @@ export default function SellToBuyAtKestrelPage() {
     
       <SeoAeoGeoBlock
         h2={<>Can I sell my current home to buy at Kestrel Village?</>}
-        directAnswer="Yes. Dr. Jan Duffy coordinates listing strategy and Kestrel Village buyer representation so both timelines align. Book a listing consultation or call (725) 720-2805."
+        directAnswer="Yes. Dr. Jan Duffy coordinates listing your current home and buying at Kestrel Village so both timelines align. Book a listing consultation or call (725) 720-2805."
         entityBullets={[
           'Service: sell-to-buy coordination',
           'Place: Kestrel Village purchase',

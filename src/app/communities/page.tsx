@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     title: 'Kestrel Village Communities | Summerlin West',
     description: 'Compare builders, square footage, and starting prices across Kestrel Village.',
     url: absoluteUrl('/communities'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.neighborhood.src }],
@@ -91,7 +91,7 @@ export default function CommunitiesPage() {
             Active listings across <span className="italic text-amber-400">communities</span>
           </>
         }
-        lead="MLS inventory updates in RealScout. Pick a community card below for plan detail—then schedule a showing with registration handled."
+        lead="Homes for sale update in RealScout. Pick a community card below for plan detail—then schedule a showing with registration handled."
       />
 
       <section className="border-b border-amber-500/20 bg-amber-500/5 px-6 py-6">
@@ -220,7 +220,7 @@ export default function CommunitiesPage() {
         directAnswer="Kestrel Village is a master-planned pocket in Summerlin West (Las Vegas NV 89138) with eight builder neighborhoods—townhomes, duplexes, and single-family plans from Woodside, KB Home, Lennar, Pulte, and Taylor Morrison. Dr. Jan Duffy represents buyers at each sales office; call (725) 720-2805 before your first model visit."
         entityBullets={[
           'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138 (elevation 3,000+ ft)',
-          'Service: Buyer representation for new construction across all eight communities',
+          'Service: Buyer’s agent for new construction across all eight communities',
           `${SITE.siteTitle} · License ${SITE.agent.license}`,
           `Phone: ${SITE.agent.phoneDisplay} · Office: ${SITE.address.streetAddress}, ${SITE.address.addressLocality}, ${SITE.address.addressRegion} ${SITE.address.postalCode}`,
         ]}

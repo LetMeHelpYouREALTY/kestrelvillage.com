@@ -13,7 +13,7 @@ const FOOTER_LINKS = [
   { href: '/amenities', label: 'Kestrel Village parks & amenities' },
   { href: '/neighborhood-map', label: 'Kestrel Village neighborhood map' },
   { href: '/compare', label: 'Compare Kestrel Village communities' },
-  { href: '/why-representation', label: 'Buyer representation for new construction' },
+  { href: '/why-representation', label: 'Your buyer’s agent for new construction' },
   { href: '/new-construction-guide', label: 'New construction buying guide' },
   { href: '/financing', label: 'Financing a Summerlin West home' },
   { href: '/sell-your-home-to-buy-at-kestrel-village', label: 'Sell to buy at Kestrel Village' },
@@ -31,7 +31,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr]">
           <div>
-            <GbpNapBlock variant="compact" showBrokerage />
+            <GbpNapBlock variant="compact" />
             <div className="mt-4">
               <CalendlyLink
                 event="showing"
@@ -74,8 +74,8 @@ export function SiteFooter() {
             Sitemap
           </Link>
           {' · '}
-          © {new Date().getFullYear()} {SITE.siteTitle}. Information deemed reliable but not
-          guaranteed.
+          © {new Date().getFullYear()} {SITE.siteTitle}. {SITE.agent.brokerage}. Information deemed
+          reliable but not guaranteed.
           Prices and availability change. Equal Housing Opportunity.
         </p>
       </div>

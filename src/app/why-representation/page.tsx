@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Why You Need Your Own Agent for Kestrel New Construction',
     description: 'First-visit registration and independent advocacy for Kestrel Village buyers.',
     url: absoluteUrl('/why-representation'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.exterior.src }],
@@ -34,7 +34,7 @@ const faqs = [
     answer: `Builders require buyer-agent registration on your first visit. Walking in alone typically assigns the builder's sales team as your contact—and Dr. Jan Duffy may not be able to represent you in that community afterward. Call ${SITE.agent.phoneDisplay} first.`,
   },
   {
-    question: 'Does buyer representation cost extra on new construction?',
+    question: 'Does a buyer’s agent cost extra on new construction?',
     answer:
       'On registered new construction, the builder pays the buyer agent commission. Dr. Jan Duffy\'s contract review and negotiation do not add a fee on your side of the transaction.',
   },
@@ -91,7 +91,7 @@ export default function WhyRepresentationPage() {
           <p data-aeo-answer="primary" className="mt-4 text-stone-300 leading-relaxed">
             Woodside, KB Home, Lennar, Pulte, and Taylor Morrison sales offices register your agent on your{' '}
             <strong className="text-amber-400">very first walk-through</strong>. If you tour alone, the builder team
-            becomes your default contact—and independent buyer representation in that community can end there.
+            becomes your default contact—and Dr. Jan Duffy can no longer represent you as your buyer’s agent in that community.
           </p>
         </div>
       </section>
@@ -185,7 +185,7 @@ export default function WhyRepresentationPage() {
       <section id="faq" className="px-6 py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-3xl font-light md:text-4xl" style={playfair}>
-            Buyer representation <span className="italic text-amber-400">FAQ</span>
+            Your buyer’s agent <span className="italic text-amber-400">FAQ</span>
           </h2>
           <div className="mt-10 space-y-3">
             {faqs.map((faq) => (
@@ -230,7 +230,7 @@ export default function WhyRepresentationPage() {
           'Agent: Dr. Jan Duffy'
         ]}
         faqs={[
-          { question: 'What if I already visited alone?', answer: 'Contact Dr. Jan Duffy immediately; representation rules vary by builder and timing.' }
+          { question: 'What if I already visited alone?', answer: 'Contact Dr. Jan Duffy immediately; builder rules on agent registration vary by company and timing.' }
         ]}
         calendlyEvent="buyer"
       />

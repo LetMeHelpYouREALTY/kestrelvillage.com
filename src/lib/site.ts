@@ -44,7 +44,8 @@ export const SITE = {
   gbpUrl: 'https://www.bhhsnv.com/drjanduffy',
 } as const;
 
-export const NAP_LINE = `${SITE.siteTitle} · ${SITE.address.streetAddress}, ${SITE.address.addressLocality}, ${SITE.address.addressRegion} ${SITE.address.postalCode} · ${SITE.agent.phoneDisplay}`;
+/** Visible one-line NAP — matches GBP (not site title or brokerage). */
+export const NAP_LINE = `${SITE.gbp.listingName} · ${SITE.address.streetAddress}, ${SITE.address.addressLocality}, ${SITE.address.addressRegion} ${SITE.address.postalCode} · ${SITE.agent.phoneDisplay}`;
 
 export function absoluteUrl(path = '/'): string {
   if (!path || path === '/') return SITE.domain;

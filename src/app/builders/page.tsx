@@ -16,13 +16,13 @@ const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const
 export const metadata: Metadata = {
   title: 'Kestrel Village Builders | Woodside, Lennar, Pulte, Taylor Morrison, KB Home',
   description:
-    'Compare Kestrel Village builders with Dr. Jan Duffy: Woodside, Lennar, Pulte, Taylor Morrison, and KB Home. Search MLS inventory and register before model visits.',
+    'Compare Kestrel Village builders with Dr. Jan Duffy: Woodside, Lennar, Pulte, Taylor Morrison, and KB Home. Search homes for sale and register before model visits.',
   alternates: { canonical: absoluteUrl('/builders') },
   openGraph: {
     title: 'Kestrel Village Builders | Dr. Jan Duffy',
-    description: 'Builder comparison and buyer representation for Kestrel Village new construction.',
+    description: 'Builder comparison and buyer’s agent services for Kestrel Village new construction.',
     url: absoluteUrl('/builders'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.exterior.src }],
@@ -151,7 +151,7 @@ export default function BuildersPage() {
       <RealScoutBelowHero
         h2={
           <>
-            MLS homes by <span className="italic text-amber-400">builder community</span>
+            Homes for sale by <span className="italic text-amber-400">builder community</span>
           </>
         }
         lead="Resales and quick-move inventory update live. Book a showing after you shortlist—never tour a model without registering your agent."
@@ -164,7 +164,7 @@ export default function BuildersPage() {
             <a href={`tel:${SITE.agent.phoneTel}`} className="text-amber-400 underline-offset-2 hover:underline">
               {SITE.agent.phoneDisplay}
             </a>
-            . Builder registration on your first visit protects your buyer representation rights.
+            . Builder registration on your first visit protects your right to your own buyer’s agent.
           </p>
         </div>
       </section>

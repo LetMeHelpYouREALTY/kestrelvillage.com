@@ -25,9 +25,9 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Kestrel Village | North Summerlin West',
     description:
-      'Lake Mead Blvd & 215 corridor. Taylor Morrison, Woodside, Pulte, Lennar, KB Home. Buyer representation with Dr. Jan Duffy.',
+      'Lake Mead Blvd & 215 corridor. Taylor Morrison, Woodside, Pulte, Lennar, KB Home. Your buyer’s agent: Dr. Jan Duffy.',
     url: absoluteUrl('/kestrel-village'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.vista.src }],
@@ -48,7 +48,7 @@ const faqs = [
   {
     question: 'What do Kestrel Village homes typically cost?',
     answer:
-      'New construction often starts near $455,000 and can exceed $900,000 depending on community, plan, and options. Live MLS pricing appears in the RealScout feed on this site—verify on a showing.',
+      'New construction often starts near $455,000 and can exceed $900,000 depending on community, plan, and options. Live asking prices appear in the RealScout search on this site—verify on a showing.',
   },
   {
     question: 'Which builders are active in Kestrel Village?',
@@ -73,7 +73,7 @@ export default function KestrelVillagePage() {
         data={webPageSchema({
           path: '/kestrel-village',
           name: 'Kestrel Village Summerlin West',
-          description: 'Master-planned new construction community with Dr. Jan Duffy buyer representation.',
+          description: 'Master-planned new construction community with Dr. Jan Duffy as your buyer’s agent.',
         })}
       />
 

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: 'Contact Dr. Jan Duffy | Kestrel Village',
     description: 'Schedule a private showing or buyer consultation for Kestrel Village homes.',
     url: absoluteUrl('/contact'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.consultation.src }],

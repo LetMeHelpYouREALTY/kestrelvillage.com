@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Kestrel Village Homes By Dr. Jan Duffy",
   },
   description:
-    "Find a luxury home in Kestrel Village, Summerlin West, Las Vegas with Dr. Jan Duffy. Private showings, builder registration, and buyer representation. Call (725) 720-2805.",
+    "Find a luxury home in Kestrel Village, Summerlin West, Las Vegas with Dr. Jan Duffy. Private showings, builder registration, and a buyer’s agent who works for you. Call (725) 720-2805.",
   keywords:
     "Kestrel Village homes, Kestrel Village Las Vegas, Summerlin West luxury homes, Dr. Jan Duffy realtor, new construction Summerlin, 89138 homes for sale",
   authors: [{ name: SITE.agent.name }],
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kestrel Village Luxury Homes | Dr. Jan Duffy",
     description:
-      "Hyperlocal buyer representation for Kestrel Village new construction in Summerlin West. Private tours with Dr. Jan Duffy.",
+      "Kestrel Village–focused buyer’s agent for new construction in Summerlin West. Private tours with Dr. Jan Duffy.",
     url: SITE.domain,
     siteName: SITE.siteTitle,
     locale: "en_US",

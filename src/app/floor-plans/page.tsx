@@ -15,14 +15,14 @@ const playfair = { fontFamily: 'var(--font-playfair), Georgia, serif' } as const
 export const metadata: Metadata = {
   title: 'Kestrel Village Floor Plans | New Construction Home Designs',
   description:
-    'Compare Kestrel Village floor plans (1,441–3,335 sq ft) with Dr. Jan Duffy. Woodside, Lennar, Pulte, Taylor Morrison, and KB Home—then search live MLS homes.',
+    'Compare Kestrel Village floor plans (1,441–3,335 sq ft) with Dr. Jan Duffy. Woodside, Lennar, Pulte, Taylor Morrison, and KB Home—then search live homes for sale.',
   alternates: { canonical: absoluteUrl('/floor-plans') },
   keywords: ['Kestrel Village floor plans', 'Summerlin new construction floor plans', 'Woodside Homes floor plans', 'Lennar NextGen', 'Pulte floor plans', 'Taylor Morrison', 'KB Home'],
   openGraph: {
     title: 'Kestrel Village Floor Plans | Home Designs',
     description: 'Explore floor plans from 1,441 to 3,335 sq ft in Kestrel Village. Townhomes, single-story, two-story, and NextGen options.',
     url: absoluteUrl('/floor-plans'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     images: [{ url: IMAGES.interior.src }],
     locale: 'en_US',
     type: 'website',
@@ -158,7 +158,7 @@ export default function FloorPlansPage() {
         data={webPageSchema({
           path: '/floor-plans',
           name: 'Kestrel Village Floor Plans',
-          description: 'Compare builder floor plans and search MLS homes with Dr. Jan Duffy.',
+          description: 'Compare builder floor plans and search homes for sale with Dr. Jan Duffy.',
         })}
       />
 
@@ -180,7 +180,7 @@ export default function FloorPlansPage() {
       <RealScoutBelowHero
         h2={
           <>
-            MLS homes by <span className="italic text-amber-400">plan size</span>
+            Homes for sale by <span className="italic text-amber-400">plan size</span>
           </>
         }
       />
@@ -549,7 +549,7 @@ export default function FloorPlansPage() {
           'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138',
           'Builders: Woodside, KB Home, Lennar, Pulte, Taylor Morrison',
           'Agent: Dr. Jan Duffy, license S.0197614.LLC',
-          'Service: floor-plan matching + MLS inventory search',
+          'Service: floor-plan matching + home search',
         ]}
         faqs={floorPlanFaqs}
         calendlyEvent="showing"

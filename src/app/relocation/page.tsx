@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: 'Relocate to Kestrel Village | Dr. Jan Duffy',
     description: 'Out-of-area buyers: find a Kestrel Village home with private showings and buyer advocacy.',
     url: absoluteUrl('/relocation'),
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: 'en_US',
     type: 'website',
     images: [{ url: IMAGES.vista.src }],
@@ -35,7 +35,7 @@ const faqs = [
   {
     question: 'Should relocating buyers visit Kestrel Village models alone first?',
     answer:
-      'No. Builders typically require agent registration on the first visit. Arrive with Dr. Jan Duffy so your buyer representation stays intact.',
+      'No. Builders typically require agent registration on the first visit. Arrive with Dr. Jan Duffy so she stays registered as your buyer’s agent.',
   },
 ];
 
@@ -111,7 +111,7 @@ export default function RelocationPage() {
 
       <SeoAeoGeoBlock
         h2={<>Who helps relocating buyers find homes in Kestrel Village?</>}
-        directAnswer="Dr. Jan Duffy provides hyperlocal buyer representation for Kestrel Village in Summerlin West—ideal for out-of-area movers who need registered model visits and a clear shortlist. Call (725) 720-2805."
+        directAnswer="Dr. Jan Duffy is a buyer’s agent focused on Kestrel Village in Summerlin West—ideal for out-of-area movers who need registered model visits and a clear shortlist. Call (725) 720-2805."
         entityBullets={[
           'Audience: relocating / out-of-state buyers',
           'Place: Kestrel Village, Las Vegas NV 89138',

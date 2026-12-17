@@ -7,19 +7,17 @@ import { SITE } from '@/lib/site';
 
 type GbpNapBlockProps = {
   variant?: 'default' | 'compact';
-  /** Brokerage name is shown only in the site footer. */
-  showBrokerage?: boolean;
   showMapLink?: boolean;
   showReviewsLink?: boolean;
   className?: string;
 };
 
 /**
- * Visible NAP block matching Google Business Profile — use on contact and footer.
+ * Visible NAP matching Google Business Profile (agent name, address, phone).
+ * Brokerage appears only in the site footer legal line — not here.
  */
 export function GbpNapBlock({
   variant = 'default',
-  showBrokerage = false,
   showMapLink = true,
   showReviewsLink = true,
   className = '',
@@ -33,15 +31,15 @@ export function GbpNapBlock({
       itemScope
       itemType="https://schema.org/RealEstateAgent"
     >
-      <p className={`font-semibold text-stone-100 ${isCompact ? 'text-sm' : ''}`}>
-        {SITE.siteTitle}
-      </p>
-      <p className={`text-stone-400 ${isCompact ? 'mt-1 text-sm' : 'mt-1 text-sm'}`} itemProp="name">
+      <p
+        className={`font-semibold text-stone-100 ${isCompact ? 'text-sm' : ''}`}
+        itemProp="name"
+      >
         {SITE.gbp.listingName}
       </p>
-      {showBrokerage && (
-        <p className="mt-1 text-sm text-stone-400">{SITE.agent.brokerage}</p>
-      )}
+      <p className={`text-stone-400 ${isCompact ? 'mt-1 text-sm' : 'mt-1 text-sm'}`}>
+        {SITE.brand} · Summerlin West, Las Vegas
+      </p>
       <p className="mt-1 text-sm text-stone-500">License {SITE.agent.license}</p>
       <address
         className={`mt-4 not-italic leading-relaxed text-stone-300 ${isCompact ? 'text-sm' : ''}`}

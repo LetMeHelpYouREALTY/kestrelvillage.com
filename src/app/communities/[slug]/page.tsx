@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title,
       description,
       url: absoluteUrl(`/communities/${slug}`),
-      siteName: SITE.brand,
+      siteName: SITE.siteTitle,
       locale: 'en_US',
       type: 'website',
       images: [{ url: IMAGES.exterior.src }],
@@ -76,7 +76,7 @@ export default async function CommunityPage({ params }: PageProps) {
     },
     {
       question: `What is the price range for ${community.name}?`,
-      answer: `${community.name} is marketed ${community.price}. Confirm live pricing and incentives on a private showing—MLS and builder quotes change.`,
+      answer: `${community.name} is marketed ${community.price}. Confirm live pricing and incentives on a private showing—listed and builder quotes change.`,
     },
   ];
 
@@ -101,7 +101,7 @@ export default async function CommunityPage({ params }: PageProps) {
             <span className="italic text-amber-400">Dr. Jan Duffy</span>
           </>
         }
-        subhead={`${community.type} · ${community.sqft} sq ft · ${community.beds} beds · ${community.price}. Status: ${community.status}. Call before the model visit so your buyer representation is registered.`}
+        subhead={`${community.type} · ${community.sqft} sq ft · ${community.beds} beds · ${community.price}. Status: ${community.status}. Call before the model visit so your buyer’s agent is registered.`}
         imageSrc={IMAGES.exterior.src}
         imageAlt={`${community.name} luxury new construction exterior style at Kestrel Village`}
         primaryCta={{ event: 'showing' }}
@@ -111,7 +111,7 @@ export default async function CommunityPage({ params }: PageProps) {
       <RealScoutBelowHero
         h2={
           <>
-            MLS homes near <span className="italic text-amber-400">{community.name}</span>
+            Homes for sale near <span className="italic text-amber-400">{community.name}</span>
           </>
         }
       />

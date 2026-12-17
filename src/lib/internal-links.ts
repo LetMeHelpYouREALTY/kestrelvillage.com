@@ -47,7 +47,7 @@ const BY_PATH: Record<string, InternalLink[]> = {
     { href: '/amenities', anchor: 'Kestrel Village parks and amenities' },
     { href: '/summerlin', anchor: 'Summerlin West master-planned context' },
     { href: '/neighborhood-map', anchor: 'Kestrel Village neighborhood map' },
-    { href: '/listings', anchor: 'Live MLS listings near Kestrel Village' },
+    { href: '/listings', anchor: 'Live homes for sale near Kestrel Village' },
   ],
   '/communities': [
     { href: '/compare', anchor: 'Compare Kestrel Village communities side-by-side' },
@@ -63,12 +63,12 @@ const BY_PATH: Record<string, InternalLink[]> = {
   ],
   '/about': [
     { href: '/testimonials', anchor: 'Client stories with Dr. Jan Duffy' },
-    { href: '/why-representation', anchor: 'Buyer representation for builder homes' },
+    { href: '/why-representation', anchor: 'Your buyer’s agent for builder homes' },
     { href: '/kestrel-village', anchor: 'Why focus on Kestrel Village' },
     { href: '/contact', anchor: 'Schedule time with Dr. Jan Duffy' },
   ],
   '/contact': [
-    { href: '/listings', anchor: 'Browse Kestrel Village MLS inventory first' },
+    { href: '/listings', anchor: 'Browse homes for sale in Kestrel Village first' },
     { href: '/why-representation', anchor: 'Call before visiting any model home' },
     { href: '/relocation', anchor: 'Relocating to Kestrel Village' },
     { href: '/about', anchor: 'Meet your Kestrel Village specialist' },
@@ -98,13 +98,13 @@ const BY_PATH: Record<string, InternalLink[]> = {
     { href: '/contact', anchor: 'Book a listing consultation' },
   ],
   '/market-report': [
-    { href: '/listings', anchor: 'Live MLS is the current market report' },
+    { href: '/listings', anchor: 'Live listings show today’s asking prices' },
     { href: '/sell-your-home-to-buy-at-kestrel-village', anchor: 'Sell-to-buy timing for Kestrel Village' },
     { href: '/investment', anchor: 'Evaluate a Kestrel Village purchase' },
     { href: '/communities', anchor: 'Community-level inventory differences' },
   ],
   '/investment': [
-    { href: '/market-report', anchor: 'MLS-backed market context' },
+    { href: '/market-report', anchor: 'Current pricing context for buyers' },
     { href: '/listings', anchor: 'Kestrel Village homes for sale' },
     { href: '/financing', anchor: 'Financing considerations' },
     { href: '/contact', anchor: 'Strategy call with Dr. Jan Duffy' },
@@ -137,7 +137,7 @@ const BY_PATH: Record<string, InternalLink[]> = {
     { href: '/kestrel-village', anchor: 'Start your search in Kestrel Village' },
     { href: '/new-construction-guide', anchor: 'New construction guide for movers' },
     { href: '/financing', anchor: 'Financing when relocating' },
-    { href: '/listings', anchor: 'Preview MLS inventory remotely' },
+    { href: '/listings', anchor: 'Preview homes for sale from out of town' },
   ],
   '/schools': [
     { href: '/kestrel-village', anchor: 'Homes in Kestrel Village, ZIP 89138' },
@@ -155,11 +155,11 @@ const BY_PATH: Record<string, InternalLink[]> = {
     { href: '/communities', anchor: 'Open any Kestrel Village community page' },
     { href: '/floor-plans', anchor: 'Floor plan ranges by community' },
     { href: '/builders', anchor: 'Builder details' },
-    { href: '/listings', anchor: 'See live MLS after you shortlist' },
+    { href: '/listings', anchor: 'See live listings after you shortlist' },
   ],
   '/testimonials': [
     { href: '/about', anchor: 'About Dr. Jan Duffy' },
-    { href: '/why-representation', anchor: 'How buyer representation works' },
+    { href: '/why-representation', anchor: 'How a buyer’s agent helps with new construction' },
     { href: '/listings', anchor: 'Start your Kestrel Village search' },
     { href: '/contact', anchor: 'Book a consultation' },
   ],
@@ -191,7 +191,7 @@ export function getRelatedLinks(
       { href: '/communities', anchor: 'All Kestrel Village communities' },
       { href: '/compare', anchor: 'Compare this community to others' },
       { href: '/builders', anchor: 'Builders serving Kestrel Village' },
-      { href: '/listings', anchor: `MLS homes near ${slug.replace(/-/g, ' ')}` },
+      { href: '/listings', anchor: `Homes for sale near ${slug.replace(/-/g, ' ')}` },
       { href: '/why-representation', anchor: 'Register before touring this model' },
       { href: '/floor-plans', anchor: 'Floor plans across Kestrel Village' },
     ];
@@ -199,7 +199,7 @@ export function getRelatedLinks(
     specific = [
       { href: '/communities', anchor: 'Explore Kestrel Village communities' },
       { href: '/listings', anchor: 'Kestrel Village homes for sale' },
-      { href: '/why-representation', anchor: 'Buyer representation for new construction' },
+      { href: '/why-representation', anchor: 'Your buyer’s agent for new construction' },
     ];
   }
 

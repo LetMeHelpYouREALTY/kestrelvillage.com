@@ -43,7 +43,7 @@ export default function ComparePage() {
             Live inventory while you <span className="italic text-amber-400">compare</span>
           </>
         }
-        lead="MLS homes across Kestrel Village and Summerlin West—filter while you narrow your short list."
+        lead="Homes for sale across Kestrel Village and Summerlin West—filter while you narrow your short list."
       />
 
       <CompareWorkspace />
