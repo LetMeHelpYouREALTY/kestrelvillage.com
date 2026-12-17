@@ -163,7 +163,7 @@ export default function ListingsPage() {
       <section className="px-6 pb-16">
         <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-stone-600">
           Listings provided by Greater Las Vegas Association of REALTORS® MLS. Information deemed reliable but not
-          guaranteed. Dr. Jan Duffy, {SITE.agent.brokerage}, License {SITE.agent.license}.{' '}
+          guaranteed. {SITE.siteTitle}. License {SITE.agent.license}.{' '}
           {SITE.address.streetAddress}, {SITE.address.addressLocality}, {SITE.address.addressRegion}{' '}
           {SITE.address.postalCode}.{' '}
           <a href={`tel:${SITE.agent.phoneTel}`} className="text-amber-400">

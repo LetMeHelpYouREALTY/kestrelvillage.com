@@ -221,7 +221,7 @@ export default function CommunitiesPage() {
         entityBullets={[
           'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138 (elevation 3,000+ ft)',
           'Service: Buyer representation for new construction across all eight communities',
-          `${SITE.agent.name} · ${SITE.agent.brokerage} · License ${SITE.agent.license}`,
+          `${SITE.siteTitle} · License ${SITE.agent.license}`,
           `Phone: ${SITE.agent.phoneDisplay} · Office: ${SITE.address.streetAddress}, ${SITE.address.addressLocality}, ${SITE.address.addressRegion} ${SITE.address.postalCode}`,
         ]}
         faqs={communitiesFaqs}

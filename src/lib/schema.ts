@@ -1,27 +1,77 @@
+import { postalAddressJsonLd } from '@/lib/nap';
 import { SITE, absoluteUrl } from '@/lib/site';
 
 type FaqItem = { question: string; answer: string };
+
+export function localBusinessSchema(overrides: Record<string, unknown> = {}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['LocalBusiness', 'RealEstateAgent'],
+    '@id': `${SITE.domain}/#localbusiness`,
+    name: SITE.gbp.listingName,
+    alternateName: 'Dr. Jan Duffy — Kestrel Village REALTOR®',
+    image: `${SITE.domain}/images/consultation.jpg`,
+    description:
+      'Nevada REALTOR® specializing in Kestrel Village new construction home search in Summerlin West, Las Vegas.',
+    url: SITE.domain,
+    telephone: SITE.agent.phoneE164,
+    email: SITE.agent.email,
+    address: postalAddressJsonLd(),
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: SITE.officeGeo.latitude,
+      longitude: SITE.officeGeo.longitude,
+    },
+    areaServed: [
+      { '@type': 'Place', name: 'Kestrel Village', address: { postalCode: '89138' } },
+      { '@type': 'Place', name: 'Summerlin West' },
+      { '@type': 'City', name: 'Las Vegas' },
+    ],
+    priceRange: SITE.priceRange,
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday',
+          'Sunday',
+        ],
+        opens: SITE.hours.opens,
+        closes: SITE.hours.closes,
+      },
+    ],
+    sameAs: [SITE.gbp.profileUrl, SITE.gbp.mapsUrl],
+    parentOrganization: {
+      '@type': 'Organization',
+      name: SITE.agent.brokerage,
+      '@id': `${SITE.domain}/#org`,
+    },
+    ...overrides,
+  };
+}
 
 export function realEstateAgentSchema(overrides: Record<string, unknown> = {}) {
   return {
     '@context': 'https://schema.org',
     '@type': 'RealEstateAgent',
     '@id': `${SITE.domain}/#agent`,
-    name: `${SITE.agent.name} - Kestrel Village Specialist`,
+    name: SITE.gbp.listingName,
+    alternateName: 'Dr. Jan Duffy — Kestrel Village Specialist',
     image: `${SITE.domain}/images/consultation.jpg`,
     description:
       'Luxury REALTOR® specializing in finding and negotiating Kestrel Village new construction homes in Summerlin West, Las Vegas.',
     url: SITE.domain,
     telephone: SITE.agent.phoneE164,
     email: SITE.agent.email,
-    address: {
-      '@type': 'PostalAddress',
-      ...SITE.address,
-    },
+    address: postalAddressJsonLd(),
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: SITE.geo.latitude,
-      longitude: SITE.geo.longitude,
+      latitude: SITE.officeGeo.latitude,
+      longitude: SITE.officeGeo.longitude,
     },
     areaServed: [
       { '@type': 'Place', name: 'Kestrel Village' },
@@ -45,7 +95,7 @@ export function realEstateAgentSchema(overrides: Record<string, unknown> = {}) {
         closes: SITE.hours.closes,
       },
     ],
-    sameAs: [SITE.gbpUrl],
+    sameAs: [SITE.gbp.profileUrl, SITE.gbp.mapsUrl],
     memberOf: {
       '@type': 'Organization',
       name: SITE.agent.brokerage,
@@ -109,8 +159,8 @@ export function placeSchema(overrides: Record<string, unknown> = {}) {
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: SITE.geo.latitude,
-      longitude: SITE.geo.longitude,
+      latitude: SITE.kestrelGeo.latitude,
+      longitude: SITE.kestrelGeo.longitude,
     },
     containedInPlace: {
       '@type': 'Place',

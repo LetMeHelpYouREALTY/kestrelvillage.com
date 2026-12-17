@@ -1,8 +1,19 @@
-/** Canonical NAP + contact — must match GBP / schema everywhere. */
+/** Canonical NAP + contact — must match Google Business Profile / schema everywhere. */
 export const SITE = {
-  name: 'Kestrel Village Homes | Dr. Jan Duffy',
-  brand: 'Kestrel Village',
+  /** Public site / brand name (header, OG, copyright). */
+  siteTitle: 'Kestrel Village Homes By Dr. Jan Duffy',
+  /** Short label when space is tight. */
+  brand: 'Kestrel Village Homes',
+  /** @deprecated Use siteTitle */
+  name: 'Kestrel Village Homes By Dr. Jan Duffy',
   domain: 'https://www.kestrelvillage.com',
+  /** Primary name on GBP listing — do not vary in visible NAP or LocalBusiness schema. */
+  gbp: {
+    listingName: 'Dr. Jan Duffy',
+    profileUrl: 'https://www.bhhsnv.com/drjanduffy',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Dr.+Jan+Duffy+Berkshire+Hathaway+HomeServices+1980+Festival+Plaza+Drive+Las+Vegas+NV+89135',
+  },
   agent: {
     name: 'Dr. Jan Duffy',
     title: 'Kestrel Village REALTOR®',
@@ -22,14 +33,18 @@ export const SITE = {
     postalCode: '89135',
     addressCountry: 'US',
   },
-  geo: { latitude: 36.2468, longitude: -115.328 },
+  /** Office / GBP map pin (Summerlin brokerage suite). */
+  officeGeo: { latitude: 36.1468, longitude: -115.328 },
+  /** Kestrel Village community centroid (service area, not office NAP). */
+  kestrelGeo: { latitude: 36.2468, longitude: -115.328 },
   hours: { opens: '08:00', closes: '20:00' },
   priceRange: '$455,000 - $900,000+',
   realScoutAgentId: 'QWdlbnQtMjI1MDUw',
+  /** @deprecated Use SITE.gbp.profileUrl */
   gbpUrl: 'https://www.bhhsnv.com/drjanduffy',
 } as const;
 
-export const NAP_LINE = `${SITE.agent.name} · ${SITE.address.streetAddress}, ${SITE.address.addressLocality}, ${SITE.address.addressRegion} ${SITE.address.postalCode} · ${SITE.agent.phoneDisplay}`;
+export const NAP_LINE = `${SITE.siteTitle} · ${SITE.address.streetAddress}, ${SITE.address.addressLocality}, ${SITE.address.addressRegion} ${SITE.address.postalCode} · ${SITE.agent.phoneDisplay}`;
 
 export function absoluteUrl(path = '/'): string {
   if (!path || path === '/') return SITE.domain;

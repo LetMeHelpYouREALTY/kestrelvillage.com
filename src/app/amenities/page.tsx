@@ -292,7 +292,7 @@ export default function AmenitiesPage() {
 
       <SeoAeoGeoBlock
         h2={<>Who helps buyers find homes near Kestrel Village parks and trails?</>}
-        directAnswer={`Dr. Jan Duffy is the Kestrel Village specialist at Berkshire Hathaway HomeServices Nevada Properties. She books trail-area showings and searches MLS inventory near Kestrel Creek Arroyo and Bluebird Park—call ${SITE.agent.phoneDisplay} before model visits.`}
+        directAnswer={`Dr. Jan Duffy is the Kestrel Village specialist. She books trail-area showings and searches MLS inventory near Kestrel Creek Arroyo and Bluebird Park—call ${SITE.agent.phoneDisplay} before model visits.`}
         entityBullets={[
           'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138',
           'Amenities: Kestrel Creek Arroyo (7.5 acres), Bluebird Park, village trails',

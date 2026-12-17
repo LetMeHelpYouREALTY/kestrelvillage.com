@@ -3,6 +3,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { RelatedLinks } from '@/components/seo/RelatedLinks';
 import type { CalendlyEvent } from '@/lib/calendly';
 import { faqPageSchema } from '@/lib/schema';
+import { formatHoursDisplay } from '@/lib/nap';
 import { SITE, NAP_LINE } from '@/lib/site';
 
 type Faq = { question: string; answer: string };
@@ -76,13 +77,19 @@ export function SeoAeoGeoBlock({
               Local business (NAP)
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-stone-400">{NAP_LINE}</p>
+            <p className="mt-2 text-sm text-stone-500">License {SITE.agent.license}</p>
             <p className="mt-2 text-sm text-stone-500">
-              {SITE.agent.brokerage} · License {SITE.agent.license}
+              {formatHoursDisplay()} · Area served: Kestrel Village, Summerlin West, Las Vegas NV
+              89138
             </p>
-            <p className="mt-2 text-sm text-stone-500">
-              Hours daily {SITE.hours.opens}–{SITE.hours.closes} · Area served: Kestrel Village,
-              Summerlin West, Las Vegas NV 89138
-            </p>
+            <a
+              href={SITE.gbp.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block text-sm text-amber-400 hover:text-amber-300"
+            >
+              View Google Business Profile &amp; reviews
+            </a>
             <CalendlyLink
               event={calendlyEvent}
               className="mt-6 inline-flex bg-amber-500 px-5 py-2.5 text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors"

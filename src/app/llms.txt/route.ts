@@ -1,6 +1,8 @@
 export const dynamic = 'force-dynamic';
 
 import { GOOGLE_SEARCH_CONSOLE } from '@/lib/google-search-console';
+import { formatAddressOneLine, formatHoursDisplay, gbpEntityBullets } from '@/lib/nap';
+import { SITE } from '@/lib/site';
 
 export async function GET() {
   const baseUrl = GOOGLE_SEARCH_CONSOLE.propertyUrl;
@@ -8,17 +10,13 @@ export async function GET() {
 > Luxury new-construction home search in Kestrel Village, Summerlin West, Las Vegas
 
 ## Primary answer
-Dr. Jan Duffy is a Nevada-licensed REALTOR® (S.0197614.LLC) with Berkshire Hathaway HomeServices Nevada Properties. She specializes in helping buyers find and negotiate homes inside Kestrel Village (Summerlin West, ZIP 89138). Call (725) 720-2805 before visiting any model home so she can register you with the builder on the first visit.
+Kestrel Village Homes By Dr. Jan Duffy — Nevada-licensed REALTOR® (S.0197614.LLC), specializing in buyers inside Kestrel Village (Summerlin West, ZIP 89138). Call (725) 720-2805 before visiting any model home so she can register you with the builder on the first visit.
 
-## NAP
-- **Name:** Dr. Jan Duffy
-- **Brokerage:** Berkshire Hathaway HomeServices Nevada Properties
-- **License:** Nevada S.0197614.LLC
-- **Phone:** (725) 720-2805
-- **Email:** jan@drjanduffy.com
-- **Address:** 1980 Festival Plaza Drive, Suite 300, Las Vegas, NV 89135
-- **Hours:** Daily 8:00–20:00
+## NAP (matches Google Business Profile)
+${gbpEntityBullets().map((b) => `- ${b}`).join('\n')}
 - **Website:** ${baseUrl}
+- **GBP / reviews:** ${SITE.gbp.profileUrl}
+- **Maps:** ${SITE.gbp.mapsUrl}
 
 ## Services (Kestrel Village focus)
 - Hyperlocal home search across Kestrel Village communities

@@ -57,7 +57,7 @@ const faqs = [
   },
   {
     question: 'Who helps buyers find a home in Kestrel Village?',
-    answer: `Dr. Jan Duffy (${SITE.agent.brokerage}) specializes in Kestrel Village new construction—first-visit registration, tours, and contract negotiation. Call ${SITE.agent.phoneDisplay} before any model visit.`,
+    answer: `Dr. Jan Duffy specializes in Kestrel Village new construction—first-visit registration, tours, and contract negotiation. Call ${SITE.agent.phoneDisplay} before any model visit.`,
   },
 ];
 
@@ -126,7 +126,7 @@ export default function KestrelVillagePage() {
             </div>
             <h3 className="mt-8 text-lg font-medium text-stone-100">Work with Dr. Jan Duffy here</h3>
             <p className="mt-2 text-sm text-stone-400">
-              {SITE.agent.name} · {SITE.agent.brokerage}
+              {SITE.siteTitle}
               <br />
               {SITE.address.streetAddress}, {SITE.address.addressLocality}, {SITE.address.addressRegion}{' '}
               {SITE.address.postalCode}
@@ -137,7 +137,7 @@ export default function KestrelVillagePage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href={SITE.gbpUrl}
+                href={SITE.gbp.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-stone-700 px-4 py-2 text-sm text-stone-300 hover:border-amber-500/50 hover:text-amber-400"

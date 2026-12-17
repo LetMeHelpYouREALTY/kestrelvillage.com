@@ -133,7 +133,7 @@ export default function TestimonialsPage() {
               Read additional public reviews on Dr. Jan Duffy&apos;s Google Business Profile.
             </p>
             <a
-              href={SITE.gbpUrl}
+              href={SITE.gbp.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 border border-stone-600 px-6 py-3 text-stone-300 transition-colors hover:border-amber-500/50 hover:text-amber-400"
@@ -147,7 +147,7 @@ export default function TestimonialsPage() {
 
       <section className="px-6 py-12">
         <p className="mx-auto max-w-3xl text-center text-sm text-stone-500">
-          {SITE.agent.name}, {SITE.agent.brokerage} · License {SITE.agent.license} ·{' '}
+          {SITE.siteTitle} · License {SITE.agent.license} ·{' '}
           {SITE.address.streetAddress}, {SITE.address.addressLocality}, {SITE.address.addressRegion}{' '}
           {SITE.address.postalCode} ·{' '}
           <a href={`tel:${SITE.agent.phoneTel}`} className="text-amber-400">

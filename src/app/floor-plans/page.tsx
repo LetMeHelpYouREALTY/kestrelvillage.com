@@ -544,7 +544,7 @@ export default function FloorPlansPage() {
 
       <SeoAeoGeoBlock
         h2={<>Who helps buyers compare Kestrel Village floor plans?</>}
-        directAnswer={`Dr. Jan Duffy is the Kestrel Village specialist at Berkshire Hathaway HomeServices Nevada Properties. She shortlists builder plans from 1,441–3,335 sq ft and books private model tours—call ${SITE.agent.phoneDisplay} before your first visit.`}
+        directAnswer={`Dr. Jan Duffy is the Kestrel Village specialist. She shortlists builder plans from 1,441–3,335 sq ft and books private model tours—call ${SITE.agent.phoneDisplay} before your first visit.`}
         entityBullets={[
           'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138',
           'Builders: Woodside, KB Home, Lennar, Pulte, Taylor Morrison',

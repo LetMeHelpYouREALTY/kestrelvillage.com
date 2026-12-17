@@ -29,7 +29,7 @@ export function SiteHeader() {
               {SITE.brand}
             </span>
             <span className="hidden text-[11px] tracking-wide text-stone-400 sm:block">
-              Dr. Jan Duffy · Luxury Home Search
+              By Dr. Jan Duffy
             </span>
           </span>
         </Link>

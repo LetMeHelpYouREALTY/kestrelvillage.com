@@ -154,7 +154,7 @@ export default function SellToBuyAtKestrelPage() {
 
       <section className="px-6 py-12">
         <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-stone-600">
-          {SITE.agent.name}, REALTOR® | {SITE.agent.brokerage} · License {SITE.agent.license}
+          {SITE.siteTitle} · License {SITE.agent.license}
           <br />
           {SITE.address.streetAddress}, {SITE.address.addressLocality}, {SITE.address.addressRegion}{' '}
           {SITE.address.postalCode} ·{' '}

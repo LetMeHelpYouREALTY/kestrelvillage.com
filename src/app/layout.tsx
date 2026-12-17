@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { realEstateAgentSchema } from "@/lib/schema";
+import { localBusinessSchema, realEstateAgentSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -25,8 +25,8 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Kestrel Village Luxury Homes | Dr. Jan Duffy REALTOR®",
-    template: "%s | Kestrel Village · Dr. Jan Duffy",
+    default: "Kestrel Village Homes By Dr. Jan Duffy",
+    template: "%s | Kestrel Village Homes By Dr. Jan Duffy",
   },
   description:
     "Find a luxury home in Kestrel Village, Summerlin West, Las Vegas with Dr. Jan Duffy. Private showings, builder registration, and buyer representation. Call (725) 720-2805.",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     description:
       "Hyperlocal buyer representation for Kestrel Village new construction in Summerlin West. Private tours with Dr. Jan Duffy.",
     url: SITE.domain,
-    siteName: SITE.brand,
+    siteName: SITE.siteTitle,
     locale: "en_US",
     type: "website",
     images: [
@@ -83,9 +83,9 @@ const websiteSchema = {
   "@type": "WebSite",
   "@id": `${SITE.domain}/#website`,
   url: SITE.domain,
-  name: SITE.brand,
+  name: SITE.siteTitle,
   description: "Luxury Kestrel Village home search with Dr. Jan Duffy.",
-  publisher: { "@id": `${SITE.domain}/#agent` },
+  publisher: { "@id": `${SITE.domain}/#localbusiness` },
 };
 
 const orgSchema = {
@@ -129,6 +129,7 @@ export default function RootLayout({
           href="/sitemap.xml"
         />
         <JsonLd data={websiteSchema} />
+        <JsonLd data={localBusinessSchema()} />
         <JsonLd data={orgSchema} />
         <JsonLd data={personSchema} />
         <JsonLd data={realEstateAgentSchema()} />

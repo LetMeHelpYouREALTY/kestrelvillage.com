@@ -528,7 +528,7 @@ export default function FinancingPage() {
 
       <SeoAeoGeoBlock
         h2={<>Who helps buyers use Nevada DPA for Kestrel Village homes?</>}
-        directAnswer={`Dr. Jan Duffy is the Kestrel Village buyer specialist at Berkshire Hathaway HomeServices Nevada Properties. She pairs Nevada Home is Possible down payment assistance with builder contracts and MLS inventory—call ${SITE.agent.phoneDisplay} before touring models.`}
+        directAnswer={`Dr. Jan Duffy is the Kestrel Village buyer specialist. She pairs Nevada Home is Possible down payment assistance with builder contracts and MLS inventory—call ${SITE.agent.phoneDisplay} before touring models.`}
         entityBullets={[
           'Place: Kestrel Village, Summerlin West, Las Vegas NV 89138',
           'Programs: Nevada HIP / Worker Advantage—verify current caps with NHD',

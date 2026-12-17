@@ -175,7 +175,7 @@ export default function AboutPage() {
             {SITE.agent.name}
           </h2>
           <p data-aeo-answer="primary" className="mt-2 text-stone-400">
-            {SITE.agent.brokerage} · License {SITE.agent.license}
+            License {SITE.agent.license}
           </p>
           <p className="mt-4 text-stone-300">
             {SITE.address.streetAddress}, {SITE.address.addressLocality}, {SITE.address.addressRegion}{' '}
@@ -197,7 +197,7 @@ export default function AboutPage() {
     
       <SeoAeoGeoBlock
         h2={<>Who is Dr. Jan Duffy for Kestrel Village buyers?</>}
-        directAnswer="Dr. Jan Duffy is a Nevada REALTOR® (S.0197614.LLC) with Berkshire Hathaway HomeServices Nevada Properties who specializes in finding Kestrel Village homes in Summerlin West. Call (725) 720-2805 before model visits."
+        directAnswer="Dr. Jan Duffy is a Nevada REALTOR® (S.0197614.LLC) who specializes in finding Kestrel Village homes in Summerlin West. Call (725) 720-2805 before model visits."
         entityBullets={[
           'Agent: Dr. Jan Duffy',
           'License: S.0197614.LLC',

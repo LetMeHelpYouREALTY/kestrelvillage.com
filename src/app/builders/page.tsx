@@ -332,7 +332,7 @@ export default function BuildersPage() {
 
       <SeoAeoGeoBlock
         h2={<>Who represents buyers at Kestrel Village builder sales offices?</>}
-        directAnswer={`Dr. Jan Duffy is the Kestrel Village specialist at Berkshire Hathaway HomeServices Nevada Properties. She registers you on the first model visit and compares Woodside, KB Home, Lennar, Pulte, and Taylor Morrison—call ${SITE.agent.phoneDisplay} first.`}
+        directAnswer={`Dr. Jan Duffy is the Kestrel Village specialist. She registers you on the first model visit and compares Woodside, KB Home, Lennar, Pulte, and Taylor Morrison—call ${SITE.agent.phoneDisplay} first.`}
         entityBullets={[
           'Place: Kestrel Village & Kestrel Commons, Summerlin West NV 89138',
           'Builders: Woodside, KB Home, Lennar, Pulte, Taylor Morrison',

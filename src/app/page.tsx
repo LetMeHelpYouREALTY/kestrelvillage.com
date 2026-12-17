@@ -382,7 +382,7 @@ export default function HomePage() {
               Meet your <span className="italic text-amber-400">Kestrel Village</span> agent
             </h2>
             <p data-aeo-answer="primary" className="mt-4 text-stone-400 leading-relaxed">
-              {SITE.agent.name} · {SITE.agent.brokerage} · License {SITE.agent.license}
+              {SITE.siteTitle} · License {SITE.agent.license}
             </p>
             <p className="mt-2 text-stone-300">
               {SITE.address.streetAddress}
