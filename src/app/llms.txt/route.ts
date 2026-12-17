@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import { GOOGLE_SEARCH_CONSOLE } from '@/lib/google-search-console';
-import { formatAddressOneLine, formatHoursDisplay, gbpEntityBullets } from '@/lib/nap';
+import { gbpEntityBullets } from '@/lib/nap';
 import { SITE } from '@/lib/site';
 
 export async function GET() {
