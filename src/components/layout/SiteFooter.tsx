@@ -74,7 +74,7 @@ export function SiteFooter() {
             Sitemap
           </Link>
           {' · '}
-          © {new Date().getFullYear()} {SITE.siteTitle}. {SITE.agent.brokerage}. Information deemed
+          © {new Date().getFullYear()} {SITE.siteTitle}. {SITE.agent.brokerage} · License {SITE.agent.license}. Information deemed
           reliable but not guaranteed.
           Prices and availability change. Equal Housing Opportunity.
         </p>
